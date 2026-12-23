@@ -52,8 +52,21 @@ for (const [name, m] of Object.entries(MODES || {})) {
   if (!FAMILIES?.[m.family]) fail(`MODES["${name}"]: family "${m.family}" is not in FAMILIES`);
 }
 if (!isObj(UI)) fail("UI string table is missing");
-for (const key of ["stay", "do", "budget", "next", "travel", "type", "time", "cost", "eachWay", "est", "costNA", "dayTripFrom", "nights", "noPictures", "legendHint", "rates", "freeStay"]) {
+for (const [key, value] of Object.entries(UI || {})) {
+  if (!value?.en || !value?.vi) fail(`UI.${key}: needs en and vi strings`);
+}
+for (const key of [
+  "stay", "do", "budget", "next", "travel", "type", "time", "cost", "eachWay", "est", "costNA",
+  "dayTripFrom", "nights", "noPictures", "legendHint", "rates", "freeStay", "googleMaps",
+  "appTitle", "itinerary", "about", "aboutTitle", "perPerson", "totalBudget", "destinations",
+  "tripViews", "displayLanguage", "openBudget", "closePanel", "tripDetails", "planLead",
+  "baseStays", "dayTrips", "showMap", "budgetHeroKicker", "budgetHeroText", "whereMoney",
+  "byStop", "noteBudgetScope", "noteAccommodation", "noteTransport", "routeGlance", "ratesLine",
+]) {
   if (!UI?.[key]?.en || !UI?.[key]?.vi) fail(`UI.${key}: needs en and vi strings`);
+}
+for (const file of ["uebsite-logo-en.png", "uebsite-logo-vi.png"]) {
+  if (!existsSync(resolve(srcDir, "img", file))) fail(`src/img/${file}: missing UEB-SITE logo asset`);
 }
 
 const REQUIRED = ["title", "titleVi", "sub", "subVi", "label", "labelVi", "notionUrl", "currency", "map", "defaultBase", "baseLayers", "staySelector", "stops", "trips", "rail", "fallbacks"];

@@ -172,64 +172,77 @@ async function withBrowser(fn) {
   }
 }
 
+const count = (b, sel) => b.evalJs(`document.querySelectorAll(${JSON.stringify(sel)}).length`);
+const click = (b, sel, idx = 0) => b.evalJs(`(() => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${idx}]; if (!el) return false; el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window })); return true; })()`);
+const openMarker = async (b, idx = 0) => {
+  await click(b, ".leaflet-marker-icon", idx);
+  await b.waitFor("!!document.querySelector('.leaflet-popup .pop')", 4000);
+};
+const viText = (s) => s;
+
 async function testMount(b) {
   await b.navigate("/?trip=china");
-  assert(await b.waitFor("document.title === 'Guangzhou 2'", 5000), "china: title is Guangzhou 2");
-  assert((await b.evalJs("document.querySelector('#bar b .en').textContent")) === "Guangzhou 2", "china: bar title (english)");
-  assert((await b.evalJs("document.querySelector('#bar b .vi').textContent")) === "Quảng Châu 2", "china: bar title (vietnamese)");
-  assert((await b.evalJs("document.getElementById('sub').textContent")) === "", "china: sub line hidden");
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-marker-icon .stop').length")) === 5, "china: 5 markers");
-  assert((await b.evalJs("document.querySelectorAll('#stay-sel option').length")) === 5, "china: 5 stay options");
-  assert((await b.evalJs("document.querySelector('#stay-sel option').textContent")).startsWith("Guangzhou · 6 nights (base)"), "china: first stay option labelled");
-  assert((await b.evalJs("document.getElementById('stats').textContent")).includes("6 nights"), "china: stats nights");
-  assert((await b.evalJs("document.querySelectorAll('.legend div i').length")) === 3, "china: legend lists 3 families");
+  assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "china: title is Guangzhou 2");
+  assert((await b.evalJs("document.getElementById('title').textContent")) === "Trip Maps", "header: app name is Trip Maps");
+  assert((await b.evalJs("document.getElementById('sub').textContent")) === "Guangzhou 2 · China", "china: brand subline names the trip");
+  assert((await b.evalJs("[...document.querySelectorAll('#journeys button')].map(x => x.textContent).join('|')")) === "China|Japan|Europe", "destinations: China, Japan, Europe tabs");
+  assert((await b.evalJs("[...document.querySelectorAll('#panel-switch button')].map(x => x.textContent).join('|')")) === "Itinerary|Budget|About", "panels: Itinerary, Budget, About buttons");
+  assert((await b.evalJs("document.getElementById('site-logo').getAttribute('src')")) === "img/uebsite-logo-en.png", "header: English UEB-SITE logo");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("On-ground budget"), "header: budget pill is labelled");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$2,246"), "china: budget pill shows USD total");
+  assert(await b.evalJs("document.querySelectorAll('.vi').length === 0"), "language: English mode shows one language");
+  assert((await count(b, ".leaflet-marker-icon .stop")) === 5, "china: 5 markers");
+  assert((await count(b, ".leaflet-control-layers")) === 0, "map: floating layer switcher removed");
+  assert((await count(b, ".legend .sw:not(.dashed)")) === 3, "china: legend lists 3 transport families");
+  assert((await count(b, ".legend .leg-row")) === 4, "china: legend adds the day-trip row");
 
   await b.navigate("/?trip=japan");
-  assert(await b.waitFor("document.title === 'Hokuriku 2'", 5000), "japan: title is Hokuriku 2");
-  assert((await b.evalJs("document.querySelector('#bar #sub .en').textContent")) === "November 2027", "japan: sub line shows dates");
-  assert((await b.evalJs("document.querySelector('#bar #sub .vi').textContent")) === "Tháng 11/2027", "japan: sub line in vietnamese");
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-marker-icon .stop').length")) === 9, "japan: 9 markers");
-  assert((await b.evalJs("document.querySelectorAll('#stay-sel option').length")) === 5, "japan: 5 stay options");
-  assert((await b.evalJs("document.querySelector('#stay-sel option').textContent")).includes("Osaka · Nov 1–3"), "japan: stay option uses period label");
-  const jpStats = await b.evalJs("document.getElementById('stats').textContent");
-  assert(jpStats.includes("12 nights") && jpStats.includes("¥"), "japan: stats show 12 nights and ¥");
-  assert((await b.evalJs("document.querySelectorAll('.legend div i').length")) === 3, "japan: legend lists 3 families");
+  assert(await b.waitFor("document.title === 'Hokuriku 2'", 8000), "japan: title is Hokuriku 2");
+  assert((await b.evalJs("document.getElementById('sub').textContent")) === "Hokuriku 2 · November 2027", "japan: brand subline shows dates");
+  assert((await count(b, ".leaflet-marker-icon .stop")) === 9, "japan: 9 markers");
+  assert((await count(b, ".legend .sw:not(.dashed)")) === 3, "japan: legend lists 3 transport families");
 
-  await b.evalJs("document.querySelectorAll('.leaflet-marker-icon')[0].dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
+  await openMarker(b, 0);
   const popupReady = await b.waitFor(
     "[...document.querySelectorAll('.leaflet-popup img')].length > 0 && [...document.querySelectorAll('.leaflet-popup img')].every(i => i.complete && i.naturalWidth > 0)",
-    10000,
+    12000,
   );
   assert(popupReady, "japan: Osaka popup photos decode");
   const popupText = await b.evalJs("document.querySelector('.leaflet-popup')?.textContent || ''");
-  assert(popupText.includes("Candeo Hotel") && popupText.includes("Stay"), "japan: popup shows the hotel");
+  assert(popupText.includes("Candeo Hotel") && popupText.includes("Stay"), "japan: popup shows the hotel and stay section");
+  assert(popupText.includes("See itinerary →") && popupText.includes("Budgeted (estimate)"), "japan: rich popup has itinerary button and budget badge");
+  assert((await count(b, ".leaflet-popup .nv")) === 2, "popup: carousel has previous and next arrows");
+  assert((await b.evalJs("document.querySelector('.leaflet-popup .ct')?.textContent")) === "1/5", "popup: carousel starts at photo 1 of 5");
+  await click(b, ".leaflet-popup .nx");
+  assert(await b.waitFor("document.querySelector('.leaflet-popup .ct')?.textContent === '2/5'", 4000), "popup: carousel next arrow advances the counter");
+  assert((await b.evalJs("document.body.classList.contains('popup-open')")) === true, "popup: body tracks the open popup");
   assert(b.exceptions.length === 0, `no page exceptions on either journey (${b.exceptions.join(" | ")})`);
 
   await b.addInitScript("Storage.prototype.getItem = function(){ throw new Error('storage blocked') }; Storage.prototype.setItem = function(){ throw new Error('storage blocked') };");
   await b.navigate("/?trip=japan");
-  assert(await b.waitFor("document.title === 'Hokuriku 2'", 5000), "blocked storage: japan still renders");
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-marker-icon .stop').length")) === 9, "blocked storage: all japan markers render");
+  assert(await b.waitFor("document.title === 'Hokuriku 2'", 8000), "blocked storage: japan still renders");
+  assert((await count(b, ".leaflet-marker-icon .stop")) === 9, "blocked storage: all japan markers render");
   await b.clearInitScripts();
 }
 
 async function testLegs(b) {
   await b.navigate("/?trip=china");
   await b.sleep(1500);
-  const chinaPaths = await b.evalJs("document.querySelectorAll('path.leaflet-interactive').length");
+  const chinaPaths = await count(b, "path.leaflet-interactive");
   assert(chinaPaths === 4, `china: 4 day-trip paths (got ${chinaPaths})`);
   const chinaStrokes = await b.evalJs("[...new Set([...document.querySelectorAll('path.leaflet-interactive')].map(p => p.getAttribute('stroke')))]");
   const chinaColours = ["#d6336c", "#7048e8", "#1c7ed6", "#0c8599", "#2f9e44"];
-  assert(chinaStrokes.every(c => chinaColours.includes(c)), `china: every path uses a journey colour (${chinaStrokes.join(",")})`);
+  assert(chinaStrokes.every((c) => chinaColours.includes(c)), `china: every path uses a journey colour (${chinaStrokes.join(",")})`);
 
   await b.navigate("/?trip=japan");
   await b.sleep(1500);
-  const japanPaths = await b.evalJs("document.querySelectorAll('path.leaflet-interactive').length");
+  const japanPaths = await count(b, "path.leaflet-interactive");
   assert(japanPaths === 8, `japan: 4 main legs + 4 day trips (got ${japanPaths})`);
   const dashed = await b.evalJs("[...document.querySelectorAll('path.leaflet-interactive')].filter(p => p.getAttribute('stroke-dasharray')).length");
   assert(dashed === 4, `japan: 4 dashed day-trip paths (got ${dashed})`);
   const japanStrokes = await b.evalJs("[...new Set([...document.querySelectorAll('path.leaflet-interactive')].map(p => p.getAttribute('stroke')))]");
   const japanColours = ["#d6336c", "#7048e8", "#1c7ed6", "#2f9e44", "#e8590c"];
-  assert(japanStrokes.every(c => japanColours.includes(c)), `japan: every path uses a journey colour (${japanStrokes.join(",")})`);
+  assert(japanStrokes.every((c) => japanColours.includes(c)), `japan: every path uses a journey colour (${japanStrokes.join(",")})`);
 
   await b.evalJs("document.querySelector('path.leaflet-interactive').dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
   const tipReady = await b.waitFor("!!document.querySelector('.leaflet-tooltip.leg')", 5000);
@@ -238,122 +251,126 @@ async function testLegs(b) {
   assert(tipText.includes("Click for details and pictures"), "leg tooltip invites the popup");
   const tipPic = await b.evalJs("document.querySelector('.leaflet-tooltip.leg img.tt')?.getAttribute('src') || ''");
   assert(tipPic.endsWith("img/gero-onsen-1.jpg"), `leg tooltip shows the destination photo (got ${tipPic})`);
+
+  await click(b, "path.leaflet-interactive", 0);
+  assert(await b.waitFor("!!document.querySelector('.leaflet-popup .pop[data-kind=\"leg\"]')", 5000), "clicking a leg opens its rich card");
+  const legPopup = await b.evalJs("document.querySelector('.leaflet-popup .pop[data-kind=\"leg\"]')?.textContent || ''");
+  assert(legPopup.includes("Osaka → Gero Onsen") && legPopup.includes("Google Maps"), "leg card shows the route and Google Maps link");
   assert(b.exceptions.length === 0, `no page exceptions while drawing legs (${b.exceptions.join(" | ")})`);
+}
+
+async function testPanels(b) {
+  await b.navigate("/?trip=japan");
+  await b.sleep(1200);
+  await click(b, "#view-itin");
+  assert(await b.waitFor("document.getElementById('panel').classList.contains('open')", 4000), "itinerary: panel opens");
+  assert((await b.evalJs("document.getElementById('panel-title').textContent")) === "Itinerary", "itinerary: panel title");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "Hokuriku 2 · 12 nights", "itinerary: kicker names trip and nights");
+  assert((await count(b, "#panel-body .day-card")) === 9, "itinerary: one card per base and day trip");
+  assert((await count(b, "#panel-body .day-card.base")) === 5, "itinerary: 5 base cards");
+  assert((await count(b, "#panel-body .day-card.trip")) === 4, "itinerary: 4 green day-trip cards");
+  const itinText = await b.evalJs("document.getElementById('panel-body').textContent");
+  assert(itinText.includes("Kyoto") && itinText.includes("Candeo Hotel"), "itinerary: cards carry activities and hotels");
+  assert((await b.evalJs("document.getElementById('view-itin').getAttribute('aria-pressed')")) === "true", "itinerary: active button pressed");
+
+  await click(b, "#panel-body .day-card.base .day-btn", 0);
+  assert(await b.waitFor("!document.getElementById('panel').classList.contains('open')", 4000), "itinerary: Show on map closes the panel");
+  assert(await b.waitFor("!!document.querySelector('.leaflet-popup .pop[data-key=\"Osaka\"]')", 5000), "itinerary: Show on map opens the Osaka popup");
+  assert((await b.evalJs("document.querySelector('.leaflet-popup').textContent")).includes("Candeo Hotel"), "itinerary: focused popup is Osaka");
+
+  await click(b, ".leaflet-popup .see-day");
+  assert(await b.waitFor("document.getElementById('panel').classList.contains('open')", 4000), "popup: See itinerary reopens the itinerary panel");
+  assert(await b.waitFor("!!document.querySelector('.day-card[data-stop=\"Osaka\"]')", 3000), "popup: itinerary panel has the Osaka card");
+  assert((await b.evalJs("document.querySelector('.day-card[data-stop=\"Osaka\"]').classList.contains('flash')")) === true, "popup: Osaka card flashes after the jump");
+
+  await click(b, "#view-budget");
+  assert(await b.waitFor("document.getElementById('panel-title').textContent === 'Budget'", 4000), "budget: panel opens from the view switch");
+  assert((await b.evalJs("document.querySelector('.budget-total')?.textContent")) === "$2,634", "budget: Japan on-ground total in USD");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "per person · USD", "budget: kicker names currency");
+  assert((await count(b, ".budget-mini .mini-card")) === 2, "budget: accommodation and transport mini cards");
+  assert((await count(b, ".budget-day-table tbody tr")) === 9, "budget: by-stop table has one row per place");
+  const miniText = await b.evalJs("document.querySelector('.budget-mini').textContent");
+  assert(miniText.includes("$1,305") && miniText.includes("$198"), "budget: stay and transport estimates are separate");
+  assert((await b.evalJs("document.querySelector('.budget-hero').textContent")).includes("listed separately"), "budget: hero explains what is excluded");
+
+  await click(b, "#view-about");
+  assert(await b.waitFor("document.getElementById('panel-title').textContent === 'About this trip'", 4000), "about: panel opens from the view switch");
+  assert((await count(b, ".about-fact")) === 4, "about: four facts");
+  assert((await count(b, ".about-car .trk img")) === 6, "about: hero carousel has six photos");
+  assert(await b.waitFor("[...document.querySelectorAll('.about-car .trk img')].every(i => i.complete && i.naturalWidth > 0)", 12000), "about: carousel photos decode");
+  assert((await count(b, ".timeline li")) === 5, "about: route timeline lists every base");
+  assert((await b.evalJs("document.getElementById('panel-body').textContent")).includes("How to read the map"), "about: explains the map");
+  await click(b, ".about-car .nx");
+  assert(await b.waitFor("document.querySelector('.about-car .ct')?.textContent === '2/6'", 4000), "about: carousel next arrow advances");
+  await click(b, "#panel-close");
+  assert(await b.waitFor("!document.getElementById('panel').classList.contains('open')", 4000), "panel: close button closes it");
+  assert((await b.evalJs("document.getElementById('view-about').getAttribute('aria-pressed')")) === "false", "panel: pressed state clears on close");
+  assert(b.exceptions.length === 0, `no page exceptions in panel checks (${b.exceptions.join(" | ")})`);
 }
 
 async function testToggle(b) {
   await b.navigate("/?trip=japan");
-  assert(await b.waitFor("document.querySelectorAll('#journeys button').length === 3", 5000), "toggle: one button per journey");
-  assert(await b.click("#journeys button[data-journey='china']"), "toggle: china button exists");
-  assert(await b.waitFor("document.title === 'Guangzhou 2'", 5000), "toggle: clicking china switches the map");
+  await b.sleep(1000);
+  assert((await count(b, "#journeys button")) === 3, "toggle: one button per journey");
+  assert(await click(b, "#journeys button[data-journey='china']", 0), "toggle: china button exists");
+  assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "toggle: clicking china switches the map");
   assert((await b.evalJs("location.search")) === "?trip=china", "toggle: url mirrors the journey");
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-marker-icon .stop').length")) === 5, "toggle: china markers after switch");
-  assert((await b.evalJs("document.getElementById('stats').textContent")).includes("6 nights"), "toggle: china stats after switch");
+  assert((await count(b, ".leaflet-marker-icon .stop")) === 5, "toggle: china markers after switch");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$2,246"), "toggle: budget pill follows the journey");
 
   for (const id of ["japan", "china", "japan"]) {
     await b.evalJs(`document.querySelector("#journeys button[data-journey='${id}']").click()`);
     await b.sleep(400);
   }
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-marker-icon .stop').length")) === 9, "toggle: japan markers after repeated switching");
-  assert((await b.evalJs("document.querySelectorAll('#stay-sel option').length")) === 5, "toggle: stay options never duplicate");
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-control-layers').length")) === 1, "toggle: one layer control");
-  assert((await b.evalJs("document.querySelectorAll('.legend').length")) === 1, "toggle: one legend");
+  assert((await count(b, ".leaflet-marker-icon .stop")) === 9, "toggle: japan markers after repeated switching");
+  assert((await count(b, ".legend")) === 1, "toggle: one legend");
   assert((await b.evalJs("localStorage.getItem('tripmap_journey')")) === "japan", "toggle: last choice stored");
 
   await b.navigate("/?trip=china");
-  assert(await b.waitFor("document.title === 'Guangzhou 2'", 5000), "url wins over stored journey");
+  assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "url wins over stored journey");
 
   await b.navigate("/");
   await b.evalJs("localStorage.clear()");
   await b.navigate("/?trip=nope");
-  assert(await b.waitFor("document.title === 'Hokuriku 2'", 5000), "unknown trip falls back to japan");
+  assert(await b.waitFor("document.title === 'Hokuriku 2'", 8000), "unknown trip falls back to japan");
   assert((await b.evalJs("location.search")) === "?trip=japan", "unknown trip is replaced in the url");
 
   await b.navigate("/?trip=china");
   await b.navigate("/");
-  assert(await b.waitFor("document.title === 'Guangzhou 2'", 5000), "no query string uses the stored journey");
+  assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "no query string uses the stored journey");
 
   await b.addInitScript("const f = window.fetch; window.fetch = (...a) => new Promise(r => setTimeout(() => r(f(...a)), 3000));");
   await b.navigate("/?trip=japan");
   await b.sleep(500);
   await b.evalJs("document.querySelector(\"#journeys button[data-journey='china']\").click()");
   await b.sleep(4000);
-  const pathsAfter = await b.evalJs("document.querySelectorAll('path.leaflet-interactive').length");
+  const pathsAfter = await count(b, "path.leaflet-interactive");
   const greensAfter = await b.evalJs("[...document.querySelectorAll('path.leaflet-interactive')].filter(p => p.getAttribute('stroke') === '#2f9e44').length");
   assert(pathsAfter === 4 && greensAfter === 0, `switch during slow route lookups keeps china's lines (paths ${pathsAfter}, japan-green ${greensAfter})`);
   await b.clearInitScripts();
-  assert(b.exceptions.length === 0, `no page exceptions while toggling (${b.exceptions.join(" | ")})`);
-}
 
-async function testRegressions(b) {
-  // Boot exactly once: with storage blocked so no cache can hide a second
-  // mount, no route URL may be requested twice.
-  await b.addInitScript(`
-    Storage.prototype.getItem = function(){ throw new Error('blocked') };
-    Storage.prototype.setItem = function(){ throw new Error('blocked') };
-    window.__osrmCalls = 0; window.__osrmUrls = new Set();
-    const f = window.fetch;
-    window.fetch = (...a) => {
-      const u = String(a[0]);
-      if (u.includes('router.project-osrm.org')) { window.__osrmCalls++; window.__osrmUrls.add(u); }
-      return f(...a);
-    };`);
-  await b.navigate("/?trip=japan");
-  await b.sleep(2500);
-  const osrm = JSON.parse(await b.evalJs("JSON.stringify({calls: window.__osrmCalls, unique: window.__osrmUrls.size})"));
-  assert(osrm.calls === osrm.unique, `boot mounts once: no route requested twice (${osrm.calls} calls, ${osrm.unique} urls)`);
-  await b.clearInitScripts();
-
-  // Base-layer control keeps the original human labels.
-  await b.navigate("/?trip=china");
-  await b.sleep(800);
-  const chinaLayers = await b.evalJs("document.querySelector('.leaflet-control-layers-base')?.innerText || ''");
-  assert(chinaLayers.includes("Clean (CARTO Voyager)") && chinaLayers.includes("Light grey (CARTO Positron)") && chinaLayers.includes("OpenStreetMap standard"), "china: layer control uses display names");
-  await b.navigate("/?trip=japan");
-  await b.sleep(800);
-  const japanLayers = await b.evalJs("document.querySelector('.leaflet-control-layers-base')?.innerText || ''");
-  assert(japanLayers.includes("English labels (GSI Japan)"), "japan: GSI layer keeps its display name");
-  assert(!/voyager|positron|gsi/.test(japanLayers), "layer control never shows registry keys");
-
-  // Unreachable photos degrade to the existing empty state.
-  await b.blockUrls(["*Special:FilePath*"]);
-  await b.navigate("/?trip=china");
+  await b.navigate("/?trip=italy");
   await b.sleep(1200);
-  await b.evalJs("document.querySelectorAll('.leaflet-marker-icon')[0].dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
-  const degraded = await b.waitFor("!!document.querySelector('.leaflet-popup .none')", 8000);
-  assert(degraded, "china: blocked photos fall back to 'No picture yet'");
-  const degradedText = await b.evalJs("document.querySelector('.leaflet-popup .none')?.textContent || ''");
-  assert(degradedText.includes("No picture yet"), "china: fallback text is the original empty state");
-  const brokenImgs = await b.evalJs("document.querySelectorAll('.leaflet-popup img').length");
-  assert(brokenImgs === 0, `china: failed images are removed from the carousel (${brokenImgs} left)`);
-  await b.evalJs("document.querySelector('path.leaflet-interactive')?.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
-  await b.sleep(600);
-  const tipImgs = await b.evalJs("document.querySelectorAll('.leaflet-tooltip.leg img').length");
-  assert(tipImgs === 0, `leg tooltip drops a failed photo (${tipImgs} left)`);
-  await b.unblockUrls();
-
-  // A drawn fallback must still be upgraded by a real road lookup.
-  await b.navigate("/");
-  await b.evalJs("localStorage.clear()");
-  await b.navigate("/?trip=japan");
-  await b.sleep(3000);
-  const asked = await b.evalJs("performance.getEntriesByType('resource').some(e => e.name.includes('137.97,36.24'))");
-  assert(asked, "japan: Takayama>Matsumoto asks OSRM even though a fallback is drawn");
-  assert(b.exceptions.length === 0, `no exceptions in the regression pass (${b.exceptions.join(" | ")})`);
+  await click(b, "#view-budget");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$4,928'", 4000), "toggle: Italy budget opens");
+  await click(b, "#journeys button[data-journey='china']");
+  assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "toggle with panel open: switches journey");
+  assert((await b.evalJs("document.getElementById('panel').classList.contains('open')")) === true, "toggle with panel open: keeps panel open");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$2,246'", 4000), "toggle with panel open: refreshes budget for China");
+  assert((await b.evalJs("document.querySelector('.day-card, .budget-day-table tbody')?.textContent || ''")).length > 0, "toggle with panel open: content is re-rendered");
+  assert(b.exceptions.length === 0, `no page exceptions while toggling (${b.exceptions.join(" | ")})`);
 }
 
 async function testItaly(b) {
   await b.navigate("/?trip=italy");
   assert(await b.waitFor("document.title === 'Italy & France'", 8000), "italy: title is Italy & France");
-  assert((await b.evalJs("document.querySelector('#bar #sub .en').textContent")) === "24 nights · all by train", "italy: sub line");
-  assert((await b.evalJs("document.querySelectorAll('.leaflet-marker-icon .stop').length")) === 20, "italy: 20 markers (7 stops + 13 day trips)");
-  assert((await b.evalJs("document.querySelectorAll('#stay-sel option').length")) === 7, "italy: 7 stay options");
-  assert((await b.evalJs("document.querySelector('#stay-sel option').textContent")).startsWith("Milan · 2 nights"), "italy: first stay is Milan");
-  const stats = await b.evalJs("document.getElementById('stats').textContent");
-  assert(stats.includes("24 nights") && stats.includes("€"), "italy: stats show 24 nights in euros");
-  assert((await b.evalJs("document.querySelectorAll('.legend div i').length")) === 5, "italy: legend lists 5 families");
+  assert((await b.evalJs("document.getElementById('sub').textContent")) === "Italy & France · 24 nights · all by train", "italy: brand subline");
+  assert((await b.evalJs("document.getElementById('title').textContent")) === "Trip Maps", "italy: brand title stays Trip Maps");
+  assert((await count(b, ".leaflet-marker-icon .stop")) === 20, "italy: 20 markers (7 stops + 13 day trips)");
+  assert((await count(b, ".legend .sw:not(.dashed)")) === 5, "italy: legend lists 5 families");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$4,928"), "italy: budget pill shows USD total");
   await b.sleep(1500);
-  assert((await b.evalJs("document.querySelectorAll('path.leaflet-interactive').length")) === 19, "italy: 19 rail legs");
+  assert((await count(b, "path.leaflet-interactive")) === 19, "italy: 19 rail legs");
   const markerLabels = await b.evalJs("[...document.querySelectorAll('.leaflet-tooltip')].map(t => t.textContent).join('|')");
   assert(markerLabels.includes("Aix-en-Provence"), "italy: aix-en-provence is a day trip");
   assert(!markerLabels.includes("Monaco"), "italy: monaco is gone");
@@ -383,32 +400,118 @@ async function testColours(b) {
 async function testBilingual(b) {
   await b.navigate("/?trip=italy");
   await b.sleep(1500);
-  assert((await b.evalJs("document.querySelectorAll('.vi').length")) > 10, "italy: vietnamese lines are rendered");
-  const subtitle = await b.evalJs("document.getElementById('sub').textContent");
-  assert(subtitle.includes("24 đêm"), `italy: sub line has vietnamese (${subtitle})`);
+  assert((await b.evalJs("document.documentElement.lang")) === "en", "bilingual: English is the default");
+  assert((await count(b, ".vi")) === 0, "bilingual: English mode does not stack Vietnamese lines");
 
+  await click(b, "#lang-vi");
+  assert(await b.waitFor("document.documentElement.lang === 'vi'", 3000), "bilingual: VI switches the page language");
+  assert((await b.evalJs("document.title")) === "Ý & Pháp", "bilingual: document title is Vietnamese");
+  assert((await b.evalJs("document.getElementById('sub').textContent")).includes("24 đêm"), "bilingual: brand subline is Vietnamese");
+  assert((await b.evalJs("document.getElementById('site-logo').getAttribute('src')")) === "img/uebsite-logo-vi.png", "bilingual: logo switches to the Vietnamese lockup");
+  assert((await b.evalJs("document.getElementById('view-itin').textContent")) === "Lịch trình", "bilingual: panel buttons translate");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("129.614.000 ₫"), "bilingual: currency follows language (VND)");
   const legendText = await b.evalJs("document.querySelector('.legend')?.textContent || ''");
-  assert(legendText.includes("Tàu cao tốc"), "legend is bilingual");
-  assert(legendText.includes("23/11/2026"), "legend shows the rate date");
+  assert(legendText.includes("Tàu cao tốc"), "bilingual: legend is Vietnamese");
+  assert(legendText.includes("23/11/2026") && legendText.includes("₫"), "bilingual: legend shows the rate date in VND");
 
-  // Paris is the 7th stop marker; open it and read the stay line.
-  await b.evalJs("document.querySelectorAll('.leaflet-marker-icon')[6].dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
-  await b.waitFor("!!document.querySelector('.leaflet-popup')", 8000);
+  await click(b, "#view-budget");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '129.614.000 ₫'", 4000), "bilingual: budget hero is VND");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "mỗi người · VND", "bilingual: budget kicker is VND");
+  await click(b, "#panel-close");
+
+  await b.evalJs("document.querySelectorAll('.leaflet-marker-icon')[6].click()");
+  assert(await b.waitFor("document.querySelector('.leaflet-popup .pop h3')?.textContent.startsWith('Paris')", 5000), "bilingual: Paris popup opens");
   const paris = await b.evalJs("document.querySelector('.leaflet-popup')?.textContent || ''");
-  assert(paris.includes("Ở với gia đình"), "paris: free stay is a sentence in vietnamese");
-  assert(!paris.includes("€0"), "paris: no zero accommodation figure");
+  assert(paris.includes("Ở với gia đình"), "bilingual: Paris free stay is a Vietnamese sentence");
+  assert(!paris.includes("€0") && !paris.includes("₫0"), "bilingual: no zero accommodation figure");
+  assert(paris.includes("20.942.000 ₫"), "bilingual: popup budget is in VND");
 
-  await b.evalJs("document.querySelectorAll('.leaflet-marker-icon')[0].dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
-  await b.waitFor("document.querySelector('.leaflet-popup-content h3')?.textContent.startsWith('Milan')", 8000);
-  const milan = await b.evalJs("document.querySelector('.leaflet-popup')?.textContent || ''");
-  assert(milan.includes("≈") && milan.includes("₫"), "amounts carry a VND equivalent");
-  assert(milan.includes("€360"), "original currency is still shown");
+  await click(b, "#lang-en");
+  assert(await b.waitFor("document.documentElement.lang === 'en'", 3000), "bilingual: EN switches back");
+  assert(await b.waitFor("document.querySelector('.leaflet-popup')?.textContent.includes('Staying with family')", 4000), "bilingual: open popup translates back to English");
+  const parisEn = await b.evalJs("document.querySelector('.leaflet-popup')?.textContent || ''");
+  assert(parisEn.includes("$796"), `bilingual: Paris on-ground budget in USD (${parisEn.slice(0, 160)})`);
+
+  await b.evalJs("document.querySelectorAll('.leaflet-marker-icon')[0].click()");
+  assert(await b.waitFor("document.querySelector('.leaflet-popup .pop h3')?.textContent.startsWith('Milan')", 5000), "bilingual: Milan popup opens");
+  let milan = await b.evalJs("document.querySelector('.leaflet-popup')?.textContent || ''");
+  assert(milan.includes("Hotel in Porta Venezia") && milan.includes("$753"), "bilingual: English popup shows English hotel and USD");
+  assert(!milan.includes("₫") && !milan.includes("≈"), "bilingual: English popup shows one currency, not a VND equivalent");
+
+  await click(b, "#lang-vi");
+  assert(await b.waitFor("document.querySelector('.leaflet-popup')?.textContent.includes('Khách sạn ở Porta Venezia')", 4000), "bilingual: open popup re-renders in Vietnamese");
+  milan = await b.evalJs("document.querySelector('.leaflet-popup')?.textContent || ''");
+  assert(milan.includes("19.810.000 ₫"), "bilingual: Milan on-ground budget in VND");
+  assert(b.exceptions.length === 0, `no exceptions in bilingual checks (${b.exceptions.join(" | ")})`);
+}
+
+async function testRegressions(b) {
+  // Boot exactly once: with storage blocked so no cache can hide a second
+  // mount, no route URL may be requested twice.
+  await b.addInitScript(`
+    Storage.prototype.getItem = function(){ throw new Error('blocked') };
+    Storage.prototype.setItem = function(){ throw new Error('blocked') };
+    window.__osrmCalls = 0; window.__osrmUrls = new Set();
+    const f = window.fetch;
+    window.fetch = (...a) => {
+      const u = String(a[0]);
+      if (u.includes('router.project-osrm.org')) { window.__osrmCalls++; window.__osrmUrls.add(u); }
+      return f(...a);
+    };`);
+  await b.navigate("/?trip=japan");
+  await b.sleep(2500);
+  const osrm = JSON.parse(await b.evalJs("JSON.stringify({calls: window.__osrmCalls, unique: window.__osrmUrls.size})"));
+  assert(osrm.calls === osrm.unique, `boot mounts once: no route requested twice (${osrm.calls} calls, ${osrm.unique} urls)`);
+  await b.clearInitScripts();
+
+  // No floating layer control; the clean CARTO Voyager layer is the only base.
+  await b.navigate("/?trip=china");
+  await b.sleep(1000);
+  assert((await count(b, ".leaflet-control-layers")) === 0, "map: no layer control in the redesigned shell");
+  assert((await count(b, ".leaflet-tile-pane .leaflet-layer")) === 1, "map: one base tile layer");
+
+  // Unreachable photos degrade to the existing empty state.
+  await b.blockUrls(["*Special:FilePath*"]);
+  await b.navigate("/?trip=china");
+  await b.sleep(1200);
+  await openMarker(b, 0);
+  const degraded = await b.waitFor("!!document.querySelector('.leaflet-popup .none')", 8000);
+  assert(degraded, "china: blocked photos fall back to 'No picture yet'");
+  const degradedText = await b.evalJs("document.querySelector('.leaflet-popup .none')?.textContent || ''");
+  assert(degradedText.includes("No picture yet"), "china: fallback text is the localised empty state");
+  const brokenImgs = await count(b, ".leaflet-popup img");
+  assert(brokenImgs === 0, `china: failed images are removed from the carousel (${brokenImgs} left)`);
+  await b.evalJs("document.querySelector('path.leaflet-interactive')?.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
+  await b.sleep(600);
+  const tipImgs = await count(b, ".leaflet-tooltip.leg img");
+  assert(tipImgs === 0, `leg tooltip drops a failed photo (${tipImgs} left)`);
+  await b.unblockUrls();
+
+  // A drawn fallback must still be upgraded by a real road lookup.
+  await b.navigate("/");
+  await b.evalJs("localStorage.clear()");
+  await b.navigate("/?trip=japan");
+  await b.sleep(3000);
+  const asked = await b.evalJs("performance.getEntriesByType('resource').some(e => e.name.includes('137.97,36.24'))");
+  assert(asked, "japan: Takayama>Matsumoto asks OSRM even though a fallback is drawn");
+
+  // When Leaflet cannot load, the panels still work over a photo fallback.
+  await b.blockUrls(["*leaflet.min.js*", "*leaflet.min.css*"]);
+  await b.navigate("/?trip=china");
+  assert(await b.waitFor("document.getElementById('map').classList.contains('map-fallback')", 8000), "fallback: map shows a fallback card when Leaflet is blocked");
+  assert((await b.evalJs("document.getElementById('map').textContent")).includes("The map couldn't load."), "fallback: explains the map failure");
+  await click(b, "#view-itin");
+  assert(await b.waitFor("document.getElementById('panel').classList.contains('open')", 4000), "fallback: itinerary still opens");
+  assert((await count(b, ".day-card")) === 5, "fallback: itinerary renders all five China cards");
+  await b.unblockUrls();
+  assert(b.exceptions.length === 0, `no exceptions in the regression pass (${b.exceptions.join(" | ")})`);
 }
 
 async function main() {
   await withBrowser(async (b) => {
     await testMount(b);
     await testLegs(b);
+    await testPanels(b);
     await testToggle(b);
     await testItaly(b);
     await testColours(b);
@@ -424,4 +527,3 @@ main().catch((e) => {
   console.error(`smoke: harness error: ${e.message}`);
   process.exit(1);
 });
-

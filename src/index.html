@@ -1,56 +1,291 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip Maps</title>
+<meta name="description" content="Interactive maps, stop-by-stop plans, budgets and trip overviews for China, Japan and Europe.">
+<meta name="theme-color" content="#e8590c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8590c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
-html,body{height:100%;margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2328}
-#bar{position:absolute;z-index:1000;top:10px;left:56px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
-.pill{background:#fff;border-radius:10px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:auto}
-.pill b{font-size:15px}
-.bar-sub{font-size:11px;opacity:.55;margin-top:1px}
-#journeys{display:flex;gap:4px;padding:4px}
-.jbtn{border:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}
-.jbtn[aria-pressed="true"]{background:#1f2328;color:#fff}
-#map{height:100%}
-.legend{background:#fff;padding:8px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:13px}
-.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.stop{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #1f2328;box-sizing:border-box}
-.stop.t{width:14px;height:14px;border:3px solid #6b7280}
-.hl .stop{background:#f59e0b;border-color:#b45309;box-shadow:0 0 0 5px rgba(245,158,11,.35)}
-#stay-sel{font:inherit;font-size:12px;border:0;background:transparent;color:inherit;max-width:210px}
-.lbl{background:rgba(255,255,255,.85);border:0;box-shadow:none;font-weight:700;padding:1px 5px}
-.pop{width:250px}.pop .ph{height:115px;margin:-1px -1px 8px;border-radius:10px 10px 0 0;background:#eee center/cover;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px}
-.pop h3{margin:0}.pop .rg{color:#6b7280;font-size:12px;margin-bottom:6px}
-.pop dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.pop dt{color:#6b7280}.pop dd{margin:0}
-.pop button,.pop a{font:inherit;font-size:12px;margin:8px 6px 0 0;padding:4px 8px;border:1px solid #d0d0d0;border-radius:7px;background:#f7f7f7;color:#1f2328;cursor:pointer;text-decoration:none;display:inline-block}
-.leaflet-popup-content{margin:12px 14px}
-.car{position:relative;height:130px;margin:-1px -1px 8px;border-radius:10px 10px 0 0;overflow:hidden;background:#eee}
-.trk{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x;-webkit-user-select:none;user-select:none}.trk::-webkit-scrollbar{display:none}.trk.dragging{cursor:grabbing;scroll-snap-type:none}
-.trk img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;-webkit-user-drag:none;user-select:none;pointer-events:none}
-.pop .nv{position:absolute;top:50%;transform:translateY(-50%);margin:0;width:26px;height:26px;padding:0;border-radius:50%;background:rgba(255,255,255,.85);font-size:16px;line-height:1}
-.pop .pv{left:6px}.pop .nx{right:6px}
-.ct{position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:1px 6px;border-radius:8px}
-.none{height:100%;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px}
-.leaflet-tooltip.leg{font-size:13px;line-height:1.4}.tt{display:block;width:190px;height:95px;object-fit:cover;border-radius:6px;margin-bottom:4px}
-/* Vietnamese sits under the English text, smaller and muted. */
-.vi{display:block;font-size:12px;line-height:1.3;color:#6b7280;font-weight:400}
-.pop .vi{font-size:11px}
-.legend .vi,#stats .vi{font-size:10.5px}
-#title .vi{font-size:11px;color:#6b7280;font-weight:500}
-.jbtn .vi{font-size:10px;color:#8a8a8a}
-.jbtn[aria-pressed="true"] .vi{color:#d0d0d0}
+:root{
+ --ink:#17212b;--ink-2:#26333f;--muted:#5f6b76;--faint:#8b949c;
+ --paper:#fffdf9;--surface:#ffffff;--line:#e8e2d8;--sand:#f6f1e9;
+ --orange:#e8590c;--orange-dark:#c2410c;--orange-soft:#fff0e6;
+ --red:#d6336c;--purple:#7048e8;
+ --green:#2f9e44;--green-dark:#1b7a33;--green-soft:#e7f7ec;--green-line:#b2e2c0;
+ --shadow:0 8px 28px rgba(23,33,43,.16),0 1px 3px rgba(23,33,43,.10);
+ --font-display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 var(--font-ui);color:var(--ink);background:#e9e4da;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit}
+.skip{position:fixed;left:12px;top:-70px;z-index:3000;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;transition:top .15s ease}
+.skip:focus{top:10px}
+#bar{position:fixed;z-index:1200;top:12px;left:58px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;pointer-events:none}
+body.panel-open #bar{z-index:1400}
+@media (min-width:761px){body.panel-open #bar{right:454px}}
+.pill{pointer-events:auto;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(23,33,43,.08);border-radius:15px;box-shadow:var(--shadow)}
+.brand-pill{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;min-height:48px}
+.brand-dot{width:11px;height:11px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(232,89,12,.16);flex:0 0 auto}
+#title{display:block;font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.05;letter-spacing:-.2px}
+.bar-sub{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;max-width:330px;overflow:hidden;text-overflow:ellipsis}
+.view-switch{display:flex;gap:2px;padding:4px;min-height:48px;align-items:center}
+.view-btn{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:600;padding:9px 13px;border-radius:11px;cursor:pointer;transition:background .16s ease,color .16s ease,transform .16s ease;white-space:nowrap}
+.view-btn:hover{background:#f3eee6}
+.view-btn:active{transform:translateY(1px)}
+.view-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang-switch{display:flex;gap:2px;padding:4px;min-height:48px;align-items:center}
+.logo-pill{margin-left:auto;display:flex;align-items:center;justify-content:center;padding:6px 12px;min-height:48px;background:#fff}
+.logo-pill img{display:block;height:34px;width:auto;max-width:200px}
+.cur-btn{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:11px;cursor:pointer;transition:background .16s ease,color .16s ease;white-space:nowrap;min-width:46px}
+.cur-btn:hover{background:#f3eee6}
+.cur-btn[aria-pressed="true"]{background:var(--green);color:#fff}
+.view-btn:focus-visible,.cur-btn:focus-visible,.total-pill:focus-visible,#panel-close:focus-visible,.day-btn:focus-visible,.see-day:focus-visible,.nv:focus-visible,.legend-toggle:focus-visible{outline:3px solid rgba(232,89,12,.6);outline-offset:2px}
+.total-pill{border:0;background:var(--ink);color:#fff;display:flex;align-items:baseline;gap:8px;padding:9px 14px;border-radius:15px;cursor:pointer;min-height:48px;text-align:left;transition:transform .16s ease,background .16s ease}
+.total-pill:hover{background:#0d1620;transform:translateY(-1px)}
+.total-pill:active{transform:translateY(0)}
+.total-pill .tp-kicker{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.65;font-weight:700}
+.total-pill strong{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:1}
+.total-pill .tp-unit{font-size:10.5px;opacity:.72}
+#map{position:fixed;inset:0;z-index:0;background:#e9e5dd}
+#map.map-fallback{display:flex;align-items:center;justify-content:center;padding:136px 20px 44px;background:#17212b center/cover no-repeat}
+#map.map-fallback::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,32,.55),rgba(13,22,32,.74))}
+.map-fallback-card{position:relative;max-width:480px;background:rgba(255,253,249,.97);padding:26px 26px 24px;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.map-fallback-card h2{font-family:var(--font-display);font-size:28px;line-height:1.08;letter-spacing:-.4px;margin:0 0 8px}
+.map-fallback-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.leaflet-top.leaflet-right{top:calc(var(--bar-h,68px) + 16px);right:8px}
+.leaflet-control-zoom{border:0!important;box-shadow:var(--shadow)!important;border-radius:12px!important;overflow:hidden}
+.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:34px!important;color:var(--ink)!important;background:#fffdf9!important;border-bottom:1px solid #eee8df!important}
+.leaflet-control-zoom a:hover{background:#fff3e8!important;color:var(--orange-dark)!important}
+.leaflet-control-attribution{background:rgba(255,253,249,.82)!important;font-size:10px!important;border-radius:8px 0 0 0;padding:2px 6px!important}
+.mk{background:transparent;border:0}
+.mk .stop{width:100%;height:100%;border-radius:50%;background:#fffdf9;border:4px solid var(--ink);box-shadow:0 2px 6px rgba(13,22,32,.28);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.mk .stop.base{border:5px solid var(--orange);box-shadow:0 0 0 6px rgba(232,89,12,.18),0 2px 6px rgba(13,22,32,.3)}
+.mk .stop.trip{border:3px solid var(--ink)}
+.mk:hover .stop{transform:scale(1.12)}
+.mk.hl .stop{background:var(--orange);border-color:var(--orange-dark);box-shadow:0 0 0 8px rgba(232,89,12,.26)}
+.leaflet-tooltip.lbl{background:rgba(255,253,249,.95);border:1px solid rgba(23,33,43,.10);border-radius:9px;box-shadow:0 2px 8px rgba(13,22,32,.14);font:600 11.5px/1.25 var(--font-ui);color:var(--ink);padding:3px 7px;white-space:nowrap}
+.leaflet-tooltip.lbl::before{display:none}
+.leaflet-tooltip.lbl-home{font-size:12.5px;padding:4px 9px;border-color:rgba(232,89,12,.35)}
+.leaflet-popup-content-wrapper{border-radius:18px;box-shadow:0 16px 50px rgba(13,22,32,.28),0 2px 6px rgba(13,22,32,.12);padding:0;overflow:hidden;background:var(--paper)}
+.leaflet-popup-content{margin:0!important;width:420px!important;max-height:min(82vh,840px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#d6cfc4 transparent}
+.leaflet-popup-tip{background:var(--paper);box-shadow:0 3px 8px rgba(13,22,32,.16)}
+.leaflet-popup-close-button{top:9px!important;right:9px!important;width:30px!important;height:30px!important;border-radius:50%!important;background:rgba(255,253,249,.94)!important;color:var(--ink)!important;font:20px/28px var(--font-ui)!important;box-shadow:0 2px 8px rgba(13,22,32,.22);z-index:5}
+.leaflet-popup-close-button:hover{background:#fff!important;color:var(--orange-dark)!important}
+.pop{width:420px;font-family:var(--font-ui)}
+.car{position:relative;height:224px;overflow:hidden;background:#e9e5dd}
+.trk{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x;-webkit-user-select:none;user-select:none}
+.trk::-webkit-scrollbar{display:none}
+.trk.dragging{cursor:grabbing;scroll-snap-type:none}
+.trk img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;pointer-events:none;-webkit-user-drag:none;user-select:none;display:block}
+.car .nv{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;border:0;border-radius:50%;background:rgba(255,253,249,.94);color:var(--ink);font:600 18px/1 var(--font-ui);cursor:pointer;box-shadow:0 2px 8px rgba(13,22,32,.24);display:grid;place-items:center;z-index:2;transition:transform .15s ease,background .15s ease}
+.car .nv:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.car .pv{left:8px}.car .nx{right:8px}
+.car .ct{position:absolute;bottom:9px;right:10px;background:rgba(13,22,32,.62);color:#fff;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.car .none{height:100%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:12px;background:linear-gradient(135deg,#f6f1e9,#ebe4d8)}
+.pop-body{padding:14px 16px 15px}
+.pop-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.badge{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--orange-soft);color:var(--orange-dark)}
+.badge.base{background:var(--orange-soft);color:var(--orange-dark)}
+.badge.trip{background:var(--green-soft);color:var(--green-dark)}
+.badge.credit{background:#f3eee6;color:var(--muted)}
+.pop h3{font-family:var(--font-display);font-size:23px;line-height:1.08;letter-spacing:-.3px;margin:0 0 3px}
+.pop .region{font-size:11px;color:var(--muted);margin:0 0 8px}
+.pop .summary{font-size:12.5px;line-height:1.48;margin:0 0 4px;color:#2b3742}
+.pop-sec{margin-top:11px}
+.pop-sec h4{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.pop-sec p{font-size:12px;line-height:1.46;margin:0}
+.pop-sec ul{margin:0;padding-left:16px}
+.pop-sec li{font-size:12px;line-height:1.44;margin-bottom:3px}
+.pop-sec .muted,.pop .muted{color:var(--muted);font-size:11px}
+.pop a.hl,.hl{color:var(--orange-dark);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.budget-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:9px 11px;border-radius:12px;background:#fbf4ec;border:1px solid #f1e1d2}
+.budget-strip .bs-label{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.budget-strip .bs-label small{display:block;font-weight:500;letter-spacing:0;text-transform:none;font-size:10px;color:var(--muted);margin-top:1px}
+.budget-strip strong{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.see-day{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:8px 14px;font:600 11.5px var(--font-ui);cursor:pointer;text-decoration:none;transition:background .16s ease,transform .16s ease}
+.see-day:hover{background:var(--orange);transform:translateY(-1px)}
+.pop a.day-btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:10px}
+.leaflet-tooltip.leg{font:12px/1.4 var(--font-ui);border-radius:13px;padding:10px 11px;border:0;box-shadow:var(--shadow);white-space:normal;max-width:230px;color:var(--ink);background:var(--paper)}
+.leaflet-tooltip.leg .tt{display:block;width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.leaflet-tooltip.leg b{font-family:var(--font-display);font-size:15px}
+.leaflet-tooltip.leg i{color:var(--muted);font-size:10.5px}
+.legend{background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border:1px solid rgba(23,33,43,.08);padding:11px 13px;border-radius:15px;box-shadow:var(--shadow);font-size:11.5px;line-height:1.48;max-width:268px;color:var(--ink)}
+.legend-title{font-family:var(--font-display);font-size:14px;font-weight:700;margin-bottom:6px}
+.leg-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sw{display:inline-block;width:28px;height:0;flex:0 0 28px;border-top:4px solid var(--ink);border-radius:3px}
+.sw.solid{height:4px;border-top:0}
+.sw.dashed{border-top-style:dashed}
+.legend .hint{margin-top:6px;color:var(--muted);font-size:10.5px}
+.legend .fx{margin-top:5px;color:var(--faint);font-size:9.5px;line-height:1.4}
+.legend-toggle{display:none}
+#panel{position:fixed;z-index:1300;top:12px;right:12px;bottom:12px;width:min(430px,calc(100vw - 24px));background:var(--paper);border-radius:20px;box-shadow:0 24px 70px rgba(13,22,32,.32),0 2px 8px rgba(13,22,32,.12);display:flex;flex-direction:column;overflow:hidden;transform:translateX(calc(100% + 30px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;border:1px solid rgba(23,33,43,.08)}
+#panel.open{transform:translateX(0);visibility:visible}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf9,#fbf7f1)}
+.panel-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:4px}
+.panel-head h2{font-family:var(--font-display);font-size:26px;line-height:1.05;margin:0;letter-spacing:-.4px}
+#panel-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;transition:transform .16s ease,background .16s ease}
+#panel-close:hover{background:#f3eee6;transform:rotate(5deg)}
+#panel-body{overflow-y:auto;padding:18px 22px 30px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d6cfc4 transparent}
+.panel-lead{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+.day-card{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-bottom:12px;background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+.day-card.flash{border-color:var(--orange);box-shadow:0 0 0 4px rgba(232,89,12,.14)}
+.day-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.day-num{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-dark);background:var(--orange-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.day-date{font-size:11px;color:var(--muted);font-weight:600;text-align:right}
+.day-card h3{font-family:var(--font-display);font-size:19px;line-height:1.15;letter-spacing:-.2px;margin:0 0 8px}
+.day-blocks{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.day-blocks li{display:grid;grid-template-columns:86px 1fr;gap:8px;font-size:12.5px;line-height:1.42}
+.day-blocks .when{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.day-notes{display:grid;gap:4px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-bottom:10px}
+.day-notes b{color:var(--ink);font-weight:600}
+.day-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.day-cost{font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.05}
+.day-cost small{font:500 9.5px var(--font-ui);color:var(--muted);display:block;letter-spacing:.02em;margin-bottom:2px}
+.day-btn{border:1px solid var(--line);background:#fffdf9;color:var(--ink);font-size:11.5px;font-weight:600;border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.day-btn:hover{background:var(--orange-soft);border-color:#f3c9ad;transform:translateY(-1px)}
+.day-card.trip{border-color:var(--green-line);background:linear-gradient(180deg,#f6fdf8,#fff)}
+.day-card.trip.flash{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,158,68,.16)}
+.day-num.trip{color:var(--green-dark);background:var(--green-soft)}
+.itin-key{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--orange-soft);color:var(--orange-dark)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.trip{background:var(--green-soft);color:var(--green-dark)}
+.about-hero{position:relative;border-radius:18px;overflow:hidden;background:#17212b;margin-bottom:12px;box-shadow:0 8px 24px rgba(23,33,43,.12)}
+.about-hero img{display:block;width:100%;height:224px;object-fit:cover}
+.about-hero .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;background:linear-gradient(180deg,rgba(13,22,32,0),rgba(13,22,32,.84));color:#fff;pointer-events:none;z-index:2}
+.about-hero .ct{top:10px;right:10px;bottom:auto}
+.about-hero .nv{z-index:3}
+.about-hero .none{height:100%}
+.about-hero .cap b{display:block;font-family:var(--font-display);font-size:19px;line-height:1.1;letter-spacing:-.2px}
+.about-hero .cap span{display:block;font-size:10.5px;opacity:.86;margin-top:3px}
+.about-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.about-fact{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px}
+.about-fact span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.about-fact strong{font-size:12px;font-weight:600;line-height:1.38;display:block}
+.about-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin-bottom:12px}
+.about-card h3{font-family:var(--font-display);font-size:19px;line-height:1.15;letter-spacing:-.2px;margin:0 0 8px}
+.about-card p{font-size:12.5px;line-height:1.5;color:#2b3742;margin:0 0 8px}
+.about-card p:last-child{margin-bottom:0}
+.about-kicker{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-dark);background:var(--orange-soft);border-radius:999px;padding:3px 8px;margin-bottom:6px}
+.about-card .leg-row{margin-bottom:5px;font-size:12px}
+.about-card .hint{margin-top:8px;font-size:11px;line-height:1.45;color:var(--muted)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.timeline li:first-child{border-top:0;padding-top:0}
+.timeline .yr{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--orange-dark);line-height:1.25}
+.timeline p{margin:0;font-size:12px;line-height:1.46}
+.about-list{margin:6px 0 0;padding-left:16px;font-size:12px;line-height:1.48}
+.about-list li{margin-bottom:5px}
+@media (max-width:760px){.about-hero.car{height:190px}.about-hero img{height:190px}.about-facts{grid-template-columns:1fr}}
+.budget-hero{background:linear-gradient(145deg,#17212b,#26333f);color:#fff;border-radius:18px;padding:18px 18px 16px;margin-bottom:16px;position:relative;overflow:hidden}
+.budget-hero::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.55),rgba(232,89,12,0) 70%);pointer-events:none}
+.budget-hero .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.65;font-weight:700}
+.budget-total{font-family:var(--font-display);font-size:42px;font-weight:700;line-height:1;letter-spacing:-1px;margin:5px 0 5px;overflow-wrap:anywhere}
+.budget-hero p{font-size:11.5px;line-height:1.45;opacity:.82;margin:0;max-width:320px}
+.section-title{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.2px;margin:18px 0 8px}
+.budget-cat{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;overflow:hidden}
+.budget-cat summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.budget-cat summary::-webkit-details-marker{display:none}
+.cat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.cat-top .amt{font-family:var(--font-display);font-size:18px;font-weight:700;white-space:nowrap}
+.bar{height:5px;border-radius:999px;background:#f0ebe3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--ink);width:var(--w,0%)}
+.budget-cat[data-cat="stays"] .bar i{background:var(--ink)}
+.budget-cat[data-cat="trips"] .bar i{background:var(--green)}
+.budget-items{list-style:none;padding:0 14px 10px;margin:0;display:grid;gap:7px}
+.budget-items li{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:11.5px;line-height:1.4;padding-top:8px;border-top:1px dashed var(--line)}
+.budget-items .it-label{font-weight:600}
+.budget-items .it-detail{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;font-weight:400}
+.budget-items .it-amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.budget-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px}
+.mini-card span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.mini-card strong{font-family:var(--font-display);font-size:20px;line-height:1}
+.budget-day-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 4px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.budget-day-table th,.budget-day-table td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+.budget-day-table th{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#fbf8f3}
+.budget-day-table td:last-child,.budget-day-table th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.budget-day-table tr:last-child td{border-bottom:0}
+.budget-day-table tr.total-row td{font-weight:700;background:#fbf4ec}
+.budget-day-table .ddate{display:block;font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px}
+.budget-note{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 10px}
+.panel-head h2:focus{outline:none}
+.budget-notes{margin:12px 0 0;padding-left:17px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.budget-notes li{margin-bottom:6px}
+@media (max-width:760px){
+ #bar{top:8px;left:8px;right:8px;gap:6px}
+ .brand-pill{flex:1 1 100%;min-height:46px;padding:8px 112px 8px 12px}
+ #title{font-size:16px}
+ .bar-sub{font-size:10.5px;white-space:normal;max-width:none;overflow:visible}
+ .lang-switch{position:absolute;top:0;right:0;min-height:46px;padding:3px;z-index:2}
+ .cur-btn{min-width:40px;padding:7px 9px;min-height:38px;font-size:12px}
+ .logo-pill{position:absolute;top:calc(100% + 6px);right:0;margin-left:0;padding:5px 9px;min-height:0;border-radius:12px;transition:opacity .15s ease,visibility .15s ease;z-index:1}
+ .logo-pill img{height:24px;max-width:140px}
+ body.popup-open .logo-pill,body.legend-open .logo-pill,body.panel-open .logo-pill{opacity:0;visibility:hidden;pointer-events:none}
+ .view-switch.journey-switch{flex:1 1 100%;min-height:46px;padding:3px}
+ .view-switch:not(.journey-switch){flex:1 1 auto;min-height:46px;padding:3px}
+ .view-btn{flex:1;padding:8px 7px;min-height:40px;font-size:11.5px}
+ .total-pill{min-height:46px;padding:8px 10px;gap:0}
+ .total-pill .tp-kicker,.total-pill .tp-unit{display:none}
+ .total-pill strong{font-size:16px}
+ .leaflet-top.leaflet-left{top:auto;bottom:78px;left:8px}
+ .leaflet-top.leaflet-right{top:calc(var(--bar-h,108px) + 10px);right:6px}
+ #panel{top:auto;left:6px;right:6px;bottom:6px;width:auto;max-height:78vh;border-radius:22px 22px 16px 16px;transform:translateY(calc(100% + 24px))}
+ #panel.open{transform:translateY(0)}
+ .panel-head{padding:15px 18px 12px}
+ .panel-head h2{font-size:23px}
+ #panel-close{width:44px;height:44px;font-size:24px}
+ #panel-body{padding:14px 16px 24px}
+ .legend{max-width:calc(100vw - 24px);padding:5px 12px}
+ .legend-toggle{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--ink);font:600 12px var(--font-ui);padding:8px 2px;min-height:44px;cursor:pointer}
+ .car .nv{width:38px;height:38px;font-size:20px}
+ .legend-body{display:none}
+ .legend.open .legend-body{display:block;margin-top:8px}
+ .legend-title{display:none}
+ .leaflet-popup-content{width:min(420px,calc(100vw - 42px))!important}
+ .pop{width:min(420px,calc(100vw - 42px))}
+ body.popup-open .leaflet-top.leaflet-left,
+ body.popup-open .leaflet-top.leaflet-right,
+ body.popup-open .leaflet-bottom.leaflet-left,
+ body.legend-open .leaflet-top.leaflet-left{opacity:0;visibility:hidden;pointer-events:none}
+ .leaflet-top.leaflet-left,.leaflet-top.leaflet-right,.leaflet-bottom.leaflet-left{transition:opacity .15s ease,visibility .15s ease}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style>
 </head><body>
+<a class="skip" href="#bar">Skip to trip controls</a>
 <div id="bar">
-  <div class="pill"><b id="title"></b><div id="sub" class="bar-sub"></div></div>
-  <div class="pill" id="journeys"></div>
-  <div class="pill"><label id="stay-label">Stay: <select id="stay-sel"></select></label></div>
-  <div class="pill" id="stats"></div>
+  <div class="pill brand-pill"><span class="brand-dot" aria-hidden="true"></span><div><b id="title">Trip Maps</b><div id="sub" class="bar-sub"></div></div></div>
+  <div class="pill view-switch journey-switch" id="journeys" role="group" aria-label="Destinations"></div>
+  <div class="pill view-switch" id="panel-switch" role="group" aria-label="Trip views">
+    <button type="button" id="view-itin" class="view-btn" aria-pressed="false" aria-controls="panel">Itinerary</button>
+    <button type="button" id="view-budget" class="view-btn" aria-pressed="false" aria-controls="panel">Budget</button>
+    <button type="button" id="view-about" class="view-btn" aria-pressed="false" aria-controls="panel">About</button>
+  </div>
+  <button type="button" class="pill total-pill" id="total-pill" aria-label="Open budget breakdown"></button>
+  <div class="pill lang-switch" role="group" aria-label="Display language">
+    <button type="button" id="lang-en" class="cur-btn" aria-pressed="true" lang="en">EN</button>
+    <button type="button" id="lang-vi" class="cur-btn" aria-pressed="false" lang="vi">VI</button>
+  </div>
+  <div class="pill logo-pill"><img id="site-logo" src="img/uebsite-logo-en.png" alt="UEB-SITE — VNU University of Economics and Business"></div>
 </div>
-<div id="map"></div>
-
+<div id="map" role="application" aria-label="Interactive map of the trip"></div>
+<aside id="panel" aria-hidden="true" aria-label="Trip details">
+  <div class="panel-head">
+    <div><div class="panel-kicker" id="panel-kicker">Trip details</div><h2 id="panel-title">Itinerary</h2></div>
+    <button type="button" id="panel-close" aria-label="Close panel">×</button>
+  </div>
+  <div id="panel-body"></div>
+</aside>
 <script>
 //==DATA-START==
 // Journey data. Regenerate a journey from its Notion database, then run
@@ -59,7 +294,7 @@ const CK="cb1_4dt6_1_b5fc5b5204dd3e9d89b2b612"; // CARTO key: visible in page so
 const OSM="© OpenStreetMap contributors",CA=OSM+' © <a href="https://carto.com/attributions">CARTO</a>';
 const wf=n=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(n)+"?width=1000";
 // Fixed exchange rates (VND per unit). Shown with their date in the legend.
-const RATES={CNY:3860,JPY:163,EUR:28300,asOf:"23/11/2026"};
+const RATES={CNY:3860,JPY:163,EUR:28300,USD:26300,asOf:"23/11/2026"};
 // One palette for every journey: a colour always means the same transport family.
 const FAMILIES={
  highSpeed:{en:"High-speed rail",vi:"Tàu cao tốc",color:"#d6336c"},
@@ -96,22 +331,90 @@ const UI={
  eachWay:{en:"each way",vi:"mỗi chiều"},
  est:{en:"(est.)",vi:"(ước tính)"},
  costNA:{en:"cost n/a",vi:"không rõ giá"},
- dayTripFrom:{en:"Day trip from",vi:"Đi trong ngày từ"},
+ dayTripFrom:{en:"Day trip from {place}",vi:"Đi trong ngày từ {place}"},
  nights:{en:"night",vi:"đêm"},
  noPictures:{en:"No picture yet",vi:"Chưa có ảnh"},
- legendHint:{en:"Dashed = day trip. Hover a line for transport, time and cost; click it for pictures.",vi:"Nét đứt = đi trong ngày. Rê chuột lên đường để xem phương tiện, thời gian, chi phí; bấm để xem ảnh."},
+ legendHint:{en:"Solid = main route; dashed = day trip. Hover a line for transport, time and cost; click a line or marker for photos and details.",vi:"Nét liền = tuyến chính; nét đứt = đi trong ngày. Rê chuột lên đường để xem phương tiện, thời gian, chi phí; bấm vào đường hoặc điểm để xem ảnh và chi tiết."},
  rates:{en:"Rates",vi:"Tỷ giá"},
- totalBudget:{en:"total budget",vi:"tổng ngân sách"},
+ totalBudget:{en:"On-ground budget",vi:"Ngân sách tại điểm đến"},
  inTransit:{en:"in transit",vi:"thời gian di chuyển"},
  transport:{en:"transport (est.)",vi:"di chuyển (ước tính)"},
  freeStay:{en:"Staying with family — no accommodation cost",vi:"Ở với gia đình — không mất phí chỗ ở"},
- googleMaps:{en:"Google Maps",vi:"Google Maps"}
+ googleMaps:{en:"Google Maps",vi:"Google Maps"},
+ appTitle:{en:"Trip Maps",vi:"Bản đồ hành trình"},
+ itinerary:{en:"Itinerary",vi:"Lịch trình"},
+ about:{en:"About",vi:"Giới thiệu"},
+ aboutTitle:{en:"About this trip",vi:"Giới thiệu hành trình"},
+ aboutKicker:{en:"Trip overview",vi:"Tổng quan hành trình"},
+ perPerson:{en:"per person",vi:"mỗi người"},
+ skipControls:{en:"Skip to trip controls",vi:"Chuyển đến điều khiển hành trình"},
+ tripViews:{en:"Trip views",vi:"Chế độ xem"},
+ destinations:{en:"Destinations",vi:"Điểm đến"},
+ viewTrip:{en:"Open trip",vi:"Mở hành trình"},
+ displayLanguage:{en:"Display language",vi:"Ngôn ngữ hiển thị"},
+ openBudget:{en:"Open budget breakdown",vi:"Mở chi tiết ngân sách"},
+ closePanel:{en:"Close panel",vi:"Đóng bảng"},
+ tripDetails:{en:"Trip details",vi:"Chi tiết hành trình"},
+ mapAria:{en:"Interactive map of {trip}",vi:"Bản đồ tương tác của {trip}"},
+ mapUnavailable:{en:"Map unavailable",vi:"Bản đồ không khả dụng"},
+ mapCantLoad:{en:"The map couldn't load.",vi:"Không thể tải bản đồ."},
+ mapFallbackText:{en:"It needs an internet connection for Leaflet and the map tiles. The itinerary, budget and trip overview are still available from the buttons at the top.",vi:"Cần kết nối internet để tải Leaflet và các ô bản đồ. Lịch trình, ngân sách và tổng quan hành trình vẫn xem được từ các nút ở trên."},
+ base:{en:"BASE",vi:"ĐIỂM DỪNG"},
+ dayTrip:{en:"DAY TRIP",vi:"ĐI TRONG NGÀY"},
+ budgeted:{en:"Budgeted (estimate)",vi:"Dự toán (ước tính)"},
+ min:{en:"min",vi:"phút"},
+ stayNote:{en:"Shown separately from the on-ground budget.",vi:"Được tính riêng ngoài ngân sách tại điểm đến."},
+ notBooked:{en:"not booked",vi:"chưa đặt"},
+ accommodation:{en:"Accommodation",vi:"Lưu trú"},
+ gettingThere:{en:"Getting there",vi:"Cách di chuyển"},
+ nextLeg:{en:"Next leg",vi:"Chặng tiếp"},
+ stopBudget:{en:"Stop budget",vi:"Ngân sách điểm dừng"},
+ stopBudgetKindBase:{en:"on-ground stay",vi:"chi tiêu tại điểm dừng"},
+ stopBudgetKindTrip:{en:"day trip",vi:"chuyến đi trong ngày"},
+ seeItinerary:{en:"See itinerary →",vi:"Xem lịch trình →"},
+ returnEst:{en:"return (estimate)",vi:"khứ hồi (ước tính)"},
+ clickDetails:{en:"Click for details and pictures",vi:"Bấm để xem chi tiết và ảnh"},
+ photo:{en:"Photo",vi:"Ảnh"},
+ previousPhoto:{en:"Previous photo",vi:"Ảnh trước"},
+ nextPhoto:{en:"Next photo",vi:"Ảnh sau"},
+ legend:{en:"Legend",vi:"Chú giải"},
+ howRead:{en:"How to read the map",vi:"Cách đọc bản đồ"},
+ dashedDay:{en:"Dashed line = day trip",vi:"Nét đứt = đi trong ngày"},
+ planLead:{en:"{nights} across {stops} bases, with {trips}.",vi:"{nights} tại {stops} điểm dừng, cùng {trips}."},
+ baseStays:{en:"Base stays",vi:"Điểm dừng chính"},
+ dayTrips:{en:"Day trips",vi:"Chuyến đi trong ngày"},
+ showMap:{en:"Show on map →",vi:"Xem trên bản đồ →"},
+ showPlaceMap:{en:"Show {place} on the map",vi:"Xem {place} trên bản đồ"},
+ from:{en:"from {place}",vi:"từ {place}"},
+ budgetHeroKicker:{en:"On-ground budget · per person",vi:"Ngân sách tại điểm đến · mỗi người"},
+ budgetHeroText:{en:"Day-to-day spending estimate for {nights} across {stops} bases and {trips}. Accommodation and transport are listed separately below.",vi:"Ước tính chi tiêu hằng ngày cho {nights} tại {stops} điểm dừng và {trips}. Lưu trú và di chuyển được liệt kê riêng bên dưới."},
+ transportEst:{en:"Transport (est.)",vi:"Di chuyển (ước tính)"},
+ separateNote:{en:"Accommodation and transport estimates are shown separately and are not included in the on-ground total above.",vi:"Ước tính lưu trú và di chuyển được hiển thị riêng, không nằm trong tổng chi tiêu tại điểm đến ở trên."},
+ whereMoney:{en:"Where the money goes",vi:"Chi tiêu vào đâu"},
+ byStop:{en:"By base and day trip",vi:"Theo điểm dừng và chuyến đi"},
+ stopCol:{en:"Stop",vi:"Điểm dừng"},
+ nightsCol:{en:"Nights",vi:"Đêm"},
+ budgetCol:{en:"Budget",vi:"Ngân sách"},
+ totalOnGround:{en:"Total on-ground budget",vi:"Tổng ngân sách tại điểm đến"},
+ noteBudgetScope:{en:"On-ground budget covers day-to-day spending at each stop; it does not include accommodation or intercity transport.",vi:"Ngân sách tại điểm đến bao gồm chi tiêu hằng ngày tại mỗi điểm; không gồm lưu trú hay di chuyển giữa các thành phố."},
+ noteAccommodation:{en:"Accommodation is shown as an estimate per stay. “Not booked” marks a hotel still to reserve; staying with family has no accommodation cost.",vi:"Lưu trú được ước tính theo từng lần ở. “Chưa đặt” nghĩa là khách sạn vẫn cần đặt; ở với gia đình không mất phí lưu trú."},
+ noteTransport:{en:"Day-trip transport counts the return journey (twice the one-way estimate).",vi:"Chi phí đi lại trong ngày được tính cả lượt về (gấp đôi ước tính một chiều)."},
+ noteRail:{en:"Rail shapes follow station-to-station chains and are approximate, not survey-grade.",vi:"Đường ray nối theo các ga và chỉ mang tính tương đối, không phải khảo sát chính xác."},
+ notePhotos:{en:"China and Europe photos load from Wikimedia Commons; Japan photos are stored with the site.",vi:"Ảnh Trung Quốc và Châu Âu tải từ Wikimedia Commons; ảnh Nhật Bản được lưu cùng trang."},
+ photoCredit:{en:"Photo credits: Wikimedia Commons — full credits are in the project's image credits files.",vi:"Nguồn ảnh: Wikimedia Commons — danh sách đầy đủ trong tệp ghi công ảnh của dự án."},
+ factTrip:{en:"Trip",vi:"Hành trình"},
+ factDuration:{en:"Duration",vi:"Thời lượng"},
+ factBases:{en:"Bases",vi:"Điểm dừng"},
+ factDayTrips:{en:"Day trips",vi:"Đi trong ngày"},
+ mapKey:{en:"Routes & stops",vi:"Tuyến & điểm dừng"},
+ howReadHint:{en:"Hover a line for transport, time and cost; click a line or marker for photos and details.",vi:"Rê chuột lên đường để xem phương tiện, thời gian, chi phí; bấm vào đường hoặc điểm để xem ảnh và chi tiết."},
+ routeGlance:{en:"Route at a glance",vi:"Lộ trình tóm tắt"},
+ goodToKnow:{en:"Good to know",vi:"Cần biết"},
+ ratesTitle:{en:"Exchange rates",vi:"Tỷ giá"},
+ ratesLine:{en:"Prices are estimates · rates {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫",vi:"Giá là ước tính · tỷ giá {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫"}
 };
 const TILES={
- voyager:{name:"Clean (CARTO Voyager)",url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CK,options:{subdomains:"abcd",maxZoom:19,attribution:CA}},
- positron:{name:"Light grey (CARTO Positron)",url:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key="+CK,options:{subdomains:"abcd",maxZoom:19,attribution:CA}},
- gsi:{name:"English labels (GSI Japan)",url:"https://cyberjapandata.gsi.go.jp/xyz/english/{z}/{x}/{y}.png",options:{minZoom:5,maxNativeZoom:11,maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">GSI Japan</a>'}},
- osm:{name:"OpenStreetMap standard",url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",options:{maxZoom:18,attribution:OSM}}
+ voyager:{name:"Clean (CARTO Voyager)",url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CK,options:{subdomains:"abcd",maxZoom:19,attribution:CA}}
 };
 const JOURNEYS={
 china:{
@@ -119,7 +422,7 @@ china:{
  notionUrl:"https://app.notion.com/p/PLACEHOLDER-GUANGZHOU2",
  currency:{code:"CNY",symbol:"CN¥",locale:"en-US"},
  map:{center:[22.9,113.6],zoom:8,fitInclude:"stops+trips"},
- defaultBase:"voyager",baseLayers:["voyager","positron","osm"],
+ defaultBase:"voyager",baseLayers:["voyager"],
  staySelector:"stops+trips",
  stops:[
 {hd:0,pics:[wf("Canton Tower 20241027 (cropped).jpg"),wf("Chen Clan Ancestral Hall 2025.06 02.jpg"),wf("ShamianIsland.JPG")],c:"Guangzhou",cVi:"Quảng Châu",r:"Guangdong (PRD)",ll:[23.1291,113.2644],n:6,acc:"",ac:4200,act:"Day 1: arrive, easy evening at Zhujiang New Town / Canton Tower. Day 2: Old Town — dim sum, Chen Clan Ancestral Hall, Shamian Island, Yongqing Fang, Beijing Road. Day 7: Yuexiu Park / Sun Yat-sen Memorial Hall, last shopping, depart.",actVi:"Ngày 1: đến nơi, tối nhẹ nhàng ở Zhujiang New Town / tháp Canton. Ngày 2: phố cổ — dim sum, nhà thờ họ Trần, đảo Shamian, Yongqing Fang, phố Bắc Kinh. Ngày 7: công viên Việt Tú / nhà lưu niệm Tôn Trung Sơn, mua sắm lần cuối, bay về.",b:12000,t:"",m:0}
@@ -144,7 +447,7 @@ japan:{
  notionUrl:"https://app.notion.com/p/a559ab993b314d3fb9c5aa452c4c5fcd",
  currency:{code:"JPY",symbol:"JP¥",locale:"en-US"},
  map:{center:[35.9,137.0],zoom:7,fitInclude:"stops"},
- defaultBase:"voyager",baseLayers:["voyager","positron","gsi","osm"],
+ defaultBase:"voyager",baseLayers:["voyager"],
  staySelector:"stops",
  periods:{"Osaka":"Nov 1–3","Gero Onsen":"Nov 3","Takayama":"Nov 4–7","Matsumoto":"Nov 7–10","Tokyo":"Nov 10–13"},
  periodsVi:{"Osaka":"1–3/11","Gero Onsen":"3/11","Takayama":"4–7/11","Matsumoto":"7–10/11","Tokyo":"10–13/11"},
@@ -171,11 +474,11 @@ japan:{
  fallbacks:{"Takayama>Matsumoto":[[36.1411,137.2531],[36.19,137.55],[36.23,137.965]]}
 },
 italy:{
- title:"Italy & France",titleVi:"Ý & Pháp",sub:"24 nights · all by train",subVi:"24 đêm · toàn bộ đi tàu",label:"Italy → France",labelVi:"Ý → Pháp",
+ title:"Italy & France",titleVi:"Ý & Pháp",sub:"24 nights · all by train",subVi:"24 đêm · toàn bộ đi tàu",label:"Europe",labelVi:"Châu Âu",
  notionUrl:"https://app.notion.com/p/PLACEHOLDER-ITALY-FRANCE",
  currency:{code:"EUR",symbol:"€",locale:"en-US"},
  map:{center:[45.4,6.0],zoom:5,fitInclude:"stops+trips"},
- defaultBase:"voyager",baseLayers:["voyager","positron","osm"],
+ defaultBase:"voyager",baseLayers:["voyager"],
  staySelector:"stops",
  stops:[
 {hd:0,pics:[wf("20110724 Milan Cathedral 5260.jpg"),wf("Lake Como from Varenna 04.jpg")],tn:"Frecciarossa 9611 to Bologna Centrale",tnVi:"Tàu Frecciarossa 9611 đi Bologna Centrale",tc:45,c:"Milan",r:"Lombardy",ll:[45.4642,9.19],n:2,acc:"Hotel in Porta Venezia",accVi:"Khách sạn ở Porta Venezia",ac:360,act:"Day 1: land at Malpensa, Malpensa Express to Centrale, aperitivo in Navigli. Day 2: Duomo terrace, Galleria, risotto alla milanese, then Lake Como by train.",actVi:"Ngày 1: hạ cánh Malpensa, tàu Malpensa Express về Centrale, aperitivo ở Navigli. Ngày 2: sân thượng Duomo, Galleria, risotto Milan, rồi đi hồ Como bằng tàu.",b:700,t:"Frecciarossa",m:60},
@@ -232,28 +535,129 @@ italy:{
 (() => {
 "use strict";
 
-const markers = new Map();   // city -> L.marker for the current journey
-let map = null;              // current Leaflet map instance
-let J = null;                // current journey
-let currentId = null;        // id of the current journey
-let gen = 0;                 // bumped on every mount; stale async work is dropped
+let lang = "EN";
+let map = null;
+let J = null;
+let currentId = null;
+let gen = 0;
+let legendControl = null;
+let panelView = null;
+const markers = new Map();
+const lines = [];
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const ui = (key) => {
+  const item = UI[key];
+  return item ? (lang === "VI" ? item.vi : item.en) : key;
+};
+const tf = (key, vars) => {
+  let out = ui(key);
+  for (const [k, v] of Object.entries(vars || {})) out = out.split("{" + k + "}").join(String(v));
+  return out;
+};
+const pick = (en, vi) => (lang === "VI" && vi ? vi : (en ?? ""));
+const journeyTitle = (j) => pick(j.title, j.titleVi);
+const journeySub = (j) => pick(j.sub, j.subVi);
+const journeyLabel = (j) => pick(j.label, j.labelVi);
+const localName = (s) => pick(s.c, s.cVi);
+const localAct = (s) => pick(s.act || "", s.actVi || s.act || "");
+const localAcc = (s) => pick(s.acc || "", s.accVi || s.acc || "");
+const localTn = (leg) => {
+  const m = MODES[leg.t];
+  return leg.tn ? pick(leg.tn, leg.tnVi || m?.en || leg.tn) : (m ? pick(m.en, m.vi) : "");
+};
+const localMode = (t) => {
+  const m = MODES[t];
+  return m ? pick(m.en, m.vi) : t;
+};
+const allPlaces = () => J.stops.concat(J.trips);
+const tripBase = (t) => J.stops.find((s) => s.c === t.base);
+const nightsTotal = () => J.stops.reduce((a, s) => a + s.n, 0);
+const budgetTotal = () => allPlaces().reduce((a, s) => a + s.b, 0);
+const stayTotal = () => J.stops.reduce((a, s) => a + (s.ac || 0), 0);
+const transportTotal = () => J.stops.reduce((a, s) => a + (s.tc || 0), 0) + 2 * J.trips.reduce((a, s) => a + (s.tc || 0), 0);
+const nightsText = (n) => (lang === "VI" ? `${n} đêm` : `${n} night${n === 1 ? "" : "s"}`);
+const tripCountText = (n) => (lang === "VI" ? `${n} chuyến đi trong ngày` : `${n} day trip${n === 1 ? "" : "s"}`);
+const localPeriod = (s) => {
+  if (J.periods && J.periods[s.c]) return pick(J.periods[s.c], J.periodsVi?.[s.c] || J.periods[s.c]);
+  return nightsText(s.n);
+};
+const vndNum = (v) => Math.round(Number(v) || 0).toLocaleString(lang === "VI" ? "vi-VN" : "en-US");
+const vndFmt = (v) => vndNum(v) + " ₫";
+const usdFmt = (v) => "$" + Math.round((Number(v) || 0) / RATES.USD).toLocaleString("en-US");
+const money = (v, code = J.currency.code) => {
+  const vnd = (Number(v) || 0) * RATES[code];
+  return lang === "VI" ? vndFmt(vnd) : usdFmt(vnd);
+};
+const moneyFrom = (v, code) => {
+  const vnd = (Number(v) || 0) * RATES[code];
+  return lang === "VI" ? vndFmt(vnd) : usdFmt(vnd);
+};
+const dur = (m) => {
+  if (m == null) return "";
+  return m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? String(m % 60).padStart(2, "0") : "") : m + " " + ui("min");
+};
+const fxLine = () => tf("ratesLine", {
+  asOf: RATES.asOf,
+  eur: vndNum(RATES.EUR),
+  usd: vndNum(RATES.USD),
+  jpy: vndNum(RATES.JPY),
+  cnyRate: vndNum(RATES.CNY),
+});
 
-const money = v => J.currency.symbol + Math.round(v).toLocaleString(J.currency.locale);
-const vndOf = v => Math.round(v * RATES[J.currency.code]).toLocaleString("vi-VN") + " ₫";
-const amount = v => `${money(v)} (≈ ${vndOf(v)})`;
-const dur = m => m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? String(m % 60).padStart(2, "0") : "") : m + " min";
-// English first, Vietnamese beneath it.
-const bi = (en, vi) => `<span class="en">${en ?? ""}</span>${vi ? `<span class="vi">${vi}</span>` : ""}`;
-const ui = key => bi(UI[key].en, UI[key].vi);
-
-function carHTML(list) {
-  return `<div class="car">${list.length
-    ? `<div class="trk">${list.map(u => `<img src="${u}" alt="" onerror="tripImgFail(this)">`).join("")}</div><span class="ct">1/${list.length}</span>`
-    : `<div class="none">No picture yet</div>`}</div>`;
+function barHeight() { return (document.getElementById("bar")?.offsetHeight || 62); }
+function syncBar() {
+  const bar = document.getElementById("bar");
+  if (bar) document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+}
+function popupOpts() {
+  return {
+    maxWidth: Math.min(480, window.innerWidth - 32),
+    minWidth: Math.min(420, window.innerWidth - 60),
+    autoPan: true,
+    autoPanPaddingTopLeft: [20, barHeight() + 24],
+    autoPanPaddingBottomRight: [20, 24],
+  };
 }
 
-// A photo that cannot load is dropped; an empty carousel falls back to the
-// same empty state used when a stop has no pictures at all.
+// ---------- photo carousel ----------
+function carHTML(list, label = ui("photo")) {
+  if (!Array.isArray(list) || !list.length) return `<div class="car"><div class="none">${esc(ui("noPictures"))}</div></div>`;
+  return `<div class="car"><div class="trk">${list.map((u, i) => `<img src="${esc(u)}" alt="${esc(label)} ${i + 1}" draggable="false" onerror="tripImgFail(this)">`).join("")}</div><button type="button" class="nv pv" aria-label="${esc(ui("previousPhoto"))}">‹</button><button type="button" class="nv nx" aria-label="${esc(ui("nextPhoto"))}">›</button><span class="ct" aria-live="polite">1/${list.length}</span></div>`;
+}
+
+function wireCar(root, list) {
+  const trk = root.querySelector(".trk");
+  const ct = root.querySelector(".ct");
+  if (!trk) return;
+  const current = () => trk.querySelectorAll("img").length;
+  const idx = () => Math.min(current(), Math.round(trk.scrollLeft / Math.max(1, trk.clientWidth)) + 1);
+  trk.addEventListener("scroll", () => { if (ct) ct.textContent = `${idx()}/${current()}`; }, { passive: true });
+  const pv = root.querySelector(".pv"), nx = root.querySelector(".nx");
+  if (pv) pv.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); trk.scrollBy({ left: -trk.clientWidth, behavior: "smooth" }); });
+  if (nx) nx.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); trk.scrollBy({ left: trk.clientWidth, behavior: "smooth" }); });
+  let drag = false, sx = 0, s0 = 0, moved = 0;
+  trk.addEventListener("dragstart", (e) => e.preventDefault());
+  trk.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    drag = true; moved = 0; sx = e.clientX; s0 = trk.scrollLeft;
+    trk.classList.add("dragging");
+    try { trk.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+    e.preventDefault();
+  });
+  trk.addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); trk.scrollLeft = s0 - dx; });
+  const end = () => {
+    if (!drag) return;
+    drag = false; trk.classList.remove("dragging");
+    if (moved > 6) trk.scrollTo({ left: Math.round(trk.scrollLeft / Math.max(1, trk.clientWidth)) * trk.clientWidth, behavior: "smooth" });
+    moved = 0;
+  };
+  trk.addEventListener("pointerup", end);
+  trk.addEventListener("pointercancel", end);
+  if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(root); L.DomEvent.disableScrollPropagation(root); }
+  void list;
+}
+
 window.tripImgFail = (img) => {
   const track = img.closest(".trk");
   img.remove();
@@ -261,132 +665,109 @@ window.tripImgFail = (img) => {
   const car = track.closest(".car");
   const left = track.querySelectorAll("img").length;
   if (!left) {
-    if (car) car.innerHTML = `<div class="none">No picture yet</div>`;
+    if (car) car.innerHTML = `<div class="none">${esc(ui("noPictures"))}</div>`;
     return;
   }
   const ct = car && car.querySelector(".ct");
   if (ct) ct.textContent = "1/" + left;
 };
 
-function wireCar(d, list) {
-  const trk = d.querySelector(".trk"), ct = d.querySelector(".ct");
-  if (trk) {
-    const idx = () => Math.round(trk.scrollLeft / trk.clientWidth);
-    trk.addEventListener("scroll", () => { if (ct) ct.textContent = (idx() + 1) + "/" + list.length; }, { passive: true });
-    const pv = d.querySelector(".pv"), nx = d.querySelector(".nx");
-    if (pv) pv.onclick = e => { e.stopPropagation(); trk.scrollBy({ left: -trk.clientWidth, behavior: "smooth" }); };
-    if (nx) nx.onclick = e => { e.stopPropagation(); trk.scrollBy({ left: trk.clientWidth, behavior: "smooth" }); };
-    let drag = false, sx = 0, s0 = 0, moved = 0;
-    trk.addEventListener("dragstart", e => e.preventDefault());
-    trk.addEventListener("pointerdown", e => {
-      if (e.pointerType !== "mouse") return;
-      drag = true; moved = 0; sx = e.clientX; s0 = trk.scrollLeft;
-      trk.classList.add("dragging"); try { trk.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault();
-    });
-    trk.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); trk.scrollLeft = s0 - dx; });
-    const end = () => {
-      if (!drag) return;
-      drag = false; trk.classList.remove("dragging");
-      if (moved > 6) trk.scrollTo({ left: Math.round(trk.scrollLeft / trk.clientWidth) * trk.clientWidth, behavior: "smooth" });
-      moved = 0;
-    };
-    trk.addEventListener("pointerup", end); trk.addEventListener("pointercancel", end);
-  }
-  if (window.L && L.DomEvent) L.DomEvent.disableClickPropagation(d);
+// ---------- cards ----------
+function hotelLabel(s) {
+  const name = localAcc(s) || ui("accommodation");
+  const booked = s.hd ? "" : ` <i>(${esc(ui("notBooked"))})</i>`;
+  const text = `${esc(name)}${booked}`;
+  return s.hu ? `<a class="hl" href="${esc(s.hu)}" target="_blank" rel="noopener">${text}</a>` : text;
 }
-
-const hotel = s => {
-  const en = (s.acc || "") + (s.hd ? "" : " <i>(not booked)</i>");
-  const vi = (s.accVi || s.acc || "") + (s.hd ? "" : " <i>(chưa đặt)</i>");
-  const label = s.accVi ? bi(en, vi) : en;
-  return s.hu ? `<a class="hl" href="${s.hu}" target="_blank" rel="noopener">${label}</a>` : label;
-};
+function stayLine(s) {
+  if (!s.ac) return esc(ui("freeStay"));
+  return `${hotelLabel(s)} · ${money(s.ac)}`;
+}
+function popupBadges(s) {
+  if (s.base) {
+    return `<span class="badge trip">${esc(ui("dayTrip"))}</span><span class="badge credit">${esc(tf("dayTripFrom", { place: localName(tripBase(s)) }))}</span><span class="badge credit">${esc(ui("budgeted"))}</span>`;
+  }
+  return `<span class="badge base">${esc(ui("base"))}</span><span class="badge credit">${esc(localPeriod(s))}</span><span class="badge credit">${esc(ui("budgeted"))}</span>`;
+}
+function travelLine(leg, isDayTrip) {
+  const time = leg.m ? `${dur(leg.m)}${isDayTrip ? " " + ui("eachWay") : ""}` : "";
+  const cost = leg.tc != null ? `${money(isDayTrip ? leg.tc * 2 : leg.tc)} ${ui(isDayTrip ? "returnEst" : "est")}` : ui("costNA");
+  return [leg.mode, time, cost].filter(Boolean).join(" · ");
+}
 
 function stopCard(s) {
   const d = document.createElement("div");
   d.className = "pop";
-  const list = s.pics || [];
-  const mode = s.t ? MODES[s.t] : null;
-  const subline = s.base
-    ? bi(`${UI.dayTripFrom.en} ${s.base}`, `${UI.dayTripFrom.vi} ${s.base}`)
-    : bi(`${s.n} night${s.n > 1 ? "s" : ""}`, `${s.n} ${UI.nights.vi}`);
-  const stayCell = s.ac > 0 ? `${hotel(s)} ${amount(s.ac)}` : bi(UI.freeStay.en, UI.freeStay.vi);
-  const travel = s.t
-    ? bi(
-        `${s.tn || mode.en}, ${dur(s.m)}${s.tc != null ? ", " + amount(s.tc) + " " + UI.est.en : ""}`,
-        `${s.tnVi || mode.vi}, ${dur(s.m)}${s.tc != null ? ", " + amount(s.tc) + " " + UI.est.vi : ""}`,
-      )
+  d.dataset.kind = s.base ? "trip" : "stop";
+  d.dataset.key = s.c;
+  const isDayTrip = !!s.base;
+  const base = isDayTrip ? tripBase(s) : null;
+  const context = isDayTrip ? tf("dayTripFrom", { place: localName(base) }) : localPeriod(s);
+  const act = localAct(s);
+  const stay = !isDayTrip
+    ? `<div class="pop-sec"><h4>${esc(ui("stay"))}</h4><p>${s.ac > 0 ? `${stayLine(s)}<br><span class="muted">${esc(ui("stayNote"))}</span>` : esc(ui("freeStay"))}</p></div>`
     : "";
-  const rows = [];
-  if (!s.base) rows.push(`<dt>${ui("stay")}</dt><dd>${stayCell}</dd>`);
-  rows.push(`<dt>${ui("do")}</dt><dd>${bi(s.act, s.actVi)}</dd>`);
-  rows.push(`<dt>${ui("budget")}</dt><dd><b>${amount(s.b)}</b></dd>`);
-  if (s.t) rows.push(`<dt>${ui(s.base ? "travel" : "next")}</dt><dd>${travel}</dd>`);
-  d.innerHTML = carHTML(list) + `<h3>${bi(s.c, s.cVi)}</h3><div class="rg">${s.r} · ${subline}</div><dl>${rows.join("")}</dl>`;
+  const travel = s.t
+    ? `<div class="pop-sec"><h4>${esc(ui(isDayTrip ? "gettingThere" : "nextLeg"))}</h4><p><b>${esc(localTn(s))}</b><br><span class="muted">${esc(travelLine(s, isDayTrip))}</span></p></div>`
+    : "";
+  const what = act ? `<div class="pop-sec"><h4>${esc(ui("do"))}</h4><p>${esc(act)}</p></div>` : "";
+  d.innerHTML = `${carHTML(s.pics || [], localName(s))}<div class="pop-body"><div class="pop-badges">${popupBadges(s)}</div><h3>${esc(localName(s))}</h3><p class="region">${esc(s.r)} · ${esc(context)}</p>${stay}${what}${travel}<div class="budget-strip"><span class="bs-label">${esc(ui("stopBudget"))}<small>${esc(ui(isDayTrip ? "stopBudgetKindTrip" : "stopBudgetKindBase"))}</small></span><strong>${money(s.b)}</strong></div><button type="button" class="see-day" data-itinerary="${esc(s.c)}">${esc(ui("seeItinerary"))}</button></div>`;
+  wireCar(d, s.pics || []);
+  const see = d.querySelector(".see-day");
+  if (see) see.addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    openPanel("itinerary", { scrollPlace: s.c });
+  });
+  return d;
+}
+
+function makeLeg(a, b, dashed) {
+  const raw = dashed ? b : a;
+  return {
+    tn: localTn(raw),
+    mode: MODES[raw.t] ? localMode(raw.t) : "",
+    m: raw.m,
+    tc: raw.tc,
+    each: dashed,
+    route: `${localName(a)} → ${localName(b)}`,
+    from: a,
+    to: b,
+  };
+}
+function legTip(leg, pics) {
+  const p = (pics || [])[0];
+  const pic = p ? `<img class="tt" src="${esc(p)}" alt="" onerror="this.remove()">` : "";
+  return `${pic}<b>${esc(leg.tn)}</b><br>${esc(leg.route)}<br>${esc(travelLine(leg, leg.each))}<br><i>${esc(ui("clickDetails"))}</i>`;
+}
+function legCard(leg, pics, gurl) {
+  const d = document.createElement("div");
+  d.className = "pop";
+  d.dataset.kind = "leg";
+  d.dataset.from = leg.from.c;
+  d.dataset.to = leg.to.c;
+  d.dataset.each = leg.each ? "1" : "0";
+  const list = pics || [];
+  const rows = [
+    `<dt>${esc(ui("type"))}</dt><dd>${esc(leg.mode)}</dd>`,
+    `<dt>${esc(ui("time"))}</dt><dd>${esc(dur(leg.m) + (leg.each ? " " + ui("eachWay") : ""))}</dd>`,
+    `<dt>${esc(ui("cost"))}</dt><dd>${esc(leg.tc != null ? money(leg.each ? leg.tc * 2 : leg.tc) + " " + ui(leg.each ? "returnEst" : "est") : ui("costNA"))}</dd>`,
+  ];
+  d.innerHTML = `${carHTML(list, leg.route)}<div class="pop-body"><div class="pop-badges"><span class="badge ${leg.each ? "trip" : "base"}">${esc(ui(leg.each ? "dayTrip" : "nextLeg"))}</span><span class="badge credit">${esc(leg.route)}</span></div><h3>${esc(leg.tn)}</h3><p class="region">${esc(leg.mode)}</p><div class="pop-sec"><h4>${esc(ui("travel"))}</h4><p>${esc(travelLine(leg, leg.each))}</p></div><a class="day-btn" href="${esc(gurl)}" target="_blank" rel="noopener">${esc(ui("googleMaps"))}</a></div>`;
   wireCar(d, list);
   return d;
 }
 
-const hov = l => {
-  l.on("mouseover", () => l.setStyle({ weight: l.options.weight + 4 }));
-  l.on("mouseout", () => l.setStyle({ weight: l.options.weight - 4 }));
+const hov = (l) => {
+  l.on("mouseover", () => l.setStyle({ weight: l.options.weight + 2 }));
+  l.on("mouseout", () => l.setStyle({ weight: l.options.weight - 2 }));
 };
 const gm = (a, b) => `https://www.google.com/maps/dir/?api=1&origin=${a.ll}&destination=${b.ll}&travelmode=transit`;
 
-const journeyIds = () => Object.keys(JOURNEYS);
-function pickJourneyFromUrl() {
-  const v = new URLSearchParams(location.search).get("trip");
-  return journeyIds().includes(v) ? v : null;
-}
-
-const stayLabel = s => {
-  const period = J.periods && J.periods[s.c];
-  if (period) return [period, J.periodsVi && J.periodsVi[s.c]].filter(Boolean).join(" · ");
-  return `${s.n} night${s.n > 1 ? "s" : ""} (base) · ${s.n} đêm`;
-};
-
-const legInfo = (leg, from, to, each) => ({
-  tn: leg.tn || MODES[leg.t].en,
-  tnVi: leg.tnVi || MODES[leg.t].vi,
-  t: leg.t,
-  m: leg.m,
-  tc: leg.tc,
-  route: from + " → " + to,
-  each,
-});
-
-const legTip = (i, pics) => {
-  const p = (pics || [])[0];
-  const mode = MODES[i.t];
-  const costEn = i.tc != null ? amount(i.tc) + " " + UI.est.en : UI.costNA.en;
-  const costVi = i.tc != null ? amount(i.tc) + " " + UI.est.vi : UI.costNA.vi;
-  return `${p ? `<img class="tt" src="${p}" alt="" onerror="this.remove()">` : ""}<b>${i.tn}</b><span class="vi">${i.tnVi || mode.vi}</span><br>${i.route}<br>${bi(`${mode.en} · ${dur(i.m)}${i.each ? " " + UI.eachWay.en : ""}`, `${mode.vi} · ${dur(i.m)}${i.each ? " " + UI.eachWay.vi : ""}`)}<br>${bi(costEn, costVi)}<br><i>${bi("Click for details and pictures", "Bấm để xem chi tiết và ảnh")}</i>`;
-};
-
-function legCard(i, pics, gurl) {
-  const d = document.createElement("div");
-  d.className = "pop";
-  const list = pics || [];
-  const mode = MODES[i.t];
-  const rows = [
-    `<dt>${ui("type")}</dt><dd>${bi(mode.en, mode.vi)}</dd>`,
-    `<dt>${ui("time")}</dt><dd>${bi(dur(i.m) + (i.each ? " " + UI.eachWay.en : ""), dur(i.m) + (i.each ? " " + UI.eachWay.vi : ""))}</dd>`,
-    `<dt>${ui("cost")}</dt><dd>${i.tc != null ? bi(amount(i.tc) + " " + UI.est.en, amount(i.tc) + " " + UI.est.vi) : bi(UI.costNA.en, UI.costNA.vi)}</dd>`,
-  ];
-  d.innerHTML = carHTML(list) + `<h3>${i.tn}</h3><div class="rg">${i.tnVi || mode.vi}</div><dl>${rows.join("")}</dl><a href="${gurl}" target="_blank" rel="noopener">${bi(UI.googleMaps.en, UI.googleMaps.vi)}</a>`;
-  wireCar(d, list);
-  return d;
-}
-
-function attach(poly, info, pics, gurl) {
-  poly.bindTooltip(() => legTip(info, pics), { sticky: true, className: "leg" });
-  poly.bindPopup(() => legCard(info, pics, gurl), { maxWidth: 280 });
+function attach(poly, a, b, dashed, pics, gurl) {
+  poly._tripLeg = { a, b, dashed, pics, gurl };
+  poly.bindTooltip(() => legTip(makeLeg(a, b, dashed), pics), { sticky: true, className: "leg", opacity: 1 });
+  poly.bindPopup(() => legCard(makeLeg(a, b, dashed), pics, gurl), popupOpts());
   hov(poly);
-}
-
-function routePoints(a, b, rk) {
-  const key = rk || (a.c + ">" + b.c);
-  return J.rail[key] || J.fallbacks[key] || [a.ll, b.ll];
 }
 
 async function upgradeRoute(poly, a, b, at) {
@@ -397,7 +778,7 @@ async function upgradeRoute(poly, a, b, at) {
     try {
       const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.ll[1]},${a.ll[0]};${b.ll[1]},${b.ll[0]}?overview=full&geometries=geojson`);
       const j = await r.json();
-      pts = j.routes[0].geometry.coordinates.map(p => [p[1], p[0]]);
+      pts = j.routes[0].geometry.coordinates.map((p) => [p[1], p[0]]);
       try { localStorage.setItem(key, JSON.stringify(pts)); } catch (_) { /* storage unavailable */ }
     } catch (_) { return; }
   }
@@ -405,147 +786,447 @@ async function upgradeRoute(poly, a, b, at) {
   poly.setLatLngs(pts);
 }
 
-function drawLeg(a, b, { dashed = false, rk = null, pics = [], each = false } = {}) {
-  // A stop carries its onward mode (t); a day trip carries its own.
-  const mode = dashed ? b.t : a.t;
-  const info = legInfo(dashed ? b : a, a.c, b.c, each);
+function drawLeg(a, b, { dashed = false, rk = null, pics = [] } = {}) {
+  const raw = dashed ? b : a;
+  const mode = MODES[raw.t] ? MODES[raw.t].family : null;
+  const family = mode ? FAMILIES[mode] : null;
   const key = rk || (a.c + ">" + b.c);
   const rail = J.rail[key];
   const known = rail || J.fallbacks[key];
-  const family = MODES[mode] ? FAMILIES[MODES[mode].family] : null;
+  const weight = dashed ? 4 : 5;
   const poly = L.polyline(known || [a.ll, b.ll], {
     color: family ? family.color : "#888",
-    weight: dashed ? 4 : 6,
-    opacity: .9,
-    dashArray: dashed ? "8 8" : null,
+    weight,
+    opacity: .92,
+    dashArray: dashed ? "8 7" : null,
+    lineCap: "round",
+    lineJoin: "round",
   }).addTo(map);
-  attach(poly, info, pics, gm(a, b));
+  attach(poly, a, b, dashed, pics, gm(a, b));
+  lines.push(poly);
   // Only a hand-drawn rail shape is final; a fallback is replaced by the real road.
   if (!rail) upgradeRoute(poly, a, b, gen);
   return poly;
+}
+
+// ---------- legend ----------
+function legendHTML() {
+  const all = allPlaces();
+  const used = [...new Set(all.filter((s) => s.t).map((s) => MODES[s.t].family))]
+    .sort((x, y) => Object.keys(FAMILIES).indexOf(x) - Object.keys(FAMILIES).indexOf(y));
+  return `<button type="button" class="legend-toggle" aria-expanded="false" aria-controls="legend-body">${esc(ui("legend"))} <span aria-hidden="true">▾</span></button><div class="legend-body" id="legend-body"><div class="legend-title">${esc(ui("howRead"))}</div>${used.map((f) => `<div class="leg-row"><i class="sw" style="border-color:${FAMILIES[f].color}"></i><span>${esc(pick(FAMILIES[f].en, FAMILIES[f].vi))}</span></div>`).join("")}<div class="leg-row"><i class="sw dashed" style="border-color:var(--ink)"></i><span>${esc(ui("dashedDay"))}</span></div><div class="hint">${esc(ui("legendHint"))}</div><div class="fx">${esc(fxLine())}</div></div>`;
+}
+
+function addLegend() {
+  const lg = L.control({ position: "bottomleft" });
+  lg.onAdd = () => {
+    const d = L.DomUtil.create("div", "legend");
+    d.id = "legend-box";
+    d.innerHTML = legendHTML();
+    const btn = d.querySelector(".legend-toggle");
+    if (btn) btn.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const open = d.classList.toggle("open");
+      document.body.classList.toggle("legend-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); }
+    return d;
+  };
+  legendControl = lg;
+  lg.addTo(map);
+}
+
+function refreshLegend() {
+  if (!map || !legendControl) return;
+  map.removeControl(legendControl);
+  legendControl = null;
+  addLegend();
+}
+
+// ---------- map ----------
+function resetMapNode() {
+  const m = document.getElementById("map");
+  m.classList.remove("map-fallback");
+  m.style.backgroundImage = "";
+  m.innerHTML = "";
+  m.setAttribute("role", "application");
+  return m;
+}
+
+function showMapFallback(j) {
+  const m = document.getElementById("map");
+  if (!m || !j) return;
+  document.body.classList.remove("popup-open", "legend-open");
+  const photo = allPlaces().map((s) => (s.pics || [])[0]).find(Boolean);
+  m.classList.add("map-fallback");
+  m.removeAttribute("role");
+  m.style.backgroundImage = photo ? `url(${JSON.stringify(photo)})` : "";
+  m.innerHTML = `<div class="map-fallback-card"><span class="badge">${esc(ui("mapUnavailable"))}</span><h2>${esc(ui("mapCantLoad"))}</h2><p>${esc(tf("mapFallbackText", { trip: journeyTitle(j) }))}</p></div>`;
 }
 
 function mountJourney(id) {
   if (!JOURNEYS[id]) return null;
   gen++;
   markers.clear();
-  if (map) { map.remove(); map = null; }
+  lines.length = 0;
+  if (map) { map.off(); map.remove(); map = null; }
+  legendControl = null;
+  document.body.classList.remove("popup-open", "legend-open");
+  resetMapNode();
   J = JOURNEYS[id];
   currentId = id;
+  if (!window.L) { showMapFallback(J); return null; }
+  try {
+    map = L.map("map", { zoomControl: true });
+    L.tileLayer(TILES.voyager.url, TILES.voyager.options).addTo(map);
 
-  document.title = J.title;
-  document.getElementById("title").innerHTML = J.titleVi && J.titleVi !== J.title ? bi(J.title, J.titleVi) : J.title;
-  document.getElementById("sub").innerHTML = J.subVi && J.subVi !== J.sub ? bi(J.sub, J.subVi) : (J.sub || "");
-
-  map = L.map("map", { zoomControl: true });
-
-  const layers = {};
-  for (const name of J.baseLayers) {
-    const def = TILES[name];
-    layers[def.name] = L.tileLayer(def.url, def.options);
-  }
-  layers[TILES[J.defaultBase].name].addTo(map);
-  L.control.layers(layers, null, { position: "topright" }).addTo(map);
-
-  const all = J.stops.concat(J.trips);
-  for (const s of all) {
-    const dayTrip = !!s.base;
-    const mk = L.marker(s.ll, {
-      icon: L.divIcon({ className: "", html: `<div class="stop ${dayTrip ? "t" : ""}"></div>`, iconSize: dayTrip ? [14, 14] : [20, 20] }),
-    }).addTo(map);
-    markers.set(s.c, mk);
-    mk.bindPopup(() => stopCard(s), { maxWidth: 280, autoPan: true });
-    mk.bindTooltip(s.c, { permanent: true, direction: "right", offset: [dayTrip ? 8 : 12, 0], className: "lbl" });
-    mk.on("mouseover", () => mk.openPopup());
-  }
-
-  const psel = document.getElementById("stay-sel");
-  psel.innerHTML = "";
-  const entries = J.stops.map(s => [s.c, stayLabel(s)]);
-  if (J.staySelector === "stops+trips") for (const t of J.trips) entries.push([t.c, "day trip from " + t.base]);
-  for (const [city, sub] of entries) {
-    const o = document.createElement("option");
-    o.value = city;
-    o.textContent = city + " · " + sub;
-    psel.appendChild(o);
-  }
-  psel.onchange = () => {
-    for (const mk of markers.values()) mk.getElement()?.classList.remove("hl");
-    const s = all.find(x => x.c === psel.value);
-    if (s && markers.has(s.c)) {
-      const mk = markers.get(s.c);
-      mk.getElement()?.classList.add("hl");
-      mk.openPopup();
-      map.panTo(s.ll);
+    const all = allPlaces();
+    const compact = window.matchMedia("(max-width: 760px)").matches;
+    for (const s of all) {
+      const dayTrip = !!s.base;
+      const sz = dayTrip ? 18 : 28;
+      const mk = L.marker(s.ll, {
+        icon: L.divIcon({ className: "mk", html: `<div class="stop ${dayTrip ? "trip" : "base"}" aria-hidden="true"></div>`, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2] }),
+        keyboard: true, title: localName(s), alt: localName(s),
+      }).addTo(map);
+      mk.bindPopup(() => stopCard(s), popupOpts());
+      mk.bindTooltip(localName(s), { permanent: !compact || !dayTrip, direction: "right", offset: [sz / 2 + 4, 0], className: "lbl" + (dayTrip ? "" : " lbl-home") });
+      markers.set(s.c, mk);
     }
-  };
+    map.on("popupopen", () => document.body.classList.add("popup-open"));
+    map.on("popupclose", () => document.body.classList.remove("popup-open"));
 
-  const nights = J.stops.reduce((a, s) => a + s.n, 0);
-  const budget = all.reduce((a, s) => a + s.b, 0);
-  const transit = J.stops.reduce((a, s) => a + s.m, 0);
-  const transport = J.stops.reduce((a, s) => a + (s.tc || 0), 0) + 2 * J.trips.reduce((a, s) => a + (s.tc || 0), 0);
-  document.getElementById("stats").innerHTML = bi(
-    `${nights} nights · ${amount(budget)} ${UI.totalBudget.en} · ${dur(transit)} ${UI.inTransit.en} · ~${amount(transport)} ${UI.transport.en}`,
-    `${nights} đêm · ${amount(budget)} ${UI.totalBudget.vi} · ${dur(transit)} ${UI.inTransit.vi} · ~${amount(transport)} ${UI.transport.vi}`,
-  );
+    const pts = J.map.fitInclude === "stops+trips" ? all : J.stops;
+    map.fitBounds(L.latLngBounds(pts.map((s) => s.ll)).pad(0.18), { animate: false });
 
-  const lg = L.control({ position: "bottomleft" });
-  lg.onAdd = () => {
-    const d = L.DomUtil.create("div", "legend");
-    const used = [...new Set(all.filter(s => s.t).map(s => MODES[s.t].family))]
-      .sort((x, y) => Object.keys(FAMILIES).indexOf(x) - Object.keys(FAMILIES).indexOf(y));
-    d.innerHTML = used
-      .map(f => `<div><i style="background:${FAMILIES[f].color}"></i>${bi(FAMILIES[f].en, FAMILIES[f].vi)}</div>`).join("") +
-      `<div style="margin-top:4px">${bi(UI.legendHint.en, UI.legendHint.vi)}</div>` +
-      `<div style="margin-top:4px;color:#9aa0a6;font-size:10.5px">${bi(
-        `${UI.rates.en} ${RATES.asOf}: 1 € = ${RATES.EUR.toLocaleString("vi-VN")} ₫ · 1 JP¥ = ${RATES.JPY} ₫ · 1 CN¥ = ${RATES.CNY.toLocaleString("vi-VN")} ₫`,
-        `${UI.rates.vi} ${RATES.asOf}: 1 € = ${RATES.EUR.toLocaleString("vi-VN")} ₫ · 1 JP¥ = ${RATES.JPY} ₫ · 1 CN¥ = ${RATES.CNY.toLocaleString("vi-VN")} ₫`,
-      )}</div>`;
-    return d;
-  };
-  lg.addTo(map);
-
-  const pts = J.map.fitInclude === "stops+trips" ? all : J.stops;
-  map.fitBounds(L.latLngBounds(pts.map(s => s.ll)).pad(.15));
-
-  const at = gen;
-  for (let i = 0; i < J.stops.length - 1; i++) {
-    drawLeg(J.stops[i], J.stops[i + 1], { pics: J.stops[i + 1].pics });
+    for (let i = 0; i < J.stops.length - 1; i++) {
+      drawLeg(J.stops[i], J.stops[i + 1], { pics: J.stops[i + 1].pics });
+    }
+    for (const t of J.trips) {
+      const base = tripBase(t);
+      if (!base) continue;
+      drawLeg(base, t, { dashed: true, rk: t.rk || null, pics: t.pics });
+    }
+    addLegend();
+    return map;
+  } catch (err) {
+    console.error(err);
+    map = null;
+    markers.clear();
+    lines.length = 0;
+    document.body.classList.remove("popup-open", "legend-open");
+    resetMapNode();
+    showMapFallback(J);
+    return null;
   }
-  for (const t of J.trips) {
-    const base = J.stops.find(s => s.c === t.base);
-    if (!base) continue;
-    drawLeg(base, t, { dashed: true, rk: t.rk || null, pics: t.pics, each: true });
-  }
-  void at;
-
-  return map;
 }
 
+function focusPopup() {
+  const doFocus = () => {
+    const pop = map && map._popup && map._popup.getElement ? map._popup.getElement() : document.querySelector(".leaflet-popup");
+    if (!pop) return;
+    pop.setAttribute("tabindex", "-1");
+    pop.focus({ preventScroll: true });
+  };
+  requestAnimationFrame(() => requestAnimationFrame(doFocus));
+}
+
+function focusPlace(key, open = true) {
+  if (!J || !map) return;
+  const s = allPlaces().find((x) => x.c === key);
+  const mk = markers.get(key);
+  if (!s || !mk) return;
+  for (const m of markers.values()) m.getElement()?.classList.remove("hl");
+  mk.getElement()?.classList.add("hl");
+  map.setView(s.ll, Math.max(map.getZoom(), 11), { animate: false });
+  if (open) { mk.openPopup(); focusPopup(); }
+}
+
+// ---------- panels ----------
+function cardStop(s) {
+  const act = localAct(s);
+  const blocks = [];
+  if (act) blocks.push(`<li><span class="when">${esc(ui("do"))}</span><span>${esc(act)}</span></li>`);
+  if (s.t) {
+    const bits = [localMode(s.t), s.m ? dur(s.m) : "", s.tc != null ? `${money(s.tc)} ${ui("est")}` : ui("costNA")].filter(Boolean);
+    blocks.push(`<li><span class="when">${esc(ui("nextLeg"))}</span><span>${esc(localTn(s))} · ${esc(bits.join(" · "))}</span></li>`);
+  }
+  const stay = s.ac > 0 ? stayLine(s) : esc(ui("freeStay"));
+  return `<article class="day-card base" data-stop="${esc(s.c)}" aria-labelledby="stop-${esc(s.c)}"><div class="day-top"><span class="day-num">${esc(ui("base"))} · ${esc(localPeriod(s))}</span><span class="day-date">${esc(s.r)}</span></div><h3 id="stop-${esc(s.c)}">${esc(localName(s))}</h3>${blocks.length ? `<ul class="day-blocks">${blocks.join("")}</ul>` : ""}<div class="day-notes"><div><b>${esc(ui("stay"))}:</b> ${stay}</div></div><div class="day-foot"><div class="day-cost"><small>${esc(ui("stopBudget"))}</small>${money(s.b)}</div><button type="button" class="day-btn" data-place="${esc(s.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(s) }))}">${esc(ui("showMap"))}</button></div></article>`;
+}
+
+function cardTrip(t, base) {
+  const act = localAct(t);
+  const bits = [localMode(t.t), t.m ? `${dur(t.m)} ${ui("eachWay")}` : "", t.tc != null ? `${money(2 * t.tc)} ${ui("returnEst")}` : ui("costNA")].filter(Boolean);
+  const blocks = [];
+  if (act) blocks.push(`<li><span class="when">${esc(ui("do"))}</span><span>${esc(act)}</span></li>`);
+  blocks.push(`<li><span class="when">${esc(ui("gettingThere"))}</span><span>${esc(localTn(t))} · ${esc(bits.join(" · "))}</span></li>`);
+  return `<article class="day-card trip" data-stop="${esc(t.c)}" aria-labelledby="trip-${esc(t.c)}"><div class="day-top"><span class="day-num trip">${esc(ui("dayTrip"))} · ${esc(tf("from", { place: localName(base) }))}</span><span class="day-date">${esc(t.r)}</span></div><h3 id="trip-${esc(t.c)}">${esc(localName(t))}</h3><ul class="day-blocks">${blocks.join("")}</ul><div class="day-foot"><div class="day-cost"><small>${esc(ui("stopBudget"))}</small>${money(t.b)}</div><button type="button" class="day-btn" data-place="${esc(t.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(t) }))}">${esc(ui("showMap"))}</button></div></article>`;
+}
+
+function renderItinerary() {
+  const nights = nightsTotal();
+  const lead = tf("planLead", { nights: nightsText(nights), stops: J.stops.length, trips: tripCountText(J.trips.length) });
+  const stopNames = J.stops.map((s) => esc(localName(s))).join(" · ");
+  const tripNames = J.trips.map((t) => esc(localName(t))).join(" · ");
+  let cards = "";
+  for (const s of J.stops) {
+    cards += cardStop(s);
+    for (const t of J.trips.filter((x) => x.base === s.c)) cards += cardTrip(t, s);
+  }
+  return `<p class="panel-lead">${esc(lead)}</p><div class="itin-key"><span class="chip">${esc(ui("baseStays"))}</span> ${stopNames} <span class="chip trip">${esc(ui("dayTrips"))}</span> ${tripNames || "—"}</div>${cards}`;
+}
+
+function renderBudget() {
+  const all = allPlaces();
+  const total = budgetTotal();
+  const baseSum = J.stops.reduce((a, s) => a + s.b, 0);
+  const tripSum = J.trips.reduce((a, t) => a + t.b, 0);
+  const maxCat = Math.max(baseSum, tripSum, 1);
+  const cat = (key, label, sum, open, items) => {
+    const pct = Math.max(6, Math.round((sum / maxCat) * 100));
+    return `<details class="budget-cat" data-cat="${key}"${open ? " open" : ""}><summary><span class="cat-top"><span>${esc(label)}</span><span class="amt">${money(sum)}</span></span><span class="bar"><i style="width:${pct}%"></i></span></summary><ul class="budget-items">${items}</ul></details>`;
+  };
+  const stopItems = J.stops.map((s) => `<li><div><span class="it-label">${esc(localName(s))}</span><span class="it-detail">${esc(localPeriod(s))} · ${esc(s.r)}</span></div><span class="it-amt">${money(s.b)}</span></li>`).join("");
+  const tripItems = J.trips.map((t) => `<li><div><span class="it-label">${esc(localName(t))}</span><span class="it-detail">${esc(tf("dayTripFrom", { place: localName(tripBase(t)) }))}</span></div><span class="it-amt">${money(t.b)}</span></li>`).join("");
+  const rows = all.map((s) => {
+    const isTrip = !!s.base;
+    const ctx = isTrip ? tf("dayTripFrom", { place: localName(tripBase(s)) }) : localPeriod(s);
+    return `<tr><td>${esc(localName(s))}<span class="ddate">${esc(ctx)}</span></td><td>${esc(isTrip ? "—" : String(s.n))}</td><td>${money(s.b)}</td></tr>`;
+  }).join("");
+  const lead = tf("budgetHeroText", { nights: nightsText(nightsTotal()), stops: J.stops.length, trips: tripCountText(J.trips.length) });
+  return `<div class="budget-hero"><div class="k">${esc(ui("budgetHeroKicker"))}</div><div class="budget-total">${money(total)}</div><p>${esc(lead)}</p></div><div class="budget-mini"><div class="mini-card"><span>${esc(ui("accommodation"))}</span><strong>${money(stayTotal())}</strong></div><div class="mini-card"><span>${esc(ui("transportEst"))}</span><strong>${money(transportTotal())}</strong></div></div><p class="budget-note">${esc(ui("separateNote"))}</p><div class="section-title">${esc(ui("whereMoney"))}</div>${cat("stays", ui("baseStays"), baseSum, true, stopItems)}${cat("trips", ui("dayTrips"), tripSum, false, tripItems)}<div class="section-title">${esc(ui("byStop"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalOnGround"))}</td><td>${money(total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes"><li>${esc(ui("noteBudgetScope"))}</li><li>${esc(ui("noteAccommodation"))}</li><li>${esc(ui("noteTransport"))}</li></ul><p class="budget-note">${esc(fxLine())}</p>`;
+}
+
+function renderAbout() {
+  const gallery = [];
+  const seen = new Set();
+  for (const s of allPlaces()) {
+    for (const p of s.pics || []) {
+      if (gallery.length >= 6) break;
+      if (!seen.has(p)) { seen.add(p); gallery.push(p); }
+    }
+    if (gallery.length >= 6) break;
+  }
+  const slides = gallery.map((src, i) => `<img src="${esc(src)}" alt="${esc(journeyTitle(J))} — ${esc(ui("photo"))} ${i + 1}" draggable="false" onerror="tripImgFail(this)">`).join("");
+  const galleryHTML = `<div class="about-hero car about-car"><div class="trk">${slides}</div><button type="button" class="nv pv" aria-label="${esc(ui("previousPhoto"))}">‹</button><button type="button" class="nv nx" aria-label="${esc(ui("nextPhoto"))}">›</button><span class="ct" aria-live="polite">1/${gallery.length}</span><div class="cap"><b>${esc(journeyTitle(J))}</b><span>${esc(journeySub(J) || journeyLabel(J))}</span></div></div>`;
+  const facts = [
+    [ui("factTrip"), journeyLabel(J)],
+    [ui("factDuration"), nightsText(nightsTotal())],
+    [ui("factBases"), String(J.stops.length)],
+    [ui("factDayTrips"), String(J.trips.length)],
+  ].map(([k, v]) => `<div class="about-fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
+  const used = [...new Set(allPlaces().filter((s) => s.t).map((s) => MODES[s.t].family))]
+    .sort((x, y) => Object.keys(FAMILIES).indexOf(x) - Object.keys(FAMILIES).indexOf(y));
+  const keyRows = used.map((f) => `<div class="leg-row"><i class="sw" style="border-color:${FAMILIES[f].color}"></i><span>${esc(pick(FAMILIES[f].en, FAMILIES[f].vi))}</span></div>`).join("") + `<div class="leg-row"><i class="sw dashed" style="border-color:var(--ink)"></i><span>${esc(ui("dashedDay"))}</span></div>`;
+  const route = J.stops.map((s) => `<li><span class="yr">${esc(localPeriod(s))}</span><p><b>${esc(localName(s))}</b><br>${esc(s.r)}${s.ac > 0 ? ` · ${esc(localAcc(s) || ui("accommodation"))}` : ` · ${esc(ui("freeStay"))}`}</p></li>`).join("");
+  const notes = [ui("noteRail"), ui("notePhotos"), ui("noteBudgetScope"), ui("noteAccommodation")].map((x) => `<li>${esc(x)}</li>`).join("");
+  return `${galleryHTML}<div class="about-facts">${facts}</div><div class="about-card"><span class="about-kicker">${esc(ui("mapKey"))}</span><h3>${esc(ui("howRead"))}</h3>${keyRows}<div class="hint">${esc(ui("howReadHint"))}</div></div><div class="about-card"><h3>${esc(ui("routeGlance"))}</h3><ul class="timeline">${route}</ul></div><div class="about-card"><h3>${esc(ui("goodToKnow"))}</h3><ul class="about-list">${notes}</ul></div><div class="about-card"><h3>${esc(ui("ratesTitle"))}</h3><p>${esc(fxLine())}</p><p class="budget-note">${esc(ui("photoCredit"))}</p></div>`;
+}
+
+function renderPanelView(view) {
+  if (view === "itinerary") return renderItinerary();
+  if (view === "about") return renderAbout();
+  return renderBudget();
+}
+
+function wirePanel(body) {
+  body.querySelectorAll(".about-car").forEach((root) => wireCar(root, []));
+  body.querySelectorAll(".day-btn[data-place]").forEach((btn) => btn.addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const key = btn.dataset.place;
+    closePanel({ restoreFocus: false });
+    focusPlace(key, true);
+  }));
+}
+
+function panelHeading() {
+  if (panelView === "itinerary") return { kicker: `${journeyTitle(J)} · ${nightsText(nightsTotal())}`, title: ui("itinerary") };
+  if (panelView === "about") return { kicker: ui("aboutKicker"), title: ui("aboutTitle") };
+  return { kicker: `${ui("perPerson")} · ${lang === "VI" ? "VND" : "USD"}`, title: ui("budget") };
+}
+
+function fillPanelHead() {
+  const h = panelHeading();
+  document.getElementById("panel-kicker").textContent = h.kicker;
+  document.getElementById("panel-title").textContent = h.title;
+}
+
+function openPanel(view, opts = {}) {
+  if (!["itinerary", "budget", "about"].includes(view) || !J) return;
+  const panel = document.getElementById("panel");
+  const body = document.getElementById("panel-body");
+  if (!panel || !body) return;
+  panelView = view;
+  fillPanelHead();
+  body.innerHTML = renderPanelView(view);
+  wirePanel(body);
+  panel.classList.add("open");
+  panel.setAttribute("aria-hidden", "false");
+  document.body.classList.add("panel-open");
+  for (const [v, id] of Object.entries({ itinerary: "view-itin", budget: "view-budget", about: "view-about" })) {
+    document.getElementById(id).setAttribute("aria-pressed", String(view === v));
+  }
+  body.scrollTop = 0;
+  if (opts.scrollPlace) {
+    const card = [...body.querySelectorAll(".day-card")].find((c) => c.dataset.stop === opts.scrollPlace);
+    if (card) {
+      body.scrollTop = Math.max(0, card.offsetTop - body.offsetTop - 12);
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 1800);
+    }
+  }
+  const heading = document.getElementById("panel-title");
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+  syncBar();
+}
+
+function closePanel(opts = {}) {
+  const panel = document.getElementById("panel");
+  if (!panel || !panel.classList.contains("open")) return;
+  panel.classList.remove("open");
+  panel.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("panel-open");
+  for (const id of ["view-itin", "view-budget", "view-about"]) document.getElementById(id).setAttribute("aria-pressed", "false");
+  const focusId = { itinerary: "view-itin", budget: "view-budget", about: "view-about" }[panelView] || "view-itin";
+  panelView = null;
+  if (opts.restoreFocus !== false) document.getElementById(focusId)?.focus({ preventScroll: true });
+  syncBar();
+}
+
+function updateTotalPill() {
+  const pill = document.getElementById("total-pill");
+  if (pill && J) pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalBudget"))}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(ui("perPerson"))}</span>`;
+}
+
+function refreshOpenViews() {
+  if (!J) return;
+  const body = document.getElementById("panel-body");
+  const panel = document.getElementById("panel");
+  if (panelView && panel && panel.classList.contains("open") && body) {
+    const scroll = body.scrollTop;
+    fillPanelHead();
+    body.innerHTML = renderPanelView(panelView);
+    wirePanel(body);
+    body.scrollTop = scroll;
+  }
+}
+
+function refreshMapLanguage() {
+  if (!J) return;
+  const all = allPlaces();
+  for (const [key, mk] of markers) {
+    const s = all.find((x) => x.c === key);
+    if (!s) continue;
+    const nm = localName(s);
+    mk.setTooltipContent(nm);
+    const el = mk.getElement();
+    if (el) { el.title = nm; el.alt = nm; }
+  }
+  for (const poly of lines) {
+    const l = poly._tripLeg;
+    if (l && poly.getTooltip && poly.getTooltip()) poly.setTooltipContent(legTip(makeLeg(l.a, l.b, l.dashed), l.pics));
+  }
+  if (map && map._popup && map._popup.isOpen && map._popup.isOpen()) {
+    const popEl = document.querySelector(".leaflet-popup .pop");
+    if (popEl) {
+      let card = null;
+      if (popEl.dataset.kind === "leg") {
+        const from = all.find((x) => x.c === popEl.dataset.from);
+        const to = all.find((x) => x.c === popEl.dataset.to);
+        if (from && to) card = legCard(makeLeg(from, to, popEl.dataset.each === "1"), to.pics || [], gm(from, to));
+      } else {
+        const s = all.find((x) => x.c === popEl.dataset.key);
+        if (s) card = stopCard(s);
+      }
+      if (card) map._popup.setContent(card);
+    }
+  }
+}
+
+function applyChrome() {
+  if (!J) return;
+  document.documentElement.lang = lang === "VI" ? "vi" : "en";
+  document.title = journeyTitle(J);
+  document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "EN"));
+  document.getElementById("lang-vi").setAttribute("aria-pressed", String(lang === "VI"));
+  const logo = document.getElementById("site-logo");
+  if (logo) {
+    logo.setAttribute("src", lang === "VI" ? "img/uebsite-logo-vi.png" : "img/uebsite-logo-en.png");
+    logo.setAttribute("alt", lang === "VI" ? "UEB-SITE — Trường Đại học Kinh tế, Đại học Quốc gia Hà Nội" : "UEB-SITE — VNU University of Economics and Business");
+  }
+  const skip = document.querySelector(".skip"); if (skip) skip.textContent = ui("skipControls");
+  const title = document.getElementById("title"); if (title) title.textContent = ui("appTitle");
+  const sub = document.getElementById("sub");
+  if (sub) sub.textContent = journeySub(J) ? `${journeyTitle(J)} · ${journeySub(J)}` : `${journeyTitle(J)} · ${journeyLabel(J)}`;
+  for (const id of Object.keys(JOURNEYS)) {
+    const btn = [...document.querySelectorAll("#journeys button")].find((b) => b.dataset.journey === id);
+    if (!btn) continue;
+    const j = JOURNEYS[id];
+    btn.textContent = journeyLabel(j);
+    btn.title = journeyTitle(j);
+    btn.setAttribute("aria-label", `${ui("viewTrip")}: ${journeyTitle(j)}`);
+    btn.setAttribute("aria-pressed", String(id === currentId));
+  }
+  document.getElementById("view-itin").textContent = ui("itinerary");
+  document.getElementById("view-budget").textContent = ui("budget");
+  document.getElementById("view-about").textContent = ui("about");
+  for (const [v, id] of Object.entries({ itinerary: "view-itin", budget: "view-budget", about: "view-about" })) {
+    document.getElementById(id).setAttribute("aria-pressed", String(panelView === v && document.getElementById("panel")?.classList.contains("open")));
+  }
+  const jr = document.getElementById("journeys"); if (jr) jr.setAttribute("aria-label", ui("destinations"));
+  const ps = document.getElementById("panel-switch"); if (ps) ps.setAttribute("aria-label", ui("tripViews"));
+  const ls = document.querySelector(".lang-switch"); if (ls) ls.setAttribute("aria-label", ui("displayLanguage"));
+  const mp = document.getElementById("map"); if (mp) mp.setAttribute("aria-label", tf("mapAria", { trip: journeyTitle(J) }));
+  const pn = document.getElementById("panel"); if (pn) pn.setAttribute("aria-label", ui("tripDetails"));
+  const cl = document.getElementById("panel-close"); if (cl) cl.setAttribute("aria-label", ui("closePanel"));
+  const tp = document.getElementById("total-pill"); if (tp) tp.setAttribute("aria-label", ui("openBudget"));
+  updateTotalPill();
+}
+
+function setLanguage(next) {
+  if (next !== "EN" && next !== "VI") return;
+  lang = next;
+  applyChrome();
+  refreshLegend();
+  refreshMapLanguage();
+  refreshOpenViews();
+  const m = document.getElementById("map");
+  if (m && m.classList.contains("map-fallback")) showMapFallback(J);
+}
+
+// ---------- journey switching ----------
 function readStoredJourney() {
   try { return localStorage.getItem("tripmap_journey"); } catch (_) { return null; }
 }
-
+function journeyIds() { return Object.keys(JOURNEYS); }
+function pickJourneyFromUrl() {
+  const v = new URLSearchParams(location.search).get("trip");
+  return journeyIds().includes(v) ? v : null;
+}
 function setJourney(id, { writeUrl = true } = {}) {
   if (!JOURNEYS[id]) return;
   try { localStorage.setItem("tripmap_journey", id); } catch (_) { /* storage unavailable */ }
   mountJourney(id);
-  for (const btn of document.querySelectorAll("#journeys button")) {
-    btn.setAttribute("aria-pressed", String(btn.dataset.journey === id));
+  applyChrome();
+  if (panelView && document.getElementById("panel")?.classList.contains("open")) {
+    refreshOpenViews();
+    document.getElementById("panel-body").scrollTop = 0;
   }
   if (writeUrl) history.replaceState(null, "", "?trip=" + id);
+  syncBar();
 }
 
 function initToggle() {
   const host = document.getElementById("journeys");
   host.innerHTML = "";
-  document.getElementById("stay-label").innerHTML = `${bi("Stay", "Chỗ ở")}<select id="stay-sel"></select>`;
   for (const id of journeyIds()) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "jbtn";
+    btn.className = "view-btn";
     btn.dataset.journey = id;
-    btn.innerHTML = bi(JOURNEYS[id].label, JOURNEYS[id].labelVi);
     btn.setAttribute("aria-pressed", "false");
     btn.addEventListener("click", () => setJourney(id));
     host.appendChild(btn);
@@ -560,11 +1241,40 @@ function bootJourney() {
   return "japan";
 }
 
+function initPanels() {
+  const panel = document.getElementById("panel");
+  const toggle = (view) => {
+    if (panelView === view && panel.classList.contains("open")) closePanel();
+    else openPanel(view);
+  };
+  document.getElementById("view-itin").addEventListener("click", () => toggle("itinerary"));
+  document.getElementById("view-budget").addEventListener("click", () => toggle("budget"));
+  document.getElementById("view-about").addEventListener("click", () => toggle("about"));
+  document.getElementById("total-pill").addEventListener("click", () => {
+    if (panelView === "budget" && panel.classList.contains("open")) return;
+    openPanel("budget");
+  });
+  document.getElementById("lang-en").addEventListener("click", () => setLanguage("EN"));
+  document.getElementById("lang-vi").addEventListener("click", () => setLanguage("VI"));
+  document.getElementById("panel-close").addEventListener("click", () => closePanel());
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (panel.classList.contains("open")) { closePanel(); return; }
+    if (map && map._popup) {
+      const el = map._popup.getElement ? map._popup.getElement() : null;
+      const key = el && el.querySelector(".pop") ? el.querySelector(".pop").dataset.key : null;
+      map.closePopup();
+      if (key) markers.get(key)?.getElement()?.focus({ preventScroll: true });
+    }
+  });
+}
+
 initToggle();
+initPanels();
 setJourney(bootJourney());
+window.addEventListener("resize", syncBar);
+if (window.ResizeObserver) new ResizeObserver(syncBar).observe(document.getElementById("bar"));
+window.__trip = { money, moneyFrom, focusPlace, setLanguage, setJourney, current: () => currentId };
 })();
 </script>
 </body></html>
-
-
-
