@@ -219,6 +219,98 @@ body.panel-open #bar{z-index:1400}
 .panel-head h2:focus{outline:none}
 .budget-notes{margin:12px 0 0;padding-left:17px;font-size:11.5px;line-height:1.5;color:var(--muted)}
 .budget-notes li{margin-bottom:6px}
+/* China status, budget tiers, food and activity UI */
+.badge.status-mandatory{background:var(--orange-soft);color:var(--orange-dark)}
+.badge.status-optional{background:var(--green-soft);color:var(--green-dark)}
+.badge.status-visa{background:#fde8ec;color:#a61e4d}
+.badge.tier{background:#eef2f6;color:#334e68}
+.mk .stop.trip.mandatory{border-color:#e8590c;background:#fff4ec}
+.mk .stop.trip.optional{border-color:#2f9e44;background:#effaf1}
+.mk .stop.trip.visa{border-color:#c2255c;background:#fff0f5}
+.mk.hl .stop.trip.mandatory{background:#e8590c;border-color:#c2410c;box-shadow:0 0 0 8px rgba(232,89,12,.26)}
+.mk.hl .stop.trip.optional{background:#2f9e44;border-color:#1b7a33;box-shadow:0 0 0 8px rgba(47,158,68,.22)}
+.mk.hl .stop.trip.visa{background:#c2255c;border-color:#a61e4d;box-shadow:0 0 0 8px rgba(194,37,92,.24)}
+.day-card.base.mandatory{border-color:#f3c9ad}
+.day-card.trip.mandatory{border-color:#f3c9ad;background:linear-gradient(180deg,#fff8f2,#fff)}
+.day-card.trip.optional{border-color:var(--green-line);background:linear-gradient(180deg,#f6fdf8,#fff)}
+.day-card.trip.visa{border-color:#f3b7c9;background:linear-gradient(180deg,#fff5f8,#fff)}
+.day-card.trip.visa.flash{border-color:#c2255c;box-shadow:0 0 0 4px rgba(194,37,92,.16)}
+.day-num.trip.mandatory{color:var(--orange-dark);background:var(--orange-soft)}
+.day-num.trip.optional{color:var(--green-dark);background:var(--green-soft)}
+.day-num.trip.visa{color:#a61e4d;background:#fde8ec}
+.tier-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f1ece4;border:1px solid #e7dfd4;border-radius:14px;padding:4px;margin:0 0 10px}
+.tier-btn{border:0;background:transparent;border-radius:10px;padding:9px 4px;font:600 12px var(--font-ui);color:var(--ink);cursor:pointer;min-height:40px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.tier-btn:hover{background:rgba(255,255,255,.7)}
+.tier-btn:active{transform:translateY(1px)}
+.tier-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tier-btn:focus-visible,.opt-toggle input:focus-visible{outline:3px solid rgba(232,89,12,.55);outline-offset:2px}
+.tier-brief{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;margin-bottom:12px}
+.tier-brief .tb-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.tier-brief .tb-name{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-dark)}
+.tier-brief .tb-hotel{font-size:10.5px;color:var(--muted);font-weight:600}
+.tier-brief p{margin:0;font-size:12px;line-height:1.48;color:#2b3742}
+.opt-list{display:grid;gap:7px;margin:0 0 4px}
+.opt-toggle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 11px;cursor:pointer;font-size:12px;line-height:1.35;transition:border-color .16s ease,background .16s ease}
+.opt-toggle:hover{border-color:#d9cfc2}
+.opt-toggle.on{border-color:#f3c9ad;background:#fffaf4}
+.opt-toggle.visa.on{border-color:#f3b7c9;background:#fff5f8}
+.opt-toggle input{width:18px;height:18px;accent-color:var(--orange);flex:0 0 auto;margin:0}
+.opt-main{flex:1;min-width:0}
+.opt-main b{display:block;font-weight:700}
+.opt-main small{display:block;color:var(--muted);font-size:10.5px;margin-top:1px}
+.opt-cost{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.opt-cost small{display:block;font-weight:500;color:var(--muted);font-size:9.5px;margin-top:1px}
+.budget-opt-note{font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.budget-mini.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini-card.visa{background:#fff5f8;border-color:#f3b7c9}
+.budget-day-table tr.excluded td{color:var(--faint);background:#fcfaf7}
+.budget-day-table tr.excluded td:last-child{font-weight:600}
+.budget-day-table .ex-tag{display:block;font-size:9px;color:#a61e4d;font-weight:600;margin-top:1px}
+.food-list{display:grid;gap:7px}
+.food-item{display:grid;grid-template-columns:54px minmax(0,1fr);gap:9px;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;padding:7px}
+.food-item.fit{border-color:#f3c9ad;background:#fffaf4}
+.food-item img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#eee;display:block}
+.food-main{min-width:0}
+.food-dish{display:block;font-size:12px;font-weight:700;line-height:1.3;color:var(--ink)}
+.food-place{display:block;font-size:10.8px;color:var(--muted);line-height:1.35;margin-top:1px}
+.food-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px}
+.food-price{font-size:10px;font-weight:700;color:var(--orange-dark);background:var(--orange-soft);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.food-tier{font-size:9px;font-weight:700;color:#1864ab;background:#e7f5ff;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.food-note{display:block;font-size:10.3px;color:var(--muted);line-height:1.38;margin-top:4px}
+.act-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.act-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:start;padding:7px 0;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.38}
+.act-item:first-child{border-top:0;padding-top:0}
+.act-cat{font-size:8.3px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 6px;background:#f1ece4;color:var(--ink-2);white-space:nowrap;margin-top:1px}
+.act-item.fit .act-cat{background:#e7f5ff;color:#1864ab}
+.act-name{display:block;font-weight:600;color:var(--ink)}
+.act-detail{display:block;color:var(--muted);font-size:10.4px;line-height:1.38;margin-top:2px}
+.act-price{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+.day-extra{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.day-extra .pop-sec{margin-top:10px}
+.day-extra .pop-sec:first-child{margin-top:0}
+.day-extra .pop-sec h4{margin-bottom:6px}
+.pop-sec.visa-note{background:#fff5f8;border:1px solid #f3b7c9;border-radius:12px;padding:9px 10px}
+.pop-sec.visa-note h4{color:#a61e4d}
+.pop-sec .food-list,.pop-sec .act-list{margin-top:2px}
+.itin-section{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:11px;line-height:1.45;color:var(--muted);margin:2px 0 10px}
+.appeal-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:9px}
+.appeal-list li{border-top:1px dashed var(--line);padding-top:9px}
+.appeal-list li:first-child{border-top:0;padding-top:0}
+.appeal-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.appeal-head b{font-family:var(--font-display);font-size:15px;letter-spacing:-.1px}
+.appeal-list p{font-size:12px;line-height:1.48;margin:0;color:#2b3742}
+.rail-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.rail-stat{border:1px solid var(--line);border-radius:12px;background:#fbf8f3;padding:8px 9px}
+.rail-stat strong{display:block;font-family:var(--font-display);font-size:21px;line-height:1.05;letter-spacing:-.3px;color:var(--ink)}
+.rail-stat span{display:block;font-size:10.3px;line-height:1.38;color:var(--muted);margin-top:3px}
+.about-card.rail-card{background:linear-gradient(180deg,#fffdf9,#fff)}
+@media (max-width:760px){
+ .tier-btn{min-height:44px}
+ .opt-toggle{min-height:56px}
+ .food-item{grid-template-columns:48px minmax(0,1fr)}
+ .food-item img{width:48px;height:48px}
+ .rail-stats{grid-template-columns:1fr}
+}
 @media (max-width:760px){
  #bar{top:8px;left:8px;right:8px;gap:6px}
  .brand-pill{flex:1 1 100%;min-height:46px;padding:8px 112px 8px 12px}
@@ -293,8 +385,10 @@ body.panel-open #bar{z-index:1400}
 const CK="cb1_4dt6_1_b5fc5b5204dd3e9d89b2b612"; // CARTO key: visible in page source
 const OSM="© OpenStreetMap contributors",CA=OSM+' © <a href="https://carto.com/attributions">CARTO</a>';
 const wf=n=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(n)+"?width=1000";
+// Local China picture pool: 10 photos per place under src/img/china/places/.
+const CP=g=>Array.from({length:10},(_,i)=>"img/china/places/"+g+"-"+String(i+1).padStart(2,"0")+".jpg");
 // Fixed exchange rates (VND per unit). Shown with their date in the legend.
-const RATES={CNY:3860,JPY:163,EUR:28300,USD:26300,asOf:"23/11/2026"};
+const RATES={CNY:3860,JPY:163,EUR:28300,USD:26300,HKD:3370,asOf:"23/11/2026"};
 // One palette for every journey: a colour always means the same transport family.
 const FAMILIES={
  highSpeed:{en:"High-speed rail",vi:"Tàu cao tốc",color:"#d6336c"},
@@ -364,6 +458,18 @@ const UI={
  budgeted:{en:"Budgeted (estimate)",vi:"Dự toán (ước tính)"},
  min:{en:"min",vi:"phút"},
  stayNote:{en:"Shown separately from the on-ground budget.",vi:"Được tính riêng ngoài ngân sách tại điểm đến."},
+ mandatory:{en:"Mandatory",vi:"Bắt buộc"},
+ optional:{en:"Optional",vi:"Tùy chọn"},
+ optionalVisa:{en:"Optional · visa required",vi:"Tùy chọn · cần visa"},
+ mandatoryBase:{en:"Mandatory base",vi:"Điểm dừng bắt buộc"},
+ mandatoryTrip:{en:"Mandatory day trip",vi:"Đi trong ngày bắt buộc"},
+ optionalTrip:{en:"Optional day trip",vi:"Đi trong ngày tùy chọn"},
+ optionalVisaTrip:{en:"Optional day trip · visa required",vi:"Đi trong ngày tùy chọn · cần visa"},
+ visaShort:{en:"Visa required",vi:"Cần visa"},
+ addOn:{en:"Optional add-on",vi:"Khoản thêm tùy chọn"},
+ visaLegend:{en:"Optional + visa · Hong Kong",vi:"Tùy chọn + visa · Hồng Kông"},
+ visaAndCost:{en:"Visa & cost",vi:"Visa & chi phí"},
+ inclVisa:{en:"on-ground + HK$330 visa",vi:"chi tiêu + visa 330 HK$"},
  notBooked:{en:"not booked",vi:"chưa đặt"},
  accommodation:{en:"Accommodation",vi:"Lưu trú"},
  gettingThere:{en:"Getting there",vi:"Cách di chuyển"},
@@ -400,7 +506,7 @@ const UI={
  noteAccommodation:{en:"Accommodation is shown as an estimate per stay. “Not booked” marks a hotel still to reserve; staying with family has no accommodation cost.",vi:"Lưu trú được ước tính theo từng lần ở. “Chưa đặt” nghĩa là khách sạn vẫn cần đặt; ở với gia đình không mất phí lưu trú."},
  noteTransport:{en:"Day-trip transport counts the return journey (twice the one-way estimate).",vi:"Chi phí đi lại trong ngày được tính cả lượt về (gấp đôi ước tính một chiều)."},
  noteRail:{en:"Rail shapes follow station-to-station chains and are approximate, not survey-grade.",vi:"Đường ray nối theo các ga và chỉ mang tính tương đối, không phải khảo sát chính xác."},
- notePhotos:{en:"China and Europe photos load from Wikimedia Commons; Japan photos are stored with the site.",vi:"Ảnh Trung Quốc và Châu Âu tải từ Wikimedia Commons; ảnh Nhật Bản được lưu cùng trang."},
+ notePhotos:{en:"China place and dish photos are stored with the site and credited to Wikimedia Commons (dish photos are illustrative); Europe photos load from Wikimedia Commons; Japan photos are stored with the site.",vi:"Ảnh địa điểm và món ăn Trung Quốc được lưu cùng trang và ghi công Wikimedia Commons (ảnh món ăn chỉ mang tính minh họa); ảnh Châu Âu tải từ Wikimedia Commons; ảnh Nhật Bản được lưu cùng trang."},
  photoCredit:{en:"Photo credits: Wikimedia Commons — full credits are in the project's image credits files.",vi:"Nguồn ảnh: Wikimedia Commons — danh sách đầy đủ trong tệp ghi công ảnh của dự án."},
  factTrip:{en:"Trip",vi:"Hành trình"},
  factDuration:{en:"Duration",vi:"Thời lượng"},
@@ -408,10 +514,51 @@ const UI={
  factDayTrips:{en:"Day trips",vi:"Đi trong ngày"},
  mapKey:{en:"Routes & stops",vi:"Tuyến & điểm dừng"},
  howReadHint:{en:"Hover a line for transport, time and cost; click a line or marker for photos and details.",vi:"Rê chuột lên đường để xem phương tiện, thời gian, chi phí; bấm vào đường hoặc điểm để xem ảnh và chi tiết."},
+ chinaLegendHint:{en:"Dashed = day trip. Hover a line for travel time and cost; click a line or marker for photos, food and activities.",vi:"Nét đứt = đi trong ngày. Rê chuột lên đường để xem thời gian và chi phí; bấm vào đường hoặc điểm để xem ảnh, món ăn và hoạt động."},
  routeGlance:{en:"Route at a glance",vi:"Lộ trình tóm tắt"},
  goodToKnow:{en:"Good to know",vi:"Cần biết"},
+ tierSwitch:{en:"Budget tier",vi:"Gói ngân sách"},
+ planLabel:{en:"{tier} plan",vi:"Gói {tier}"},
+ rowBaseInc:{en:"hotel + on-ground",vi:"khách sạn + chi tiêu"},
+ rowTripInc:{en:"on-ground + return travel",vi:"chi tiêu + đi lại khứ hồi"},
+ rowTripIncVisa:{en:"on-ground + return travel + visa",vi:"chi tiêu + đi lại khứ hồi + visa"},
+ tierKicker:{en:"{tier} tier · per person · {cur}",vi:"Gói {tier} · mỗi người · {cur}"},
+ totalTrip:{en:"Total trip",vi:"Tổng chi phí"},
+ totalTripEstimate:{en:"Total trip cost",vi:"Tổng chi phí chuyến đi"},
+ allInHero:{en:"All-in estimate for {nights}, including Atour stay, day-trip travel and visa fees when Hong Kong is included.",vi:"Ước tính trọn gói cho {nights}, gồm khách sạn Atour, đi lại trong ngày và lệ phí visa khi chọn Hồng Kông."},
+ onGround:{en:"On-ground",vi:"Chi tiêu tại điểm"},
+ visaFees:{en:"Visa fees",vi:"Lệ phí visa"},
+ optionalBlockTitle:{en:"Optional day trips",vi:"Chuyến đi trong ngày tùy chọn"},
+ optionalBlockHint:{en:"Tap to add or remove. Mandatory Guangzhou and Shenzhen always stay in the plan.",vi:"Chạm để thêm hoặc bỏ. Quảng Châu và Thâm Quyến bắt buộc luôn có trong kế hoạch."},
+ includedPlan:{en:"Included in this plan",vi:"Có trong kế hoạch"},
+ notIncluded:{en:"Not included",vi:"Không gồm"},
+ planLeadTier:{en:"{nights} in Guangzhou, {trips} available; {tier} plan selected.",vi:"{nights} tại Quảng Châu, {trips} có thể chọn; đang xem gói {tier}."},
+ tierCostNote:{en:"Costs below use the {tier} tier. Change the tier in Budget to recalculate.",vi:"Chi phí bên dưới theo gói {tier}. Đổi gói trong Ngân sách để tính lại."},
+ optionalTripsTitle:{en:"Optional day trips",vi:"Chuyến đi tùy chọn"},
+ optionalTripsHint:{en:"Add or remove these in Budget.",vi:"Thêm hoặc bỏ trong mục Ngân sách."},
+ foodTitle:{en:"Delicacies & restaurants",vi:"Món ngon & quán ăn"},
+ activitiesTitle:{en:"Activities in {place}",vi:"Hoạt động tại {place}"},
+ avgPP:{en:"avg {price} / person",vi:"trung bình {price}/người"},
+ forTier:{en:"For {tier}",vi:"Hợp gói {tier}"},
+ free:{en:"Free",vi:"Miễn phí"},
+ catSightseeing:{en:"Sightseeing",vi:"Ngắm cảnh"},
+ catCulture:{en:"Culture",vi:"Văn hóa"},
+ catMall:{en:"Mall",vi:"Trung tâm thương mại"},
+ catTechnology:{en:"Technology",vi:"Công nghệ"},
+ catExcursion:{en:"Excursion",vi:"Dã ngoại"},
+ catNature:{en:"Nature",vi:"Thiên nhiên"},
+ catFamily:{en:"Family",vi:"Gia đình"},
+ catNightlife:{en:"Nightlife",vi:"Về đêm"},
+ catFood:{en:"Food crawl",vi:"Tour ăn uống"},
+ tourismAppeal:{en:"Why go",vi:"Vì sao nên đi"},
+ highSpeedRail:{en:"High-speed rail",vi:"Tàu cao tốc"},
+ factMandatory:{en:"Mandatory",vi:"Bắt buộc"},
+ factOptional:{en:"Optional",vi:"Tùy chọn"},
+ noteTier:{en:"The total is an all-in estimate per person for the selected tier: on-ground spending, one Atour room for the whole stay, return day-trip rail or metro, and the Hong Kong visa fee when included.",vi:"Tổng chi phí là ước tính trọn gói mỗi người cho gói đang chọn: chi tiêu tại điểm, một phòng Atour cho cả kỳ nghỉ, vé tàu hoặc metro khứ hồi trong ngày và lệ phí visa Hồng Kông khi chọn."},
+ noteAtour:{en:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun is the first-timer base: Wuyangcun metro is about 90 m away, Zhujiang New Town is one stop on Line 5, Canton Tower is one more stop after changing to Line 3, and old-town sights are a short ride away. Foreign passports are accepted.",vi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun là điểm dừng lý tưởng cho người mới: ga metro Wuyangcun cách khoảng 90 m, Châu Giang Tân Thành cách một ga tuyến 5, tháp Canton thêm một ga sau khi đổi sang tuyến 3, phố cổ chỉ cách một đoạn metro ngắn. Khách sạn nhận hộ chiếu nước ngoài."},
+ noteVisa:{en:"Hong Kong needs a visa or entry permit for most foreign passports, including Vietnam. The HK$330 government fee is included only when Hong Kong is selected; allow about four weeks and check your nationality before booking.",vi:"Hồng Kông yêu cầu visa hoặc giấy phép nhập cảnh với hầu hết hộ chiếu nước ngoài, trong đó có Việt Nam. Lệ phí chính phủ 330 HK$ chỉ được cộng khi chọn Hồng Kông; nên nộp trước khoảng bốn tuần và kiểm tra quốc tịch trước khi đặt vé."},
  ratesTitle:{en:"Exchange rates",vi:"Tỷ giá"},
- ratesLine:{en:"Prices are estimates · rates {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫",vi:"Giá là ước tính · tỷ giá {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫"}
+ ratesLine:{en:"Prices are estimates · rates {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫ · 1 HK$ = {hkd} ₫",vi:"Giá là ước tính · tỷ giá {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫ · 1 HK$ = {hkd} ₫"}
 };
 const TILES={
  voyager:{name:"Clean (CARTO Voyager)",url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CK,options:{subdomains:"abcd",maxZoom:19,attribution:CA}}
@@ -424,23 +571,178 @@ china:{
  map:{center:[22.9,113.6],zoom:8,fitInclude:"stops+trips"},
  defaultBase:"voyager",baseLayers:["voyager"],
  staySelector:"stops+trips",
+ hideMode:true,
+ statusColors:{mandatory:"#e8590c",optional:"#2f9e44",visa:"#c2255c"},
+ tiers:{
+  budget:{label:"Budget",labelVi:"Tiết kiệm",desc:"Mandatory Guangzhou and Shenzhen, plus a cheap food day in Shunde. Atour's entry room, metro and second-class rail, Dao Tao Ju dim sum, street food and free sights. Zhaoqing and Hong Kong stay off.",descVi:"Bắt buộc Quảng Châu và Thâm Quyến, cộng thêm một ngày ăn ngon giá rẻ ở Thuận Đức. Phòng phổ thông của Atour, đi metro và tàu hạng hai, điểm tâm Đào Đào Cư, ăn quán bình dân và tham quan miễn phí. Chưa gồm Triệu Khánh và Hồng Kông."},
+  standard:{label:"Standard",labelVi:"Tiêu chuẩn",desc:"The balanced plan: mandatory Guangzhou and Shenzhen, plus Shunde and Zhaoqing. Atour's executive room, first-class rail on day trips, Dao Tao Ju dim sum and one signature Cantonese dinner. Hong Kong stays off because of visa and cost.",descVi:"Phương án cân bằng: Quảng Châu và Thâm Quyến bắt buộc, thêm Thuận Đức và Triệu Khánh. Phòng Executive của Atour, tàu hạng nhất cho chuyến trong ngày, điểm tâm Đào Đào Cư và một bữa Quảng Đông đặc sản. Hồng Kông để ngoài vì visa và chi phí."},
+  premium:{label:"Premium",labelVi:"Cao cấp",desc:"All-in comfort: every day trip including Hong Kong (visa included), Atour's largest room, business-class rail, Chimelong or Ocean Park, and the best tables.",descVi:"Trọn vẹn, thoải mái: cả bốn chuyến trong ngày gồm Hồng Kông (đã tính visa), phòng lớn nhất của Atour, tàu hạng thương gia, Chimelong hoặc Ocean Park và những bàn ăn ngon nhất."}
+ },
+ tierOrder:["budget","standard","premium"],
+ defaultTier:"standard",
+ tierIncludes:{budget:["Foshan & Shunde"],standard:["Foshan & Shunde","Zhaoqing"],premium:["Foshan & Shunde","Zhaoqing","Hong Kong"]},
  stops:[
-{hd:0,pics:[wf("Canton Tower 20241027 (cropped).jpg"),wf("Chen Clan Ancestral Hall 2025.06 02.jpg"),wf("ShamianIsland.JPG")],c:"Guangzhou",cVi:"Quảng Châu",r:"Guangdong (PRD)",ll:[23.1291,113.2644],n:6,acc:"",ac:4200,act:"Day 1: arrive, easy evening at Zhujiang New Town / Canton Tower. Day 2: Old Town — dim sum, Chen Clan Ancestral Hall, Shamian Island, Yongqing Fang, Beijing Road. Day 7: Yuexiu Park / Sun Yat-sen Memorial Hall, last shopping, depart.",actVi:"Ngày 1: đến nơi, tối nhẹ nhàng ở Zhujiang New Town / tháp Canton. Ngày 2: phố cổ — dim sum, nhà thờ họ Trần, đảo Shamian, Yongqing Fang, phố Bắc Kinh. Ngày 7: công viên Việt Tú / nhà lưu niệm Tôn Trung Sơn, mua sắm lần cuối, bay về.",b:12000,t:"",m:0}
+{hd:0,hu:"https://www.google.com/maps/search/?api=1&query=Atour+Hotel+Guangzhou+Zhujiang+New+Town+Wuyangcun+Metro+Station",pics:CP("guangzhou"),c:"Guangzhou",cVi:"Quảng Châu",r:"Guangdong (PRD)",ll:[23.1291,113.2644],n:6,status:"mandatory",acc:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun",accVi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun",ac:3120,b:5000,t:"",m:0,
+ tiers:{budget:{b:2800,ac:2520,room:"Superior king or twin room",roomVi:"Phòng Superior giường King hoặc Twin"},standard:{b:5000,ac:3120,room:"Executive king or twin room",roomVi:"Phòng Executive giường King hoặc Twin"},premium:{b:8600,ac:3900,room:"Largest executive room (33–40 m²)",roomVi:"Phòng Executive lớn nhất (33–40 m²)"}},
+ act:"Day 1: arrive, check in at Atour Wuyangcun, evening walk around Huacheng Square and Canton Tower. Day 2: old town — Dao Tao Ju dim sum, Chen Clan Ancestral Hall, Shamian Island, Yongqing Fang, Beijing Road. Days 3–6: day trips below, or swap in a mall, museum or Baiyun Mountain day. Day 7: last shopping, depart.",
+ actVi:"Ngày 1: đến nơi, nhận phòng Atour Wuyangcun, tối dạo Quảng trường Hoa Thành và tháp Canton. Ngày 2: phố cổ — điểm tâm Đào Đào Cư, nhà thờ họ Trần, đảo Shamian, Yongqing Fang, phố Bắc Kinh. Ngày 3–6: các chuyến đi trong ngày bên dưới, hoặc đổi sang trung tâm thương mại, bảo tàng hay núi Bạch Vân. Ngày 7: mua sắm lần cuối, bay về.",
+ appeal:"Cantonese food, 2,200 years of history, colonial Shamian, the carvings of Chen Clan Ancestral Hall, the Canton Tower skyline and the Pearl River — a big city that is easy to eat in and easy to get around.",
+ appealVi:"Ẩm thực Quảng Đông, lịch sử hơn 2.200 năm, đảo Shamian kiểu thuộc địa, nghệ thuật chạm khắc nhà thờ họ Trần, đường chân trời tháp Canton và sông Châu Giang — thành phố lớn nhưng rất dễ ăn và dễ đi lại.",
+ food:[
+  {dish:"Cantonese dim sum",dishVi:"Điểm tâm Quảng Đông",place:"Dao Tao Ju (陶陶居), Dishifu flagship",placeVi:"Đào Đào Cư (陶陶居), chi nhánh Đệ Thập Phủ",avg:120,cur:"CNY",tiers:["budget","standard","premium"],pic:"img/china/food/gz-dimsum.jpg",note:"Har gow, siu mai and char siu bao; arrive before 11:00 or expect a queue.",noteVi:"Há cảo, siu mai và bánh bao xá xíu; nên đến trước 11 giờ để tránh xếp hàng."},
+  {dish:"Rice noodle rolls",dishVi:"Bánh cuốn Quảng Đông",place:"Yin Ji Chang Fen (银记肠粉), Beijing Road",placeVi:"Ngân Ký Trường Phấn (银记肠粉), phố Bắc Kinh",avg:35,cur:"CNY",tiers:["budget","standard"],pic:"img/china/food/gz-changfen.jpg",note:"Silky rice rolls with beef or shrimp; a quick, cheap breakfast.",noteVi:"Bánh cuốn mỏng mượt với bò hoặc tôm; bữa sáng nhanh, giá mềm."},
+  {dish:"Cantonese roast goose",dishVi:"Ngỗng quay Quảng Đông",place:"Bing Sheng Pin Wei (炳胜品味), Zhujiang New Town",placeVi:"Bính Thắng Phẩm Vị (炳胜品味), Trung tâm Châu Giang Tân Thành",avg:160,cur:"CNY",tiers:["standard","premium"],pic:"img/china/food/gz-roastgoose.jpg",note:"Order roast goose and black char siu; book a table for dinner.",noteVi:"Gọi ngỗng quay và xá xíu than; nên đặt bàn buổi tối."}
+ ],
+ activities:[
+  {cat:"sightseeing",name:"Canton Tower sunset slot",nameVi:"Tháp Canton lúc hoàng hôn",detail:"Indoor 433 m deck or the 460 m Bubble Tram; book a timed ticket online.",detailVi:"Đài trong nhà 433 m hoặc cáp treo Bubble Tram 460 m; nên đặt vé theo giờ trực tuyến.",price:150,priceMax:298,cur:"CNY",tiers:["standard","premium"]},
+  {cat:"sightseeing",name:"Huacheng Square & Zhujiang New Town skyline",nameVi:"Quảng trường Hoa Thành & đường chân trời Châu Giang Tân Thành",detail:"Free evening walk between the opera house, library and Canton Tower.",detailVi:"Đi bộ buổi tối miễn phí giữa nhà hát, thư viện và tháp Canton.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"culture",name:"Chen Clan Ancestral Hall & Shamian Island",nameVi:"Nhà thờ họ Trần & đảo Shamian",detail:"Lingnan carvings, then a riverside walk past colonial arcades.",detailVi:"Chiêm ngưỡng chạm khắc Lĩnh Nam, rồi đi bộ ven sông qua các dãy nhà kiểu thuộc địa.",price:10,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"culture",name:"Yongqing Fang & Xiguan old lanes",nameVi:"Yongqing Fang & ngõ cổ Tây Quan",detail:"Cantonese opera, arcade houses and indie cafés; pair with Dao Tao Ju.",detailVi:"Kịch Quảng Đông, nhà mái hiên và quán cà phê nhỏ; nên đi cùng Đào Đào Cư.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"mall",name:"Taikoo Hui, Tianhe City & K11",nameVi:"Taikoo Hui, Thiên Hà Thành & K11",detail:"One air-conditioned mall run around Shipaiqiao and Tiyu Xilu metro.",detailVi:"Một vòng trung tâm thương mại có điều hòa quanh metro Thạch Bài Kiều và Thể Túc Tây Lộ.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"technology",name:"Guangdong Science Center",nameVi:"Trung tâm Khoa học Quảng Đông",detail:"Hands-on science and space halls in Panyu; allow half a day.",detailVi:"Các gian khoa học và vũ trụ tương tác ở Phiên Ngung; nên dành nửa ngày.",price:60,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"excursion",name:"Chimelong Safari Park",nameVi:"Vườn thú hoang dã Chimelong",detail:"Full-day safari with panda triplets and a drive-through train; Metro Line 3 to Hanxi Changlong.",detailVi:"Một ngày ở vườn thú với bộ ba gấu trúc và tàu xuyên khu; metro tuyến 3 đến Hán Khê Trường Long.",price:300,priceMax:450,cur:"CNY",tiers:["premium"]},
+  {cat:"nightlife",name:"Pearl River night cruise",nameVi:"Du thuyền đêm sông Châu Giang",detail:"See the tower and both banks lit up; book the 19:00–20:00 sailing.",detailVi:"Ngắm tháp và hai bờ sông lên đèn; nên đặt chuyến 19:00–20:00.",price:90,priceMax:180,cur:"CNY",tiers:["standard","premium"]},
+  {cat:"nature",name:"Baiyun Mountain",nameVi:"Núi Bạch Vân",detail:"Cable car or uphill walk through banyan forest; go early for cooler air.",detailVi:"Đi cáp treo hoặc leo bộ xuyên rừng đa; nên đi sớm cho mát.",price:5,priceMax:25,cur:"CNY",tiers:["budget","standard"]}
+ ]
+}
  ],
  trips:[
-{pics:[wf("Foshan Ancestral Temple 39545-Foshan (49042476728).jpg"),wf("Foshan Ancestral Temple 39539-Foshan (49042475643).jpg"),wf("Xiqiaoshan2.jpg")],tn:"Guangzhou Metro Line 1 / Guangfo Line to Foshan",tnVi:"Tàu điện ngầm tuyến 1 / tuyến Quảng Phật đi Phật Sơn",tc:15,c:"Foshan & Shunde",cVi:"Phật Sơn & Thuận Đức",base:"Guangzhou",r:"Guangdong (PRD)",ll:[23.0218,113.1219],act:"Day 3: Foshan Ancestral Temple, Lingnan Tiandi, Ip Man / Wong Fei-hung heritage; Shunde for Cantonese food.",actVi:"Ngày 3: chùa tổ Phật Sơn, Lingnan Tiandi, di sản Diệp Vấn / Hoàng Phi Hồng; Thuận Đức để ăn món Quảng Đông.",b:600,t:"Metro",m:40,rk:"Guangzhou>Foshan & Shunde"},
-{pics:[wf("Commercial area of futian to east2020.jpg"),wf("Huaqiangbei&Shennan Cross2021.jpg"),wf("WINDOWS OF THE WORLD SHENZHEN (13).jpg")],tn:"G-series HSR to Shenzhen North",tnVi:"Tàu cao tốc G đi Thâm Quyến Bắc",tc:150,c:"Shenzhen",cVi:"Thâm Quyến",base:"Guangzhou",r:"Guangdong (PRD)",ll:[22.5431,114.0579],act:"Day 4: Huaqiangbei electronics, OCT / Window of the World, Shenzhen Bay skyline.",actVi:"Ngày 4: chợ điện tử Hoa Cường Bắc, OCT / Cửa sổ thế giới, đường chân trời vịnh Thâm Quyến.",b:900,t:"High-speed rail",m:35},
-{pics:[wf("Zhaoqing Qixing Yan 2013.10.13 11-56-53.jpg"),wf("七星岩远眺.JPG"),wf("Zhaoqing Qixing Yan 2013.10.13 12-13-53.jpg")],tn:"Intercity / HSR to Zhaoqing East",tnVi:"Tàu liên tỉnh / cao tốc đi Triệu Khánh Đông",tc:60,c:"Zhaoqing",cVi:"Triệu Khánh",base:"Guangzhou",r:"Guangdong (PRD)",ll:[23.047,112.4653],act:"Day 5: Seven Star Crags (七星岩) lake, Dinghu Mountain (鼎湖山). Weather-buffer day.",actVi:"Ngày 5: hồ Thất Tinh Nham (七星岩), núi Đỉnh Hồ (鼎湖山). Ngày dự phòng thời tiết.",b:600,t:"Intercity",m:90},
-{pics:[wf("High West and Victoria Peak from Victoria Gap (crop1).jpg"),wf("Victoria Harbour (Hong Kong).jpg"),wf("Tsim Sha Tsui Ferry Pier.jpg")],tn:"Cross-border HSR to Hong Kong West Kowloon",tnVi:"Tàu cao tốc xuyên biên giới đi Hồng Kông Tây Cửu Long",tc:430,c:"Hong Kong",cVi:"Hồng Kông",base:"Guangzhou",r:"Hong Kong",ll:[22.3049,114.166],act:"Day 6: Star Ferry, Victoria Peak, Tsim Sha Tsui promenade, Central. Separate immigration required for Hong Kong; return the same night.",actVi:"Ngày 6: phà Sao, đỉnh Victoria, bến Tsim Sha Tsui, Central. Cần làm thủ tục nhập cảnh riêng cho Hồng Kông; về trong đêm.",b:1200,t:"Cross-border HSR",m:60}
+{pics:CP("foshan"),tn:"Guangzhou → Foshan (Zumiao) / Daliang",tnVi:"Quảng Châu → Phật Sơn (Tổ Miếu) / Đại Lương",tc:12,c:"Foshan & Shunde",cVi:"Phật Sơn & Thuận Đức",base:"Guangzhou",r:"Guangdong (PRD)",ll:[23.0218,113.1219],status:"optional",b:450,t:"Metro",m:50,rk:"Guangzhou>Foshan & Shunde",
+ tiers:{budget:{b:260,tc:8},standard:{b:450,tc:12},premium:{b:760,tc:20}},
+ act:"Day 3 (optional): Foshan Ancestral Temple and Lingnan Tiandi in the morning; Daliang in Shunde for Qinghui Garden, Huagai Road double-skin milk, stir-fried milk and congee hotpot.",
+ actVi:"Ngày 3 (tùy chọn): chùa tổ Phật Sơn và Lingnan Tiandi buổi sáng; Đại Lương (Thuận Đức) để xem vườn Thanh Huy, ăn sữa hai lớp, sữa xào và lẩu cháo trên phố Hoa Cái.",
+ appeal:"Birthplace of Cantonese opera and kung fu, home of lion dances at the Ancestral Temple; Shunde is a UNESCO City of Gastronomy and the best place for double-skin milk, stir-fried milk and congee hotpot.",
+ appealVi:"Cái nôi của kịch Quảng Đông và võ thuật, nơi có múa lân ở chùa Tổ; Thuận Đức là Thành phố Ẩm thực UNESCO, nơi ngon nhất để thử sữa hai lớp, sữa xào và lẩu cháo.",
+ food:[
+  {dish:"Shunde double-skin milk",dishVi:"Sữa hai lớp Thuận Đức",place:"Minxin Old Shop (民信老铺), Daliang Huagai Road",placeVi:"Dân Tín Lão Phố (民信老铺), phố Hoa Cái, Đại Lương",avg:30,cur:"CNY",tiers:["budget","standard","premium"],pic:"img/china/food/fs-doubleskin.jpg",note:"Order it cold in summer, hot in winter; the original branch is on Huagai Road.",noteVi:"Mùa hè gọi lạnh, mùa đông gọi nóng; chi nhánh gốc nằm trên phố Hoa Cái."},
+  {dish:"Daliang salted milk",dishVi:"Sữa muối Đại Lương",place:"Renxin Old Shop (仁信老铺), Daliang",placeVi:"Nhân Tín Lão Phố (仁信老铺), Đại Lương",avg:25,cur:"CNY",tiers:["budget"],pic:"img/china/food/fs-saltedmilk.jpg",note:"Thin salted milk discs and ginger milk curd — a light, cheap snack.",noteVi:"Những miếng sữa muối mỏng và sữa gừng — món ăn nhẹ, giá rẻ."},
+  {dish:"Shunde stir-fried milk",dishVi:"Sữa xào Thuận Đức",place:"Shunde Renjia (顺德人家), Daliang",placeVi:"Thuận Đức Nhân Gia (顺德人家), Đại Lương",avg:100,cur:"CNY",tiers:["standard","premium"],pic:"img/china/food/fs-stirfriedmilk.jpg",note:"Creamy stir-fried milk with shrimp and nuts; share with rice and a fish dish.",noteVi:"Sữa xào béo mịn với tôm và hạt; ăn cùng cơm và một món cá."},
+  {dish:"Shunde congee hotpot",dishVi:"Lẩu cháo Thuận Đức",place:"Daliang Wumizhou (大良毋米粥), Jinlong Road",placeVi:"Đại Lương Vô Mễ Chúc (大良毋米粥), đường Cẩm Long",avg:127,cur:"CNY",tiers:["standard","premium"],pic:"img/china/food/fs-congee.jpg",note:"Poach fish, beef and greens in silky congee, then drink the broth.",noteVi:"Nhúng cá, bò và rau vào cháo mịn rồi thưởng thức nước dùng."}
+ ],
+ activities:[
+  {cat:"culture",name:"Foshan Ancestral Temple & Lingnan Tiandi",nameVi:"Chùa Tổ Phật Sơn & Lingnan Tiandi",detail:"Lion dances, Ip Man and Wong Fei-hung heritage, then restored arcade lanes.",detailVi:"Múa lân, di sản Diệp Vấn và Hoàng Phi Hồng, rồi dạo các dãy nhà mái hiên được phục dựng.",price:20,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"culture",name:"Qinghui Garden",nameVi:"Vườn Thanh Huy",detail:"Classic Lingnan garden of moongates, rockeries and ponds; pair with Huagai Road.",detailVi:"Khu vườn Lĩnh Nam cổ điển với cổng tròn, non bộ và hồ; nên đi cùng phố Hoa Cái.",price:15,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"food",name:"Huagai Road food crawl",nameVi:"Tour ăn phố Hoa Cái",detail:"Budget about CN¥100 for double-skin milk, fish skin, Lunjiao cake and snacks.",detailVi:"Ngân sách khoảng 100 CN¥ cho sữa hai lớp, da cá, bánh Luân Giáo và đồ ăn vặt.",price:100,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"mall",name:"Shunde OCT Harbour PLUS",nameVi:"Shunde OCT Harbour PLUS",detail:"Lakeside mall, Ferris wheel and evening fountain; easy after Qinghui Garden.",detailVi:"Trung tâm thương mại bên hồ, vòng quay và nhạc nước tối; thuận tiện sau vườn Thanh Huy.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"excursion",name:"Xiqiao Mountain",nameVi:"Núi Tây Tiều",detail:"Volcanic peaks, temples and a lake; half-day excursion from Foshan.",detailVi:"Đỉnh núi lửa, chùa và hồ; chuyến nửa ngày từ Phật Sơn.",price:55,cur:"CNY",tiers:["standard","premium"]},
+  {cat:"excursion",name:"Fengjian Water Village",nameVi:"Làng nước Phùng Giản",detail:"Canal village with boat rides and slow lunches; taxi or bus from Daliang.",detailVi:"Làng ven kênh có thuyền và bữa trưa thong thả; đi taxi hoặc xe buýt từ Đại Lương.",price:0,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"culture",name:"Shunde Museum",nameVi:"Bảo tàng Thuận Đức",detail:"Local history and Cantonese food exhibits; a good rain plan.",detailVi:"Triển lãm lịch sử địa phương và ẩm thực Quảng Đông; phương án hay khi trời mưa.",price:0,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"family",name:"Bruce Lee Paradise",nameVi:"Công viên Lý Tiểu Long",detail:"Martial-arts displays and parkland in Jun'an; relaxed half day.",detailVi:"Khu trưng bày võ thuật và công viên ở Quân An; nửa ngày thư giãn.",price:40,cur:"CNY",tiers:["budget","standard"]}
+ ]
+},
+{pics:CP("shenzhen"),tn:"Guangzhou South → Shenzhen North",tnVi:"Quảng Châu Nam → Thâm Quyến Bắc",tc:100,c:"Shenzhen",cVi:"Thâm Quyến",base:"Guangzhou",r:"Guangdong (PRD)",ll:[22.5431,114.0579],status:"mandatory",b:620,t:"High-speed rail",m:35,
+ tiers:{budget:{b:360,tc:75},standard:{b:620,tc:100},premium:{b:1100,tc:220}},
+ act:"Day 4 (mandatory): Huaqiangbei electronics market, OCT-LOFT or Shenzhen Bay Park, MixC World for milk tea and bakery, skyline at Civic Center or Ping An Free Sky.",
+ actVi:"Ngày 4 (bắt buộc): chợ điện tử Hoa Cường Bắc, OCT-LOFT hoặc công viên vịnh Thâm Quyến, MixC World để uống trà sữa và ăn bánh, ngắm đường chân trời ở Trung tâm Dân sự hoặc đài Ping An.",
+ appeal:"China's tech capital: Huaqiangbei electronics, the Ping An skyline, design parks, beaches and theme parks, all linked by a young, cheap metro.",
+ appealVi:"Thủ đô công nghệ của Trung Quốc: chợ điện tử Hoa Cường Bắc, đường chân trời Ping An, các khu sáng tạo, bãi biển và công viên giải trí, tất cả nối với nhau bằng hệ thống metro trẻ và rẻ.",
+ food:[
+  {dish:"Cantonese dim sum",dishVi:"Điểm tâm Quảng Đông",place:"Fan Lou (蘩楼), Huaqiangbei",placeVi:"Phồn Lâu (蘩楼), Hoa Cường Bắc",avg:115,cur:"CNY",tiers:["budget","standard"],pic:"img/china/food/sz-dimsum.jpg",note:"Old-school yum cha near the electronics market; char siu bao is the safe first order.",noteVi:"Điểm tâm kiểu xưa gần chợ điện tử; bánh bao xá xíu là món dễ gọi nhất."},
+  {dish:"Chaoshan beef hotpot",dishVi:"Lẩu bò Triều Châu",place:"Baheli Beef Hotpot (八合里牛肉火锅), Houhai",placeVi:"Ba Hợp Lý (八合里牛肉火锅), Hậu Hải",avg:125,cur:"CNY",tiers:["standard","premium"],pic:"img/china/food/sz-beefhotpot.jpg",note:"Clear broth, hand-sliced beef and beef balls; cook each cut for a few seconds.",noteVi:"Nước dùng trong, bò thái tay và bò viên; mỗi loại thịt chỉ nên nhúng vài giây."},
+  {dish:"Shajing oysters",dishVi:"Hào Sa Tỉnh",place:"Xin Haomen (新蚝门), Shajing Old Town",placeVi:"Tân Hào Môn (新蚝门), phố cổ Sa Tỉnh",avg:140,cur:"CNY",tiers:["premium"],pic:"img/china/food/sz-oysters.jpg",note:"Steamed or grilled oysters from a thousand-year oyster town; a longer Metro Line 11 ride.",noteVi:"Hào hấp hoặc nướng từ làng hào nghìn năm; đi metro tuyến 11 khá xa."},
+  {dish:"Milk tea",dishVi:"Trà sữa",place:"Heytea (喜茶), MixC World",placeVi:"Hỷ Trà (喜茶), MixC World",avg:25,cur:"CNY",tiers:["budget","standard","premium"],pic:"img/china/food/sz-milktea.jpg",note:"Try the cheese-foam fruit tea or brown-sugar boba; order at the kiosk.",noteVi:"Thử trà trái cây phủ phô mai hoặc trân châu đường đen; gọi tại quầy tự động."},
+  {dish:"Bakery",dishVi:"Tiệm bánh",place:"Baker & Spice, MixC World",placeVi:"Baker & Spice, MixC World",avg:70,cur:"CNY",tiers:["standard","premium"],pic:"img/china/food/sz-bakery.jpg",note:"Pineapple buns, croissants and coffee — a cool sit-down between malls.",noteVi:"Bánh mì dứa, bánh sừng bò và cà phê — chỗ ngồi mát giữa các trung tâm thương mại."}
+ ],
+ activities:[
+  {cat:"technology",name:"Huaqiangbei electronics market",nameVi:"Chợ điện tử Hoa Cường Bắc",detail:"Components, gadgets and repair stalls across several blocks; bargain politely.",detailVi:"Linh kiện, thiết bị và quầy sửa chữa khắp nhiều dãy phố; trả giá lịch sự.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"sightseeing",name:"Ping An Finance Centre Free Sky",nameVi:"Đài quan sát Free Sky, toà Ping An",detail:"546 m observation deck; go on a clear late afternoon.",detailVi:"Đài quan sát 546 m; nên đi vào chiều muộn trời quang.",price:200,cur:"CNY",tiers:["standard","premium"]},
+  {cat:"culture",name:"OCT-LOFT creative park",nameVi:"Khu sáng tạo OCT-LOFT",detail:"Warehouse galleries, indie cafés and design shops; free to wander.",detailVi:"Phòng trưng bày trong nhà kho cũ, quán cà phê và cửa hàng thiết kế; vào cửa miễn phí.",price:0,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"excursion",name:"Window of the World",nameVi:"Cửa sổ Thế giới",detail:"World landmarks in one park, including the Eiffel Tower replica; half a day.",detailVi:"Các công trình thế giới trong một công viên, có tháp Eiffel thu nhỏ; nên đi nửa ngày.",price:220,cur:"CNY",tiers:["standard","premium"]},
+  {cat:"nature",name:"Shenzhen Bay Park & Talent Park",nameVi:"Công viên vịnh Thâm Quyến & Talent Park",detail:"Seafront cycling and walking; best light before sunset.",detailVi:"Đạp xe và đi bộ ven biển; đẹp nhất trước hoàng hôn.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"mall",name:"MixC World",nameVi:"MixC World",detail:"Open-air mall with Heytea's cake lab, Baker & Spice and lawns; Hi-tech Park metro.",detailVi:"Trung tâm thương mại ngoài trời có tiệm bánh của Hỷ Trà, Baker & Spice và bãi cỏ; metro Hi-tech Park.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"excursion",name:"Dameisha Beach",nameVi:"Bãi biển Đại Mai Sa",detail:"Swim, walk the boardwalk and eat seafood; Metro Line 8 to Dameisha.",detailVi:"Tắm biển, dạo lối đi gỗ và ăn hải sản; metro tuyến 8 đến Đại Mai Sa.",price:0,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"family",name:"Splendid China Folk Village",nameVi:"Làng văn hoá Trung Hoa",detail:"Miniature China and folk performances; good with children.",detailVi:"Trung Quốc thu nhỏ và biểu diễn dân gian; phù hợp đi cùng trẻ.",price:220,cur:"CNY",tiers:["premium"]}
+ ]
+},
+{pics:CP("zhaoqing"),tn:"Guangzhou South → Zhaoqing East",tnVi:"Quảng Châu Nam → Triệu Khánh Đông",tc:65,c:"Zhaoqing",cVi:"Triệu Khánh",base:"Guangzhou",r:"Guangdong (PRD)",ll:[23.047,112.4653],status:"optional",b:460,t:"High-speed rail",m:40,
+ tiers:{budget:{b:280,tc:40},standard:{b:460,tc:65},premium:{b:720,tc:120}},
+ act:"Day 5 (optional): Seven Star Crags in the morning, Dinghu Mountain or the Song-dynasty city wall in the afternoon; Guozheng zongzi and Beijiang river fish for lunch.",
+ actVi:"Ngày 5 (tùy chọn): Thất Tinh Nham buổi sáng, núi Đỉnh Hồ hoặc tường thành thời Tống buổi chiều; ăn bánh ú Quốc Chính và cá sông Bắc Giang.",
+ appeal:"Karst lakes at Seven Star Crags, forest trails and waterfalls on Dinghu Mountain, and a Song-dynasty wall by the Xijiang River — a greener, slower day.",
+ appealVi:"Hồ đá vôi Thất Tinh Nham, đường rừng và thác nước trên núi Đỉnh Hồ, tường thành thời Tống bên sông Tây Giang — một ngày xanh mát và chậm rãi hơn.",
+ food:[
+  {dish:"Guozheng zongzi",dishVi:"Bánh ú Quốc Chính",place:"Lao Ma Zi Zongzi, Songcheng Road food street",placeVi:"Lão Mã Tử (老马仔裹蒸粽), phố ẩm thực đường Tống Thành",avg:20,cur:"CNY",tiers:["budget","standard"],pic:"img/china/food/zq-zongzi.jpg",note:"Glutinous rice, mung beans and pork belly wrapped in leaves; buy one to share.",noteVi:"Gạo nếp, đậu xanh và thịt ba chỉ gói lá; nên mua một cái để chia nhau."},
+  {dish:"Beijiang river fish",dishVi:"Cá sông Bắc Giang",place:"Dinghushan Restaurant, Dinghu",placeVi:"Nhà hàng Đỉnh Hồ Sơn, Đỉnh Hồ",avg:100,cur:"CNY",tiers:["standard","premium"],pic:"img/china/food/zq-fish.jpg",note:"A river-fish platter with shrimp and clams; ginger and scallion is the local way.",noteVi:"Mâm cá sông kèm tôm và nghêu; cách chế biến địa phương là gừng và hành lá."},
+  {dish:"Zhaoqing roast goose",dishVi:"Ngỗng quay Triệu Khánh",place:"Kuaihuo Linshijia (快活林食家)",placeVi:"Khoái Hoạt Lâm Thực Gia (快活林食家)",avg:85,cur:"CNY",tiers:["budget","standard","premium"],pic:"img/china/food/zq-goose.jpg",note:"Crisp-skinned roast goose and clams; a reliable sit-down dinner.",noteVi:"Ngỗng quay giòn da và nghêu; bữa tối ngồi lại thoải mái."}
+ ],
+ activities:[
+  {cat:"nature",name:"Seven Star Crags (Qixingyan)",nameVi:"Thất Tinh Nham",detail:"Karst lakes, caves and bamboo groves; rent a bike or take a boat.",detailVi:"Hồ đá vôi, hang động và rừng trúc; có thể thuê xe đạp hoặc đi thuyền.",price:70,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"excursion",name:"Dinghu Mountain (Dinghushan)",nameVi:"Núi Đỉnh Hồ",detail:"Old-growth forest, waterfalls and Qingyun Temple; start early and add the shuttle.",detailVi:"Rừng nguyên sinh, thác nước và chùa Thanh Vân; nên đi sớm và mua vé xe trung chuyển.",price:70,cur:"CNY",tiers:["standard","premium"]},
+  {cat:"culture",name:"Song Dynasty city wall & Yuejiang Tower",nameVi:"Tường thành thời Tống & lầu Duyệt Giang",detail:"Walk the old wall and climb the tower for Xijiang views; free, bring ID.",detailVi:"Dạo tường thành cổ và lên lầu ngắm sông Tây Giang; miễn phí, nhớ mang giấy tờ tùy thân.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"nature",name:"Qixingyan lakeside cycling",nameVi:"Đạp xe quanh hồ Thất Tinh Nham",detail:"Flat loop past karst peaks and pavilions; bikes rent near the west gate.",detailVi:"Vòng đường bằng qua các đỉnh đá vôi và đình nghỉ; thuê xe gần cổng tây.",price:30,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"culture",name:"Mei'an Ancient Village",nameVi:"Làng cổ Mai Am",detail:"Song-dynasty village by the Xijiang with ancestral halls and quiet lanes.",detailVi:"Làng cổ thời Tống bên sông Tây Giang với nhà thờ họ và ngõ yên tĩnh.",price:0,cur:"CNY",tiers:["budget","standard"]},
+  {cat:"sightseeing",name:"Xijiang riverside sunset",nameVi:"Hoàng hôn bên sông Tây Giang",detail:"Evening promenade and river breeze before the train back to Guangzhou.",detailVi:"Dạo bờ sông buổi tối, hóng gió trước khi bắt tàu về Quảng Châu.",price:0,cur:"CNY",tiers:["budget","standard","premium"]},
+  {cat:"culture",name:"Zhaoqing Museum",nameVi:"Bảo tàng Triệu Khánh",detail:"Local history and Duan inkstone displays; a good rain plan.",detailVi:"Lịch sử địa phương và trưng bày nghiên Đoan Khê; phương án hay khi trời mưa.",price:0,cur:"CNY",tiers:["budget","standard"]}
+ ]
+},
+{pics:CP("hongkong"),tn:"Guangzhou South → Hong Kong West Kowloon",tnVi:"Quảng Châu Nam → Hồng Kông Tây Cửu Long",tc:344,c:"Hong Kong",cVi:"Hồng Kông",base:"Guangzhou",r:"Hong Kong SAR",ll:[22.3049,114.166],status:"optional",visa:true,b:1000,t:"Cross-border HSR",m:55,visaFee:{amount:330,cur:"HKD"},
+ tiers:{budget:{b:600,tc:215},standard:{b:1000,tc:344},premium:{b:1700,tc:645}},
+ visaNote:"Most foreign passports, including Vietnam, need a Hong Kong visit visa or entry permit; apply online to Hong Kong Immigration about 4 weeks ahead. Government fee: HK$330, plus any service fee. The budget adds this fee only when Hong Kong is included. Mainland Chinese passport holders need an exit-entry permit and endorsement instead.",
+ visaNoteVi:"Hầu hết hộ chiếu nước ngoài, trong đó có Việt Nam, cần visa hoặc giấy phép nhập cảnh Hồng Kông; nộp trực tuyến cho Cục Xuất nhập cảnh Hồng Kông trước khoảng 4 tuần. Lệ phí chính phủ: 330 HK$, chưa gồm phí dịch vụ. Ngân sách chỉ cộng lệ phí này khi chọn Hồng Kông. Công dân Trung Quốc đại lục cần giấy thông hành và chứng nhận thay thế.",
+ act:"Day 6 (optional, visa required): Star Ferry and Tsim Sha Tsui promenade, Victoria Peak, Central and a museum or mall; separate immigration at West Kowloon, return the same night. Skip it on the Budget and Standard plans unless you add it below.",
+ actVi:"Ngày 6 (tùy chọn, cần visa): phà Sao và bến Tsim Sha Tsui, đỉnh Victoria, Central cùng một bảo tàng hoặc trung tâm thương mại; làm thủ tục nhập cảnh riêng tại Tây Cửu Long, về trong đêm. Gói Tiết kiệm và Tiêu chuẩn mặc định bỏ qua, có thể thêm bên dưới.",
+ appeal:"A harbour skyline, Peak views, the Star Ferry, world-class museums and outlying-island hikes — but most foreign passports need a visa or entry permit, so treat it as an optional, higher-cost add-on.",
+ appealVi:"Đường chân trời bên cảng, view từ đỉnh núi, phà Sao, bảo tàng đẳng cấp thế giới và các tuyến đi bộ ở đảo xa — nhưng hầu hết hộ chiếu nước ngoài cần visa hoặc giấy phép nhập cảnh, nên hãy coi đây là lựa chọn tùy chọn, chi phí cao hơn.",
+ food:[
+  {dish:"Scrambled eggs & toast",dishVi:"Trứng bác & bánh mì nướng",place:"Australian Dairy Company (澳洲牛奶公司), Jordan",placeVi:"Công ty Sữa Úc (澳洲牛奶公司), Jordan",avg:65,cur:"HKD",tiers:["budget","standard","premium"],pic:"img/china/food/hk-breakfast.jpg",note:"Fast, brusque and famous; go before 10:00 to shorten the queue.",noteVi:"Nhanh, hơi lạnh lùng nhưng nổi tiếng; nên đi trước 10 giờ để đỡ xếp hàng."},
+  {dish:"Hong Kong milk tea",dishVi:"Trà sữa kiểu Hồng Kông",place:"Lan Fong Yuen (蘭芳園), Central",placeVi:"Lan Phương Viên (蘭芳園), Central",avg:55,cur:"HKD",tiers:["budget","standard","premium"],pic:"img/china/food/hk-milktea.jpg",note:"Silky pantyhose milk tea and a pork chop bun at a 1952 dai pai dong.",noteVi:"Trà sữa pha vớ mịn và bánh mì sườn tại quán dai pai dong từ năm 1952."},
+  {dish:"Egg tart",dishVi:"Bánh tart trứng",place:"Tai Cheong Bakery (泰昌餅家), Central",placeVi:"Thái Xương Bính Gia (泰昌餅家), Central",avg:25,cur:"HKD",tiers:["budget","standard","premium"],pic:"img/china/food/hk-eggtart.jpg",note:"Cookie-crust egg tarts; eat them warm from the bag.",noteVi:"Bánh tart trứng vỏ bánh quy; nên ăn nóng ngay khi mua."},
+  {dish:"Wonton noodles",dishVi:"Mì hoành thánh",place:"Mak's Noodle (麥奀雲吞麵世家), Central / TST",placeVi:"Mạch Ân Vân Thôn Miến Thế Gia (麥奀雲吞麵世家), Central / TST",avg:70,cur:"HKD",tiers:["standard","premium"],pic:"img/china/food/hk-wonton.jpg",note:"Small bowls of springy noodles and whole-shrimp wontons; add vinegar.",noteVi:"Bát nhỏ mì dai và hoành thánh tôm nguyên con; thêm chút giấm."},
+  {dish:"Roast goose",dishVi:"Ngỗng quay",place:"Kam's Roast Goose (甘牌燒鵝), Wan Chai",placeVi:"Cam Bài Thiêu Nga (甘牌燒鵝), Loan Tử",avg:180,cur:"HKD",tiers:["standard","premium"],pic:"img/china/food/hk-roastgoose.jpg",note:"Michelin Bib Gourmand roast goose; arrive early or book.",noteVi:"Ngỗng quay Michelin Bib Gourmand; nên đến sớm hoặc đặt bàn."}
+ ],
+ activities:[
+  {cat:"sightseeing",name:"Victoria Peak & Peak Tram",nameVi:"Đỉnh Victoria & cáp treo Peak Tram",detail:"Ride up early, then walk Lugard Road for the skyline; the tram queues can be long.",detailVi:"Nên lên sớm, rồi đi bộ đường Lugard ngắm đường chân trời; hàng chờ cáp treo có thể dài.",price:88,priceMax:148,cur:"HKD",tiers:["standard","premium"]},
+  {cat:"sightseeing",name:"Star Ferry & Tsim Sha Tsui promenade",nameVi:"Phà Sao & lối dạo Tsim Sha Tsui",detail:"Cross the harbour for a few dollars; Avenue of Stars is free at sunset.",detailVi:"Qua cảng chỉ vài đô la Hồng Kông; Đại lộ Ngôi sao miễn phí lúc hoàng hôn.",price:6,cur:"HKD",tiers:["budget","standard","premium"]},
+  {cat:"mall",name:"Harbour City & IFC Mall",nameVi:"Harbour City & IFC Mall",detail:"Harbourfront malls: Harbour City for brands, IFC for rooftop views.",detailVi:"Trung tâm thương mại ven cảng: Harbour City cho mua sắm, IFC cho view sân thượng.",price:0,cur:"HKD",tiers:["budget","standard","premium"]},
+  {cat:"culture",name:"Hong Kong Palace Museum",nameVi:"Bảo tàng Cố cung Hồng Kông",detail:"Palace treasures in West Kowloon; general admission HK$70.",detailVi:"Bảo vật cung đình ở Tây Cửu Long; vé thường 70 HK$.",price:70,priceMax:120,cur:"HKD",tiers:["standard","premium"]},
+  {cat:"culture",name:"M+ Museum",nameVi:"Bảo tàng M+",detail:"Visual culture, design and moving image; all-gallery ticket HK$190.",detailVi:"Văn hoá thị giác, thiết kế và điện ảnh; vé tất cả phòng 190 HK$.",price:190,cur:"HKD",tiers:["standard","premium"]},
+  {cat:"culture",name:"Tai Kwun & Central escalators",nameVi:"Tai Kwun & thang cuốn Central",detail:"Heritage police compound turned arts centre; free, then ride up to Soho.",detailVi:"Khu cảnh sát cũ thành trung tâm nghệ thuật; miễn phí, rồi đi thang cuốn lên Soho.",price:0,cur:"HKD",tiers:["budget","standard"]},
+  {cat:"excursion",name:"Ngong Ping 360 & Tian Tan Buddha",nameVi:"Cáp treo Ngong Ping 360 & tượng Phật Thiên Đàn",detail:"Lantau cable car and the Big Buddha; half to full day, check wind closures.",detailVi:"Cáp treo Đại Nhĩ Sơn và tượng Phật lớn; nửa đến một ngày, kiểm tra đóng cửa vì gió.",price:270,priceMax:350,cur:"HKD",tiers:["standard","premium"]},
+  {cat:"family",name:"Ocean Park",nameVi:"Công viên Đại dương",detail:"Cable car, pandas and coasters; full day, ticket around HK$538.",detailVi:"Cáp treo, gấu trúc và tàu lượn; cả ngày, vé khoảng 538 HK$.",price:538,cur:"HKD",tiers:["premium"]},
+  {cat:"family",name:"Hong Kong Disneyland",nameVi:"Hong Kong Disneyland",detail:"Full-day park; dated tickets from about HK$669, check the weather.",detailVi:"Công viên cả ngày; vé theo ngày từ khoảng 669 HK$, kiểm tra thời tiết.",price:669,priceMax:879,cur:"HKD",tiers:["premium"]}
+ ]
+}
  ],
  // Rail legs follow station-to-station chains (approximate track shape, not survey-grade).
  rail:{
 "Guangzhou>Shenzhen":[[23.0058,113.2705],[22.916,113.339],[22.8144,113.5053],[22.749,113.778],[22.61,114.0295],[22.5431,114.0579]],
 "Guangzhou>Hong Kong":[[23.0058,113.2705],[22.749,113.778],[22.61,114.0295],[22.5313,114.0542],[22.3049,114.166]],
-"Guangzhou>Zhaoqing":[[23.1291,113.2644],[23.0322,113.1046],[23.047,112.4653]],
+"Guangzhou>Zhaoqing":[[23.0058,113.2705],[23.0322,113.1046],[23.047,112.4653]],
 "Guangzhou>Foshan & Shunde":[[23.1291,113.2644],[23.0218,113.1219]]
  },
- fallbacks:{}
+ fallbacks:{},
+ about:{
+  appealTitle:"What makes it appealing to visit",
+  appealTitleVi:"Điều gì hấp dẫn du khách",
+  appealLead:"Five places, five different reasons to go: a food capital, a tech city, a martial-arts town, a karst lake district and a harbour metropolis. Guangzhou and Shenzhen are mandatory; the other three are optional and priced as add-ons.",
+  appealLeadVi:"Năm nơi, năm lý do khác nhau để đi: thủ phủ ẩm thực, thành phố công nghệ, thị trấn võ thuật, vùng hồ đá vôi và đô thị bên cảng. Quảng Châu và Thâm Quyến là bắt buộc; ba nơi còn lại là tùy chọn và được tính như khoản thêm.",
+  rail:{
+   title:"Why China's high-speed rail makes this easy",
+   titleVi:"Vì sao tàu cao tốc Trung Quốc giúp hành trình này dễ đi",
+   lead:"China runs the world's largest high-speed rail network: more than 50,000 km by the end of 2025, over 70% of the global total. Fuxing trains reach 350 km/h on the Beijing–Guangzhou–Shenzhen–Hong Kong corridor, and services are frequent, punctual and fixed-price. That turns three cities into day trips from one hotel: sleep in Guangzhou, leave after breakfast and be back for dinner. Second class is the value pick; first class adds space for roughly 1.5× the fare, business class about 3×.",
+   leadVi:"Trung Quốc vận hành mạng lưới đường sắt cao tốc lớn nhất thế giới: hơn 50.000 km tính đến cuối năm 2025, chiếm hơn 70% tổng chiều dài toàn cầu. Tàu Phục Hưng đạt 350 km/h trên hành lang Bắc Kinh – Quảng Châu – Thâm Quyến – Hồng Kông; chuyến dày, đúng giờ và giá cố định. Nhờ vậy, ba thành phố trở thành chuyến đi trong ngày từ một khách sạn: ngủ ở Quảng Châu, ăn sáng xong lên tàu và về kịp bữa tối. Hạng hai là lựa chọn đáng tiền nhất; hạng nhất rộng hơn với giá khoảng 1,5 lần, hạng thương gia khoảng 3 lần.",
+   stats:[
+    {value:"50,000+ km",label:"high-speed rail in operation (end-2025), over 70% of the world total",labelVi:"đường sắt cao tốc đang vận hành (cuối 2025), hơn 70% tổng chiều dài thế giới"},
+    {value:"350 km/h",label:"top operating speed of Fuxing trains on major lines",labelVi:"tốc độ khai thác tối đa của tàu Phục Hưng trên các tuyến chính"},
+    {value:"~35 min",label:"Guangzhou South → Shenzhen North, second class from CN¥75",labelVi:"Quảng Châu Nam → Thâm Quyến Bắc, hạng hai từ 75 CN¥"},
+    {value:"~48 min",label:"Guangzhou South → Hong Kong West Kowloon, second class from CN¥215",labelVi:"Quảng Châu Nam → Hồng Kông Tây Cửu Long, hạng hai từ 215 CN¥"}
+   ],
+   tips:[
+    "Book on the official 12306 app or website with your passport; there is no paper ticket — your passport opens the gate.",
+    "Arrive 30–40 minutes before mainland trains; allow 60–90 minutes at Hong Kong West Kowloon because mainland exit and Hong Kong entry checks happen inside the station.",
+    "Fares are fixed by class. Book 3–7 days ahead for popular weekend mornings and avoid Chinese public holidays.",
+    "Guangzhou South is the day-trip hub for Shenzhen, Zhaoqing and Hong Kong; reach it on Metro Line 2 or 7. Foshan is a direct metro ride from the city."
+   ],
+   tipsVi:[
+    "Đặt vé trên ứng dụng hoặc website chính thức 12306 bằng hộ chiếu; không có vé giấy — hộ chiếu chính là vé qua cổng.",
+    "Có mặt trước giờ tàu nội địa 30–40 phút; tại Hồng Kông Tây Cửu Long nên đến sớm 60–90 phút vì thủ tục xuất cảnh đại lục và nhập cảnh Hồng Kông làm ngay trong ga.",
+    "Giá vé cố định theo hạng. Nên đặt trước 3–7 ngày cho các chuyến sáng cuối tuần và tránh dịp lễ lớn của Trung Quốc.",
+    "Ga Quảng Châu Nam là trung tâm đi trong ngày tới Thâm Quyến, Triệu Khánh và Hồng Kông; đi metro tuyến 2 hoặc 7 tới ga. Phật Sơn đi metro trực tiếp từ nội thành."
+   ],
+   source:"Fares and journey times checked December 2026 against 12306 and Trip.com; network length and speed from China State Railway (end-2025).",
+   sourceVi:"Giá vé và thời gian kiểm tra tháng 12/2026 theo 12306 và Trip.com; chiều dài mạng lưới và tốc độ theo Đường sắt Nhà nước Trung Quốc (cuối 2025)."
+  }
+ }
 },
 japan:{
  title:"Hokuriku 2",titleVi:"Hokuriku 2",sub:"November 2027",subVi:"Tháng 11/2027",label:"Japan",labelVi:"Nhật Bản",
@@ -573,9 +875,6 @@ const localMode = (t) => {
 const allPlaces = () => J.stops.concat(J.trips);
 const tripBase = (t) => J.stops.find((s) => s.c === t.base);
 const nightsTotal = () => J.stops.reduce((a, s) => a + s.n, 0);
-const budgetTotal = () => allPlaces().reduce((a, s) => a + s.b, 0);
-const stayTotal = () => J.stops.reduce((a, s) => a + (s.ac || 0), 0);
-const transportTotal = () => J.stops.reduce((a, s) => a + (s.tc || 0), 0) + 2 * J.trips.reduce((a, s) => a + (s.tc || 0), 0);
 const nightsText = (n) => (lang === "VI" ? `${n} đêm` : `${n} night${n === 1 ? "" : "s"}`);
 const tripCountText = (n) => (lang === "VI" ? `${n} chuyến đi trong ngày` : `${n} day trip${n === 1 ? "" : "s"}`);
 const localPeriod = (s) => {
@@ -603,7 +902,106 @@ const fxLine = () => tf("ratesLine", {
   usd: vndNum(RATES.USD),
   jpy: vndNum(RATES.JPY),
   cnyRate: vndNum(RATES.CNY),
+  hkd: vndNum(RATES.HKD),
 });
+
+// ---------- tiers, optional trips and status (China-style journeys) ----------
+let activeTier = null;
+const optionalSel = {};
+const hasTiers = () => !!(J && J.tiers);
+const tierIds = () => (hasTiers() ? (J.tierOrder || Object.keys(J.tiers)) : []);
+const tierMeta = (id = activeTier) => (hasTiers() && id ? J.tiers[id] || null : null);
+const tierLabel = (id = activeTier) => { const m = tierMeta(id); return m ? pick(m.label, m.labelVi) : ""; };
+const tierDesc = (id = activeTier) => { const m = tierMeta(id); return m ? pick(m.desc, m.descVi) : ""; };
+const localTierRoom = (s) => { if (!hasTiers()) return ""; const t = s.tiers?.[activeTier]; return t ? pick(t.room || "", t.roomVi || t.room || "") : ""; };
+const pTier = (s, field) => {
+  if (!hasTiers()) return s[field];
+  const v = s.tiers?.[activeTier]?.[field];
+  return v == null ? s[field] : v;
+};
+const placeB = (s) => Number(pTier(s, "b")) || 0;
+const placeAc = (s) => Number(pTier(s, "ac")) || 0;
+const placeTc = (s) => { const v = pTier(s, "tc"); return v == null || v === "" ? null : Number(v); };
+const cnyEquiv = (amount, cur = "CNY") => (Number(amount) || 0) * (RATES[cur] || 1) / RATES.CNY;
+const visaFeeShort = (s) => (s.visaFee ? (s.visaFee.cur === "HKD" ? "HK$" : s.visaFee.cur + " ") + s.visaFee.amount : "");
+const placeVisa = (s) => (s.visaFee ? cnyEquiv(s.visaFee.amount, s.visaFee.cur) : 0);
+const placeCost = (s) => placeB(s) + placeVisa(s);
+const placeTripTotal = (s) => placeCost(s) + (s.base ? 2 * (placeTc(s) || 0) : (placeTc(s) || 0));
+const statusClass = (s) => (s.status === "optional" ? (s.visa ? "visa" : "optional") : "mandatory");
+const statusColor = (s) => {
+  if (!J?.statusColors) return null;
+  return J.statusColors[statusClass(s)] || J.statusColors.mandatory;
+};
+const statusText = (s) => ui(s.status === "optional" ? (s.visa ? "optionalVisa" : "optional") : "mandatory");
+const tripStatusText = (s) => ui(s.status === "optional" ? (s.visa ? "optionalVisaTrip" : "optionalTrip") : "mandatoryTrip");
+const localVisaNote = (s) => pick(s.visaNote || "", s.visaNoteVi || s.visaNote || "");
+const optionalTrips = () => (J?.trips || []).filter((t) => t.status === "optional");
+const tierStoreKey = (tier, jid = currentId) => `tripmap_optional:${jid}:${tier}`;
+const tierPrefKey = (jid = currentId) => `tripmap_tier:${jid}`;
+function defaultTierFor(j) {
+  if (!j?.tiers) return null;
+  const ids = j.tierOrder || Object.keys(j.tiers);
+  return ids.includes(j.defaultTier) ? j.defaultTier : ids[0];
+}
+function storedTierFor(jid, j) {
+  let v = null;
+  try { v = localStorage.getItem(tierPrefKey(jid)); } catch (_) { /* storage unavailable */ }
+  return j?.tiers && j.tiers[v] ? v : defaultTierFor(j);
+}
+function selectedOptional(tier = activeTier) {
+  if (!hasTiers()) return new Set();
+  if (!optionalSel[currentId]) optionalSel[currentId] = {};
+  if (!optionalSel[currentId][tier]) {
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem(tierStoreKey(tier)) || "null"); } catch (_) { /* storage unavailable */ }
+    const valid = new Set((J.tierIncludes?.[tier] || []).filter((c) => (J.trips || []).some((t) => t.c === c && t.status === "optional")));
+    if (Array.isArray(stored)) optionalSel[currentId][tier] = new Set(stored.filter((c) => optionalTrips().some((t) => t.c === c)));
+    else optionalSel[currentId][tier] = valid;
+  }
+  return optionalSel[currentId][tier];
+}
+function includedKeys() {
+  const all = allPlaces();
+  if (!hasTiers()) return new Set(all.map((s) => s.c));
+  const sel = selectedOptional();
+  const inc = new Set();
+  for (const s of all) {
+    if (!s.base) inc.add(s.c);
+    else if (s.status !== "optional" || sel.has(s.c)) inc.add(s.c);
+  }
+  return inc;
+}
+function budgetBreakdown() {
+  const inc = includedKeys();
+  const tiered = hasTiers();
+  let onGround = 0, stay = 0, transport = 0, visa = 0;
+  for (const s of allPlaces()) {
+    if (tiered && !inc.has(s.c)) continue;
+    onGround += placeB(s);
+    visa += placeVisa(s);
+    const tc = placeTc(s) || 0;
+    if (!s.base) {
+      stay += placeAc(s);
+      if (s.tc != null) transport += tc;
+    } else if (s.tc != null) {
+      transport += 2 * tc;
+    }
+  }
+  const total = tiered ? onGround + stay + transport + visa : onGround;
+  return { onGround, stay, transport, visa, total, included: inc, tiered };
+}
+const budgetTotal = () => budgetBreakdown().total;
+const CAT_KEYS = { sightseeing: "catSightseeing", culture: "catCulture", mall: "catMall", technology: "catTechnology", excursion: "catExcursion", nature: "catNature", family: "catFamily", nightlife: "catNightlife", food: "catFood" };
+const catLabel = (cat) => ui(CAT_KEYS[cat] || cat);
+const actPriceText = (a) => {
+  if (!a.price) return ui("free");
+  const cur = a.cur || J.currency.code;
+  const lo = moneyFrom(a.price, cur);
+  return a.priceMax && a.priceMax > a.price ? `${lo}–${moneyFrom(a.priceMax, cur)}` : lo;
+};
+const foodAvgText = (f) => moneyFrom(f.avg, f.cur || J.currency.code);
+const tierTag = (list) => (Array.isArray(list) ? list : []).map((id) => tierLabel(id)).filter(Boolean).join(" / ");
+const fitsActiveTier = (item) => !hasTiers() || (Array.isArray(item.tiers) && item.tiers.includes(activeTier));
 
 function barHeight() { return (document.getElementById("bar")?.offsetHeight || 62); }
 function syncBar() {
@@ -680,10 +1078,18 @@ function hotelLabel(s) {
   return s.hu ? `<a class="hl" href="${esc(s.hu)}" target="_blank" rel="noopener">${text}</a>` : text;
 }
 function stayLine(s) {
-  if (!s.ac) return esc(ui("freeStay"));
-  return `${hotelLabel(s)} · ${money(s.ac)}`;
+  if (!placeAc(s)) return esc(ui("freeStay"));
+  const room = localTierRoom(s);
+  return `${hotelLabel(s)}${room ? ` <span class="muted">· ${esc(room)}</span>` : ""} · ${money(placeAc(s))}`;
 }
 function popupBadges(s) {
+  if (J.statusColors && s.status) {
+    const cls = statusClass(s);
+    if (!s.base) {
+      return `<span class="badge base">${esc(ui("base"))}</span><span class="badge status-${cls}">${esc(statusText(s))}</span><span class="badge credit">${esc(localPeriod(s))}</span>`;
+    }
+    return `<span class="badge status-${cls}">${esc(statusText(s))}</span><span class="badge credit">${esc(tf("dayTripFrom", { place: localName(tripBase(s)) }))}</span>`;
+  }
   if (s.base) {
     return `<span class="badge trip">${esc(ui("dayTrip"))}</span><span class="badge credit">${esc(tf("dayTripFrom", { place: localName(tripBase(s)) }))}</span><span class="badge credit">${esc(ui("budgeted"))}</span>`;
   }
@@ -692,7 +1098,21 @@ function popupBadges(s) {
 function travelLine(leg, isDayTrip) {
   const time = leg.m ? `${dur(leg.m)}${isDayTrip ? " " + ui("eachWay") : ""}` : "";
   const cost = leg.tc != null ? `${money(isDayTrip ? leg.tc * 2 : leg.tc)} ${ui(isDayTrip ? "returnEst" : "est")}` : ui("costNA");
-  return [leg.mode, time, cost].filter(Boolean).join(" · ");
+  return [J.hideMode ? "" : leg.mode, time, cost].filter(Boolean).join(" · ");
+}
+function foodListHTML(s) {
+  return `<div class="food-list">${(s.food || []).map((f) => {
+    const fit = fitsActiveTier(f);
+    const note = pick(f.note || "", f.noteVi || f.note || "");
+    return `<div class="food-item${fit ? " fit" : ""}"><img src="${esc(f.pic)}" alt="${esc(pick(f.dish, f.dishVi))}" loading="lazy" onerror="this.style.visibility='hidden'"><div class="food-main"><span class="food-dish">${esc(pick(f.dish, f.dishVi))}</span><span class="food-place">${esc(pick(f.place, f.placeVi))}</span><div class="food-meta"><span class="food-price">${esc(tf("avgPP", { price: foodAvgText(f) }))}</span>${fit && hasTiers() ? `<span class="food-tier">${esc(tf("forTier", { tier: tierLabel() }))}</span>` : ""}</div>${note ? `<span class="food-note">${esc(note)}</span>` : ""}</div></div>`;
+  }).join("")}</div>`;
+}
+function activityListHTML(s) {
+  return `<ul class="act-list">${(s.activities || []).map((a) => {
+    const fit = fitsActiveTier(a);
+    const detail = pick(a.detail || "", a.detailVi || a.detail || "");
+    return `<li class="act-item${fit ? " fit" : ""}"><span class="act-cat">${esc(catLabel(a.cat))}</span><span><span class="act-name">${esc(pick(a.name, a.nameVi))}</span>${detail ? `<span class="act-detail">${esc(detail)}</span>` : ""}</span><span class="act-price">${esc(actPriceText(a))}</span></li>`;
+  }).join("")}</ul>`;
 }
 
 function stopCard(s) {
@@ -704,14 +1124,20 @@ function stopCard(s) {
   const base = isDayTrip ? tripBase(s) : null;
   const context = isDayTrip ? tf("dayTripFrom", { place: localName(base) }) : localPeriod(s);
   const act = localAct(s);
+  const nightly = !isDayTrip && s.n && placeAc(s) > 0 ? `${money(placeAc(s) / s.n)} / ${ui("nights")} × ${s.n} · ` : "";
   const stay = !isDayTrip
-    ? `<div class="pop-sec"><h4>${esc(ui("stay"))}</h4><p>${s.ac > 0 ? `${stayLine(s)}<br><span class="muted">${esc(ui("stayNote"))}</span>` : esc(ui("freeStay"))}</p></div>`
+    ? `<div class="pop-sec"><h4>${esc(ui("stay"))}${hasTiers() ? ` <span class="badge tier">${esc(tierLabel())}</span>` : ""}</h4><p>${placeAc(s) > 0 ? `${stayLine(s)}<br><span class="muted">${esc(nightly + ui("stayNote"))}</span>` : esc(ui("freeStay"))}</p></div>`
     : "";
   const travel = s.t
-    ? `<div class="pop-sec"><h4>${esc(ui(isDayTrip ? "gettingThere" : "nextLeg"))}</h4><p><b>${esc(localTn(s))}</b><br><span class="muted">${esc(travelLine(s, isDayTrip))}</span></p></div>`
+    ? `<div class="pop-sec"><h4>${esc(ui(isDayTrip ? "gettingThere" : "nextLeg"))}</h4><p>${J.hideMode ? "" : `<b>${esc(localTn(s))}</b><br>`}<span class="muted">${esc(travelLine(s, isDayTrip))}</span></p></div>`
     : "";
   const what = act ? `<div class="pop-sec"><h4>${esc(ui("do"))}</h4><p>${esc(act)}</p></div>` : "";
-  d.innerHTML = `${carHTML(s.pics || [], localName(s))}<div class="pop-body"><div class="pop-badges">${popupBadges(s)}</div><h3>${esc(localName(s))}</h3><p class="region">${esc(s.r)} · ${esc(context)}</p>${stay}${what}${travel}<div class="budget-strip"><span class="bs-label">${esc(ui("stopBudget"))}<small>${esc(ui(isDayTrip ? "stopBudgetKindTrip" : "stopBudgetKindBase"))}</small></span><strong>${money(s.b)}</strong></div><button type="button" class="see-day" data-itinerary="${esc(s.c)}">${esc(ui("seeItinerary"))}</button></div>`;
+  const food = (s.food || []).length ? `<div class="pop-sec"><h4>${esc(ui("foodTitle"))}</h4>${foodListHTML(s)}</div>` : "";
+  const acts = (s.activities || []).length ? `<div class="pop-sec"><h4>${esc(tf("activitiesTitle", { place: localName(s) }))}</h4>${activityListHTML(s)}</div>` : "";
+  const visa = s.visa ? `<div class="pop-sec visa-note"><h4>${esc(ui("visaAndCost"))}</h4><p>${esc(localVisaNote(s))}</p></div>` : "";
+  const budgetSub = s.visa ? ui("inclVisa") : ui(isDayTrip ? "stopBudgetKindTrip" : "stopBudgetKindBase");
+  const budgetHead = hasTiers() ? `${ui("stopBudget")} · ${tierLabel()}` : ui("stopBudget");
+  d.innerHTML = `${carHTML(s.pics || [], localName(s))}<div class="pop-body"><div class="pop-badges">${popupBadges(s)}</div><h3>${esc(localName(s))}</h3><p class="region">${esc(s.r)} · ${esc(context)}</p>${stay}${what}${travel}${visa}<div class="budget-strip"><span class="bs-label">${esc(budgetHead)}<small>${esc(budgetSub)}</small></span><strong>${money(placeCost(s))}</strong></div>${food}${acts}<button type="button" class="see-day" data-itinerary="${esc(s.c)}">${esc(ui("seeItinerary"))}</button></div>`;
   wireCar(d, s.pics || []);
   const see = d.querySelector(".see-day");
   if (see) see.addEventListener("click", (e) => {
@@ -727,7 +1153,7 @@ function makeLeg(a, b, dashed) {
     tn: localTn(raw),
     mode: MODES[raw.t] ? localMode(raw.t) : "",
     m: raw.m,
-    tc: raw.tc,
+    tc: placeTc(raw),
     each: dashed,
     route: `${localName(a)} → ${localName(b)}`,
     from: a,
@@ -737,7 +1163,8 @@ function makeLeg(a, b, dashed) {
 function legTip(leg, pics) {
   const p = (pics || [])[0];
   const pic = p ? `<img class="tt" src="${esc(p)}" alt="" onerror="this.remove()">` : "";
-  return `${pic}<b>${esc(leg.tn)}</b><br>${esc(leg.route)}<br>${esc(travelLine(leg, leg.each))}<br><i>${esc(ui("clickDetails"))}</i>`;
+  const head = J.hideMode ? `<b>${esc(leg.route)}</b>` : `<b>${esc(leg.tn)}</b><br>${esc(leg.route)}`;
+  return `${pic}${head}<br>${esc(travelLine(leg, leg.each))}<br><i>${esc(ui("clickDetails"))}</i>`;
 }
 function legCard(leg, pics, gurl) {
   const d = document.createElement("div");
@@ -747,12 +1174,11 @@ function legCard(leg, pics, gurl) {
   d.dataset.to = leg.to.c;
   d.dataset.each = leg.each ? "1" : "0";
   const list = pics || [];
-  const rows = [
-    `<dt>${esc(ui("type"))}</dt><dd>${esc(leg.mode)}</dd>`,
-    `<dt>${esc(ui("time"))}</dt><dd>${esc(dur(leg.m) + (leg.each ? " " + ui("eachWay") : ""))}</dd>`,
-    `<dt>${esc(ui("cost"))}</dt><dd>${esc(leg.tc != null ? money(leg.each ? leg.tc * 2 : leg.tc) + " " + ui(leg.each ? "returnEst" : "est") : ui("costNA"))}</dd>`,
-  ];
-  d.innerHTML = `${carHTML(list, leg.route)}<div class="pop-body"><div class="pop-badges"><span class="badge ${leg.each ? "trip" : "base"}">${esc(ui(leg.each ? "dayTrip" : "nextLeg"))}</span><span class="badge credit">${esc(leg.route)}</span></div><h3>${esc(leg.tn)}</h3><p class="region">${esc(leg.mode)}</p><div class="pop-sec"><h4>${esc(ui("travel"))}</h4><p>${esc(travelLine(leg, leg.each))}</p></div><a class="day-btn" href="${esc(gurl)}" target="_blank" rel="noopener">${esc(ui("googleMaps"))}</a></div>`;
+  const statusCls = J.statusColors && leg.each && leg.to?.status ? statusClass(leg.to) : null;
+  const kindBadge = statusCls
+    ? `<span class="badge status-${statusCls}">${esc(statusText(leg.to))}</span><span class="badge credit">${esc(ui("dayTrip"))}</span>`
+    : `<span class="badge ${leg.each ? "trip" : "base"}">${esc(ui(leg.each ? "dayTrip" : "nextLeg"))}</span><span class="badge credit">${esc(leg.route)}</span>`;
+  d.innerHTML = `${carHTML(list, leg.route)}<div class="pop-body"><div class="pop-badges">${kindBadge}</div><h3>${esc(J.hideMode ? leg.route : leg.tn)}</h3><p class="region">${esc(J.hideMode ? (leg.each ? ui("dayTrip") : ui("nextLeg")) : leg.mode)}</p><div class="pop-sec"><h4>${esc(ui("travel"))}</h4><p>${esc(travelLine(leg, leg.each))}</p></div><a class="day-btn" href="${esc(gurl)}" target="_blank" rel="noopener">${esc(ui("googleMaps"))}</a></div>`;
   wireCar(d, list);
   return d;
 }
@@ -795,7 +1221,7 @@ function drawLeg(a, b, { dashed = false, rk = null, pics = [] } = {}) {
   const known = rail || J.fallbacks[key];
   const weight = dashed ? 4 : 5;
   const poly = L.polyline(known || [a.ll, b.ll], {
-    color: family ? family.color : "#888",
+    color: statusColor(raw) || (family ? family.color : "#888"),
     weight,
     opacity: .92,
     dashArray: dashed ? "8 7" : null,
@@ -810,10 +1236,17 @@ function drawLeg(a, b, { dashed = false, rk = null, pics = [] } = {}) {
 }
 
 // ---------- legend ----------
+function statusLegendRows() {
+  const c = J.statusColors || {};
+  return `<div class="leg-row"><i class="sw solid" style="background:${c.mandatory}"></i><span>${esc(ui("mandatoryBase"))}</span></div><div class="leg-row"><i class="sw dashed" style="border-color:${c.mandatory}"></i><span>${esc(ui("mandatoryTrip"))}</span></div><div class="leg-row"><i class="sw dashed" style="border-color:${c.optional}"></i><span>${esc(ui("optionalTrip"))}</span></div><div class="leg-row"><i class="sw dashed" style="border-color:${c.visa}"></i><span>${esc(ui("visaLegend"))}</span></div>`;
+}
 function legendHTML() {
   const all = allPlaces();
   const used = [...new Set(all.filter((s) => s.t).map((s) => MODES[s.t].family))]
     .sort((x, y) => Object.keys(FAMILIES).indexOf(x) - Object.keys(FAMILIES).indexOf(y));
+  if (J.statusColors) {
+    return `<button type="button" class="legend-toggle" aria-expanded="false" aria-controls="legend-body">${esc(ui("legend"))} <span aria-hidden="true">▾</span></button><div class="legend-body" id="legend-body"><div class="legend-title">${esc(ui("howRead"))}</div>${statusLegendRows()}<div class="hint">${esc(ui("chinaLegendHint"))}</div><div class="fx">${esc(fxLine())}</div></div>`;
+  }
   return `<button type="button" class="legend-toggle" aria-expanded="false" aria-controls="legend-body">${esc(ui("legend"))} <span aria-hidden="true">▾</span></button><div class="legend-body" id="legend-body"><div class="legend-title">${esc(ui("howRead"))}</div>${used.map((f) => `<div class="leg-row"><i class="sw" style="border-color:${FAMILIES[f].color}"></i><span>${esc(pick(FAMILIES[f].en, FAMILIES[f].vi))}</span></div>`).join("")}<div class="leg-row"><i class="sw dashed" style="border-color:var(--ink)"></i><span>${esc(ui("dashedDay"))}</span></div><div class="hint">${esc(ui("legendHint"))}</div><div class="fx">${esc(fxLine())}</div></div>`;
 }
 
@@ -876,6 +1309,7 @@ function mountJourney(id) {
   resetMapNode();
   J = JOURNEYS[id];
   currentId = id;
+  activeTier = storedTierFor(id, J);
   if (!window.L) { showMapFallback(J); return null; }
   try {
     map = L.map("map", { zoomControl: true });
@@ -887,7 +1321,7 @@ function mountJourney(id) {
       const dayTrip = !!s.base;
       const sz = dayTrip ? 18 : 28;
       const mk = L.marker(s.ll, {
-        icon: L.divIcon({ className: "mk", html: `<div class="stop ${dayTrip ? "trip" : "base"}" aria-hidden="true"></div>`, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2] }),
+        icon: L.divIcon({ className: "mk", html: `<div class="stop ${dayTrip ? "trip" : "base"}${s.status ? " " + statusClass(s) : ""}" aria-hidden="true"></div>`, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2] }),
         keyboard: true, title: localName(s), alt: localName(s),
       }).addTo(map);
       mk.bindPopup(() => stopCard(s), popupOpts());
@@ -944,85 +1378,197 @@ function focusPlace(key, open = true) {
 }
 
 // ---------- panels ----------
+function placeExtraHTML(s) {
+  const parts = [];
+  if (s.visa) parts.push(`<div class="pop-sec visa-note"><h4>${esc(ui("visaAndCost"))}</h4><p>${esc(localVisaNote(s))}</p></div>`);
+  if ((s.food || []).length) parts.push(`<div class="pop-sec"><h4>${esc(ui("foodTitle"))}</h4>${foodListHTML(s)}</div>`);
+  if ((s.activities || []).length) parts.push(`<div class="pop-sec"><h4>${esc(tf("activitiesTitle", { place: localName(s) }))}</h4>${activityListHTML(s)}</div>`);
+  return parts.length ? `<div class="day-extra">${parts.join("")}</div>` : "";
+}
 function cardStop(s) {
   const act = localAct(s);
   const blocks = [];
   if (act) blocks.push(`<li><span class="when">${esc(ui("do"))}</span><span>${esc(act)}</span></li>`);
   if (s.t) {
-    const bits = [localMode(s.t), s.m ? dur(s.m) : "", s.tc != null ? `${money(s.tc)} ${ui("est")}` : ui("costNA")].filter(Boolean);
-    blocks.push(`<li><span class="when">${esc(ui("nextLeg"))}</span><span>${esc(localTn(s))} · ${esc(bits.join(" · "))}</span></li>`);
+    const bits = [J.hideMode ? "" : localMode(s.t), s.m ? dur(s.m) : "", s.tc != null ? `${money(placeTc(s))} ${ui("est")}` : ui("costNA")].filter(Boolean);
+    blocks.push(`<li><span class="when">${esc(ui("nextLeg"))}</span><span>${J.hideMode ? "" : esc(localTn(s)) + " · "}${esc(bits.join(" · "))}</span></li>`);
   }
-  const stay = s.ac > 0 ? stayLine(s) : esc(ui("freeStay"));
-  return `<article class="day-card base" data-stop="${esc(s.c)}" aria-labelledby="stop-${esc(s.c)}"><div class="day-top"><span class="day-num">${esc(ui("base"))} · ${esc(localPeriod(s))}</span><span class="day-date">${esc(s.r)}</span></div><h3 id="stop-${esc(s.c)}">${esc(localName(s))}</h3>${blocks.length ? `<ul class="day-blocks">${blocks.join("")}</ul>` : ""}<div class="day-notes"><div><b>${esc(ui("stay"))}:</b> ${stay}</div></div><div class="day-foot"><div class="day-cost"><small>${esc(ui("stopBudget"))}</small>${money(s.b)}</div><button type="button" class="day-btn" data-place="${esc(s.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(s) }))}">${esc(ui("showMap"))}</button></div></article>`;
+  const stay = placeAc(s) > 0 ? stayLine(s) : esc(ui("freeStay"));
+  const cls = "day-card base" + (s.status ? " " + statusClass(s) : "");
+  const num = s.status ? `${ui("mandatoryBase")} · ${localPeriod(s)}` : `${ui("base")} · ${localPeriod(s)}`;
+  const costSmall = hasTiers() ? `${ui("stopBudget")} · ${tierLabel()}` : ui("stopBudget");
+  return `<article class="${cls}" data-stop="${esc(s.c)}" aria-labelledby="stop-${esc(s.c)}"><div class="day-top"><span class="day-num">${esc(num)}</span><span class="day-date">${esc(s.r)}</span></div><h3 id="stop-${esc(s.c)}">${esc(localName(s))}</h3>${blocks.length ? `<ul class="day-blocks">${blocks.join("")}</ul>` : ""}<div class="day-notes"><div><b>${esc(ui("stay"))}:</b> ${stay}</div></div><div class="day-foot"><div class="day-cost"><small>${esc(costSmall)}</small>${money(placeCost(s))}</div><button type="button" class="day-btn" data-place="${esc(s.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(s) }))}">${esc(ui("showMap"))}</button></div>${placeExtraHTML(s)}</article>`;
 }
 
 function cardTrip(t, base) {
   const act = localAct(t);
-  const bits = [localMode(t.t), t.m ? `${dur(t.m)} ${ui("eachWay")}` : "", t.tc != null ? `${money(2 * t.tc)} ${ui("returnEst")}` : ui("costNA")].filter(Boolean);
+  const tc = placeTc(t);
+  const bits = [J.hideMode ? "" : localMode(t.t), t.m ? `${dur(t.m)} ${ui("eachWay")}` : "", t.tc != null ? `${money(2 * tc)} ${ui("returnEst")}` : ui("costNA")].filter(Boolean);
   const blocks = [];
   if (act) blocks.push(`<li><span class="when">${esc(ui("do"))}</span><span>${esc(act)}</span></li>`);
-  blocks.push(`<li><span class="when">${esc(ui("gettingThere"))}</span><span>${esc(localTn(t))} · ${esc(bits.join(" · "))}</span></li>`);
-  return `<article class="day-card trip" data-stop="${esc(t.c)}" aria-labelledby="trip-${esc(t.c)}"><div class="day-top"><span class="day-num trip">${esc(ui("dayTrip"))} · ${esc(tf("from", { place: localName(base) }))}</span><span class="day-date">${esc(t.r)}</span></div><h3 id="trip-${esc(t.c)}">${esc(localName(t))}</h3><ul class="day-blocks">${blocks.join("")}</ul><div class="day-foot"><div class="day-cost"><small>${esc(ui("stopBudget"))}</small>${money(t.b)}</div><button type="button" class="day-btn" data-place="${esc(t.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(t) }))}">${esc(ui("showMap"))}</button></div></article>`;
+  blocks.push(`<li><span class="when">${esc(ui("gettingThere"))}</span><span>${J.hideMode ? "" : esc(localTn(t)) + " · "}${esc(bits.join(" · "))}</span></li>`);
+  const cls = "day-card trip" + (t.status ? " " + statusClass(t) : "");
+  const numCls = "day-num trip" + (t.status ? " " + statusClass(t) : "");
+  const num = t.status ? `${tripStatusText(t)} · ${tf("from", { place: localName(base) })}` : `${ui("dayTrip")} · ${tf("from", { place: localName(base) })}`;
+  const costSmall = hasTiers() ? `${ui("stopBudget")} · ${tierLabel()}` : ui("stopBudget");
+  return `<article class="${cls}" data-stop="${esc(t.c)}" aria-labelledby="trip-${esc(t.c)}"><div class="day-top"><span class="${numCls}">${esc(num)}</span><span class="day-date">${esc(t.r)}</span></div><h3 id="trip-${esc(t.c)}">${esc(localName(t))}</h3><ul class="day-blocks">${blocks.join("")}</ul><div class="day-foot"><div class="day-cost"><small>${esc(costSmall)}</small>${money(placeCost(t))}</div><button type="button" class="day-btn" data-place="${esc(t.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(t) }))}">${esc(ui("showMap"))}</button></div>${placeExtraHTML(t)}</article>`;
 }
 
 function renderItinerary() {
   const nights = nightsTotal();
-  const lead = tf("planLead", { nights: nightsText(nights), stops: J.stops.length, trips: tripCountText(J.trips.length) });
-  const stopNames = J.stops.map((s) => esc(localName(s))).join(" · ");
-  const tripNames = J.trips.map((t) => esc(localName(t))).join(" · ");
+  const hasStatus = !!J.statusColors;
+  const lead = hasTiers()
+    ? tf("planLeadTier", { nights: nightsText(nights), trips: tripCountText(J.trips.length), tier: tierLabel() })
+    : tf("planLead", { nights: nightsText(nights), stops: J.stops.length, trips: tripCountText(J.trips.length) });
+  let key;
+  if (hasStatus) {
+    const mand = allPlaces().filter((s) => s.status !== "optional").map((s) => esc(localName(s))).join(" · ");
+    const opt = allPlaces().filter((s) => s.status === "optional").map((s) => esc(localName(s))).join(" · ") || "—";
+    key = `<span class="chip">${esc(ui("mandatory"))}</span> ${mand} <span class="chip trip">${esc(ui("optional"))}</span> ${opt}`;
+  } else {
+    const stopNames = J.stops.map((s) => esc(localName(s))).join(" · ");
+    const tripNames = J.trips.map((t) => esc(localName(t))).join(" · ");
+    key = `<span class="chip">${esc(ui("baseStays"))}</span> ${stopNames} <span class="chip trip">${esc(ui("dayTrips"))}</span> ${tripNames || "—"}`;
+  }
   let cards = "";
   for (const s of J.stops) {
     cards += cardStop(s);
-    for (const t of J.trips.filter((x) => x.base === s.c)) cards += cardTrip(t, s);
+    const trips = J.trips.filter((x) => x.base === s.c);
+    const mand = trips.filter((x) => x.status !== "optional");
+    const opt = trips.filter((x) => x.status === "optional");
+    for (const t of mand) cards += cardTrip(t, s);
+    if (opt.length) {
+      cards += `<div class="itin-section"><span class="chip trip">${esc(ui("optionalTripsTitle"))}</span><span>${esc(ui("optionalTripsHint"))}</span></div>`;
+      for (const t of opt) cards += cardTrip(t, s);
+    }
   }
-  return `<p class="panel-lead">${esc(lead)}</p><div class="itin-key"><span class="chip">${esc(ui("baseStays"))}</span> ${stopNames} <span class="chip trip">${esc(ui("dayTrips"))}</span> ${tripNames || "—"}</div>${cards}`;
+  const tierNote = hasTiers() ? `<p class="panel-lead tier-note">${esc(tf("tierCostNote", { tier: tierLabel() }))}</p>` : "";
+  return `<p class="panel-lead">${esc(lead)}</p><div class="itin-key">${key}</div>${tierNote}${cards}`;
 }
 
 function renderBudget() {
+  if (hasTiers()) return renderTieredBudget();
   const all = allPlaces();
-  const total = budgetTotal();
-  const baseSum = J.stops.reduce((a, s) => a + s.b, 0);
-  const tripSum = J.trips.reduce((a, t) => a + t.b, 0);
+  const bd = budgetBreakdown();
+  const total = bd.total;
+  const baseSum = J.stops.reduce((a, s) => a + placeB(s), 0);
+  const tripSum = J.trips.reduce((a, t) => a + placeB(t), 0);
   const maxCat = Math.max(baseSum, tripSum, 1);
   const cat = (key, label, sum, open, items) => {
     const pct = Math.max(6, Math.round((sum / maxCat) * 100));
     return `<details class="budget-cat" data-cat="${key}"${open ? " open" : ""}><summary><span class="cat-top"><span>${esc(label)}</span><span class="amt">${money(sum)}</span></span><span class="bar"><i style="width:${pct}%"></i></span></summary><ul class="budget-items">${items}</ul></details>`;
   };
-  const stopItems = J.stops.map((s) => `<li><div><span class="it-label">${esc(localName(s))}</span><span class="it-detail">${esc(localPeriod(s))} · ${esc(s.r)}</span></div><span class="it-amt">${money(s.b)}</span></li>`).join("");
-  const tripItems = J.trips.map((t) => `<li><div><span class="it-label">${esc(localName(t))}</span><span class="it-detail">${esc(tf("dayTripFrom", { place: localName(tripBase(t)) }))}</span></div><span class="it-amt">${money(t.b)}</span></li>`).join("");
+  const stopItems = J.stops.map((s) => `<li><div><span class="it-label">${esc(localName(s))}</span><span class="it-detail">${esc(localPeriod(s))} · ${esc(s.r)}</span></div><span class="it-amt">${money(placeB(s))}</span></li>`).join("");
+  const tripItems = J.trips.map((t) => `<li><div><span class="it-label">${esc(localName(t))}</span><span class="it-detail">${esc(tf("dayTripFrom", { place: localName(tripBase(t)) }))}</span></div><span class="it-amt">${money(placeB(t))}</span></li>`).join("");
   const rows = all.map((s) => {
     const isTrip = !!s.base;
     const ctx = isTrip ? tf("dayTripFrom", { place: localName(tripBase(s)) }) : localPeriod(s);
-    return `<tr><td>${esc(localName(s))}<span class="ddate">${esc(ctx)}</span></td><td>${esc(isTrip ? "—" : String(s.n))}</td><td>${money(s.b)}</td></tr>`;
+    return `<tr><td>${esc(localName(s))}<span class="ddate">${esc(ctx)}</span></td><td>${esc(isTrip ? "—" : String(s.n))}</td><td>${money(placeB(s))}</td></tr>`;
   }).join("");
   const lead = tf("budgetHeroText", { nights: nightsText(nightsTotal()), stops: J.stops.length, trips: tripCountText(J.trips.length) });
-  return `<div class="budget-hero"><div class="k">${esc(ui("budgetHeroKicker"))}</div><div class="budget-total">${money(total)}</div><p>${esc(lead)}</p></div><div class="budget-mini"><div class="mini-card"><span>${esc(ui("accommodation"))}</span><strong>${money(stayTotal())}</strong></div><div class="mini-card"><span>${esc(ui("transportEst"))}</span><strong>${money(transportTotal())}</strong></div></div><p class="budget-note">${esc(ui("separateNote"))}</p><div class="section-title">${esc(ui("whereMoney"))}</div>${cat("stays", ui("baseStays"), baseSum, true, stopItems)}${cat("trips", ui("dayTrips"), tripSum, false, tripItems)}<div class="section-title">${esc(ui("byStop"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalOnGround"))}</td><td>${money(total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes"><li>${esc(ui("noteBudgetScope"))}</li><li>${esc(ui("noteAccommodation"))}</li><li>${esc(ui("noteTransport"))}</li></ul><p class="budget-note">${esc(fxLine())}</p>`;
+  return `<div class="budget-hero"><div class="k">${esc(ui("budgetHeroKicker"))}</div><div class="budget-total">${money(total)}</div><p>${esc(lead)}</p></div><div class="budget-mini"><div class="mini-card"><span>${esc(ui("accommodation"))}</span><strong>${money(bd.stay)}</strong></div><div class="mini-card"><span>${esc(ui("transportEst"))}</span><strong>${money(bd.transport)}</strong></div></div><p class="budget-note">${esc(ui("separateNote"))}</p><div class="section-title">${esc(ui("whereMoney"))}</div>${cat("stays", ui("baseStays"), baseSum, true, stopItems)}${cat("trips", ui("dayTrips"), tripSum, false, tripItems)}<div class="section-title">${esc(ui("byStop"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalOnGround"))}</td><td>${money(total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes"><li>${esc(ui("noteBudgetScope"))}</li><li>${esc(ui("noteAccommodation"))}</li><li>${esc(ui("noteTransport"))}</li></ul><p class="budget-note">${esc(fxLine())}</p>`;
+}
+
+function renderTieredBudget() {
+  const all = allPlaces();
+  const bd = budgetBreakdown();
+  const inc = bd.included;
+  const base = J.stops[0];
+  const room = localTierRoom(base);
+  const tierBtns = tierIds().map((id) => `<button type="button" class="tier-btn" data-tier="${esc(id)}" aria-pressed="${id === activeTier}">${esc(tierLabel(id))}</button>`).join("");
+  const brief = `<div class="tier-brief"><div class="tb-top"><span class="tb-name">${esc(tf("planLabel", { tier: tierLabel() }))}</span><span class="tb-hotel">${esc(localAcc(base) || ui("accommodation"))}${room ? " · " + esc(room) : ""}</span></div><p>${esc(tierDesc())}</p></div>`;
+  const optHTML = optionalTrips().map((t) => {
+    const on = inc.has(t.c);
+    const cls = `opt-toggle${on ? " on" : ""}${t.visa ? " visa" : ""}`;
+    const detail = `${tf("dayTripFrom", { place: localName(tripBase(t)) })} · ${ui(t.visa ? "rowTripIncVisa" : "rowTripInc")}${t.visaFee ? ` (${visaFeeShort(t)})` : ""}`;
+    return `<label class="${cls}"><input type="checkbox" data-opt="${esc(t.c)}"${on ? " checked" : ""}><span class="opt-main"><b>${esc(localName(t))}${t.visa ? ` <span class="badge status-visa">${esc(ui("visaShort"))}</span>` : ""}</b><small>${esc(detail)}</small></span><span class="opt-cost">${money(placeTripTotal(t))}<small>${esc(on ? ui("includedPlan") : ui("notIncluded"))}</small></span></label>`;
+  }).join("");
+  const optionalBlock = optionalTrips().length ? `<div class="section-title">${esc(ui("optionalBlockTitle"))}</div><div class="opt-list">${optHTML}</div><p class="budget-opt-note">${esc(ui("optionalBlockHint"))}</p>` : "";
+  const baseSum = placeB(base);
+  const tripSum = J.trips.filter((t) => inc.has(t.c)).reduce((a, t) => a + placeCost(t), 0);
+  const maxCat = Math.max(baseSum, tripSum, 1);
+  const cat = (key, label, sum, open, items) => {
+    const pct = Math.max(6, Math.round((sum / maxCat) * 100));
+    return `<details class="budget-cat" data-cat="${key}"${open ? " open" : ""}><summary><span class="cat-top"><span>${esc(label)}</span><span class="amt">${money(sum)}</span></span><span class="bar"><i style="width:${pct}%"></i></span></summary><ul class="budget-items">${items}</ul></details>`;
+  };
+  const baseItems = J.stops.map((s) => `<li><div><span class="it-label">${esc(localName(s))}</span><span class="it-detail">${esc(localPeriod(s))} · ${esc(localAcc(s) || ui("accommodation"))}${localTierRoom(s) ? " · " + esc(localTierRoom(s)) : ""}</span></div><span class="it-amt">${money(placeB(s))}</span></li>`).join("");
+  const tripItems = J.trips.filter((t) => inc.has(t.c)).map((t) => `<li><div><span class="it-label">${esc(localName(t))}</span><span class="it-detail">${esc(statusText(t))} · ${esc(tf("dayTripFrom", { place: localName(tripBase(t)) }))}${t.visa ? " · " + esc(ui("inclVisa")) : ""}</span></div><span class="it-amt">${money(placeCost(t))}</span></li>`).join("");
+  const rows = all.map((s) => {
+    const isTrip = !!s.base;
+    const on = inc.has(s.c);
+    const ctx = isTrip
+      ? `${statusText(s)} · ${tf("dayTripFrom", { place: localName(tripBase(s)) })} · ${ui(s.visa ? "rowTripIncVisa" : "rowTripInc")}`
+      : `${localPeriod(s)} · ${localAcc(s) || ui("accommodation")} · ${ui("rowBaseInc")}`;
+    const rowTotal = isTrip ? placeTripTotal(s) : placeB(s) + placeAc(s);
+    const amount = on ? money(rowTotal) : `${money(rowTotal)}<span class="ex-tag">${esc(ui("notIncluded"))}</span>`;
+    return `<tr${on ? "" : ' class="excluded"'}><td>${esc(localName(s))}<span class="ddate">${esc(ctx)}</span></td><td>${esc(isTrip ? "—" : String(s.n))}</td><td>${amount}</td></tr>`;
+  }).join("");
+  const lead = tf("allInHero", { nights: nightsText(nightsTotal()) });
+  return `<div class="tier-switch" role="group" aria-label="${esc(ui("tierSwitch"))}">${tierBtns}</div>${brief}<div class="budget-hero"><div class="k">${esc(ui("totalTrip"))} · ${esc(tierLabel())} · ${esc(ui("perPerson"))}</div><div class="budget-total">${money(bd.total)}</div><p>${esc(lead)}</p></div><div class="budget-mini four"><div class="mini-card"><span>${esc(ui("onGround"))}</span><strong>${money(bd.onGround)}</strong></div><div class="mini-card"><span>${esc(ui("accommodation"))}</span><strong>${money(bd.stay)}</strong></div><div class="mini-card"><span>${esc(ui("transportEst"))}</span><strong>${money(bd.transport)}</strong></div><div class="mini-card${bd.visa > 0 ? " visa" : ""}"><span>${esc(ui("visaFees"))}</span><strong>${money(bd.visa)}</strong></div></div>${optionalBlock}<div class="section-title">${esc(ui("whereMoney"))}</div>${cat("stays", ui("baseStays"), baseSum, true, baseItems)}${cat("trips", ui("dayTrips"), tripSum, false, tripItems)}<div class="section-title">${esc(ui("byStop"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalTripEstimate"))}</td><td>${money(bd.total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes"><li>${esc(ui("noteTier"))}</li><li>${esc(ui("noteAtour"))}</li><li>${esc(ui("noteVisa"))}</li></ul><p class="budget-note">${esc(fxLine())}</p>`;
 }
 
 function renderAbout() {
   const gallery = [];
   const seen = new Set();
-  for (const s of allPlaces()) {
-    for (const p of s.pics || []) {
-      if (gallery.length >= 6) break;
-      if (!seen.has(p)) { seen.add(p); gallery.push(p); }
+  const limit = hasTiers() ? 10 : 6;
+  if (hasTiers()) {
+    for (let round = 0; gallery.length < limit && round < 20; round++) {
+      for (const s of allPlaces()) {
+        if (gallery.length >= limit) break;
+        const p = (s.pics || [])[round];
+        if (p && !seen.has(p)) { seen.add(p); gallery.push(p); }
+      }
     }
-    if (gallery.length >= 6) break;
+  } else {
+    for (const s of allPlaces()) {
+      for (const p of s.pics || []) {
+        if (gallery.length >= limit) break;
+        if (!seen.has(p)) { seen.add(p); gallery.push(p); }
+      }
+      if (gallery.length >= limit) break;
+    }
   }
   const slides = gallery.map((src, i) => `<img src="${esc(src)}" alt="${esc(journeyTitle(J))} — ${esc(ui("photo"))} ${i + 1}" draggable="false" onerror="tripImgFail(this)">`).join("");
   const galleryHTML = `<div class="about-hero car about-car"><div class="trk">${slides}</div><button type="button" class="nv pv" aria-label="${esc(ui("previousPhoto"))}">‹</button><button type="button" class="nv nx" aria-label="${esc(ui("nextPhoto"))}">›</button><span class="ct" aria-live="polite">1/${gallery.length}</span><div class="cap"><b>${esc(journeyTitle(J))}</b><span>${esc(journeySub(J) || journeyLabel(J))}</span></div></div>`;
-  const facts = [
-    [ui("factTrip"), journeyLabel(J)],
-    [ui("factDuration"), nightsText(nightsTotal())],
-    [ui("factBases"), String(J.stops.length)],
-    [ui("factDayTrips"), String(J.trips.length)],
-  ].map(([k, v]) => `<div class="about-fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
+  let facts;
+  if (J.statusColors) {
+    const mand = allPlaces().filter((s) => s.status !== "optional").map((s) => localName(s)).join(" · ");
+    const opt = allPlaces().filter((s) => s.status === "optional").map((s) => localName(s)).join(" · ");
+    facts = [
+      [ui("factTrip"), journeyLabel(J)],
+      [ui("factDuration"), nightsText(nightsTotal())],
+      [ui("factMandatory"), mand],
+      [ui("factOptional"), opt],
+    ];
+  } else {
+    facts = [
+      [ui("factTrip"), journeyLabel(J)],
+      [ui("factDuration"), nightsText(nightsTotal())],
+      [ui("factBases"), String(J.stops.length)],
+      [ui("factDayTrips"), String(J.trips.length)],
+    ];
+  }
+  facts = facts.map(([k, v]) => `<div class="about-fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
   const used = [...new Set(allPlaces().filter((s) => s.t).map((s) => MODES[s.t].family))]
     .sort((x, y) => Object.keys(FAMILIES).indexOf(x) - Object.keys(FAMILIES).indexOf(y));
-  const keyRows = used.map((f) => `<div class="leg-row"><i class="sw" style="border-color:${FAMILIES[f].color}"></i><span>${esc(pick(FAMILIES[f].en, FAMILIES[f].vi))}</span></div>`).join("") + `<div class="leg-row"><i class="sw dashed" style="border-color:var(--ink)"></i><span>${esc(ui("dashedDay"))}</span></div>`;
-  const route = J.stops.map((s) => `<li><span class="yr">${esc(localPeriod(s))}</span><p><b>${esc(localName(s))}</b><br>${esc(s.r)}${s.ac > 0 ? ` · ${esc(localAcc(s) || ui("accommodation"))}` : ` · ${esc(ui("freeStay"))}`}</p></li>`).join("");
-  const notes = [ui("noteRail"), ui("notePhotos"), ui("noteBudgetScope"), ui("noteAccommodation")].map((x) => `<li>${esc(x)}</li>`).join("");
-  return `${galleryHTML}<div class="about-facts">${facts}</div><div class="about-card"><span class="about-kicker">${esc(ui("mapKey"))}</span><h3>${esc(ui("howRead"))}</h3>${keyRows}<div class="hint">${esc(ui("howReadHint"))}</div></div><div class="about-card"><h3>${esc(ui("routeGlance"))}</h3><ul class="timeline">${route}</ul></div><div class="about-card"><h3>${esc(ui("goodToKnow"))}</h3><ul class="about-list">${notes}</ul></div><div class="about-card"><h3>${esc(ui("ratesTitle"))}</h3><p>${esc(fxLine())}</p><p class="budget-note">${esc(ui("photoCredit"))}</p></div>`;
+  const keyRows = J.statusColors
+    ? statusLegendRows()
+    : used.map((f) => `<div class="leg-row"><i class="sw" style="border-color:${FAMILIES[f].color}"></i><span>${esc(pick(FAMILIES[f].en, FAMILIES[f].vi))}</span></div>`).join("") + `<div class="leg-row"><i class="sw dashed" style="border-color:var(--ink)"></i><span>${esc(ui("dashedDay"))}</span></div>`;
+  const routeItems = J.statusColors ? allPlaces() : J.stops;
+  const route = routeItems.map((s) => {
+    if (s.base) {
+      const yr = s.status ? statusText(s) : ui("dayTrip");
+      return `<li><span class="yr">${esc(yr)}</span><p><b>${esc(localName(s))}</b><br>${esc(tf("dayTripFrom", { place: localName(tripBase(s)) }))}</p></li>`;
+    }
+    const hotel = placeAc(s) > 0 ? `${esc(localAcc(s) || ui("accommodation"))}${localTierRoom(s) ? " · " + esc(localTierRoom(s)) : ""}` : esc(ui("freeStay"));
+    return `<li><span class="yr">${esc(localPeriod(s))}</span><p><b>${esc(localName(s))}</b><br>${esc(s.r)} · ${hotel}</p></li>`;
+  }).join("");
+  const extraAbout = hasTiers() && J.about;
+  const appealHTML = extraAbout && J.about.appealTitle ? `<div class="about-card"><span class="about-kicker">${esc(ui("tourismAppeal"))}</span><h3>${esc(pick(J.about.appealTitle, J.about.appealTitleVi))}</h3><p>${esc(pick(J.about.appealLead || "", J.about.appealLeadVi || J.about.appealLead || ""))}</p><ul class="appeal-list">${allPlaces().map((s) => `<li><div class="appeal-head"><b>${esc(localName(s))}</b><span class="badge status-${statusClass(s)}">${esc(statusText(s))}</span></div><p>${esc(pick(s.appeal || "", s.appealVi || s.appeal || ""))}</p></li>`).join("")}</ul></div>` : "";
+  const railHTML = extraAbout && J.about.rail ? `<div class="about-card rail-card"><span class="about-kicker">${esc(ui("highSpeedRail"))}</span><h3>${esc(pick(J.about.rail.title, J.about.rail.titleVi))}</h3><p>${esc(pick(J.about.rail.lead, J.about.rail.leadVi))}</p><div class="rail-stats">${(J.about.rail.stats || []).map((st) => `<div class="rail-stat"><strong>${esc(st.value)}</strong><span>${esc(pick(st.label, st.labelVi))}</span></div>`).join("")}</div><ul class="about-list">${(J.about.rail.tips || []).map((t, i) => `<li>${esc(pick(t, J.about.rail.tipsVi?.[i] || t))}</li>`).join("")}</ul>${J.about.rail.source ? `<p class="budget-note">${esc(pick(J.about.rail.source, J.about.rail.sourceVi || J.about.rail.source))}</p>` : ""}</div>` : "";
+  const notes = (hasTiers() ? [ui("noteTier"), ui("noteAtour"), ui("noteVisa"), ui("notePhotos")] : [ui("noteRail"), ui("notePhotos"), ui("noteBudgetScope"), ui("noteAccommodation")]).map((x) => `<li>${esc(x)}</li>`).join("");
+  const hint = J.statusColors ? ui("chinaLegendHint") : ui("howReadHint");
+  return `${galleryHTML}<div class="about-facts">${facts}</div>${appealHTML}${railHTML}<div class="about-card"><span class="about-kicker">${esc(ui("mapKey"))}</span><h3>${esc(ui("howRead"))}</h3>${keyRows}<div class="hint">${esc(hint)}</div></div><div class="about-card"><h3>${esc(ui("routeGlance"))}</h3><ul class="timeline">${route}</ul></div><div class="about-card"><h3>${esc(ui("goodToKnow"))}</h3><ul class="about-list">${notes}</ul></div><div class="about-card"><h3>${esc(ui("ratesTitle"))}</h3><p>${esc(fxLine())}</p><p class="budget-note">${esc(ui("photoCredit"))}</p></div>`;
 }
 
 function renderPanelView(view) {
@@ -1039,11 +1585,40 @@ function wirePanel(body) {
     closePanel({ restoreFocus: false });
     focusPlace(key, true);
   }));
+  body.querySelectorAll(".tier-btn[data-tier]").forEach((btn) => btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    setActiveTier(btn.dataset.tier);
+  }));
+  body.querySelectorAll("input[data-opt]").forEach((inp) => inp.addEventListener("change", () => toggleOptional(inp.dataset.opt, inp.checked)));
+}
+
+function setActiveTier(tier) {
+  if (!hasTiers() || !J.tiers[tier] || tier === activeTier) return;
+  activeTier = tier;
+  try { localStorage.setItem(tierPrefKey(), tier); } catch (_) { /* storage unavailable */ }
+  updateTotalPill();
+  refreshOpenViews();
+  if (map) refreshMapLanguage();
+  const btn = [...document.querySelectorAll(".tier-btn[data-tier]")].find((b) => b.dataset.tier === tier);
+  if (btn) btn.focus({ preventScroll: true });
+}
+
+function toggleOptional(key, on) {
+  if (!hasTiers()) return;
+  const set = selectedOptional();
+  if (on) set.add(key); else set.delete(key);
+  try { localStorage.setItem(tierStoreKey(activeTier), JSON.stringify([...set])); } catch (_) { /* storage unavailable */ }
+  updateTotalPill();
+  refreshOpenViews();
+  if (map) refreshMapLanguage();
+  const inp = [...document.querySelectorAll("input[data-opt]")].find((i) => i.dataset.opt === key);
+  if (inp) inp.focus({ preventScroll: true });
 }
 
 function panelHeading() {
   if (panelView === "itinerary") return { kicker: `${journeyTitle(J)} · ${nightsText(nightsTotal())}`, title: ui("itinerary") };
   if (panelView === "about") return { kicker: ui("aboutKicker"), title: ui("aboutTitle") };
+  if (hasTiers()) return { kicker: tf("tierKicker", { tier: tierLabel(), cur: lang === "VI" ? "VND" : "USD" }), title: ui("budget") };
   return { kicker: `${ui("perPerson")} · ${lang === "VI" ? "VND" : "USD"}`, title: ui("budget") };
 }
 
@@ -1098,7 +1673,12 @@ function closePanel(opts = {}) {
 
 function updateTotalPill() {
   const pill = document.getElementById("total-pill");
-  if (pill && J) pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalBudget"))}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(ui("perPerson"))}</span>`;
+  if (!pill || !J) return;
+  if (hasTiers()) {
+    pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalTrip"))} · ${esc(tierLabel())}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(ui("perPerson"))}</span>`;
+  } else {
+    pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalBudget"))}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(ui("perPerson"))}</span>`;
+  }
 }
 
 function refreshOpenViews() {

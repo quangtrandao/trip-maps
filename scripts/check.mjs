@@ -35,12 +35,15 @@ try {
 const { TILES, RATES, FAMILIES, MODES, UI, JOURNEYS } = registry;
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+const isHex = (v) => /^#[0-9a-f]{6}$/i.test(String(v));
+const ACT_CATS = new Set(["sightseeing", "culture", "mall", "technology", "excursion", "nature", "family", "nightlife", "food"]);
 
 if (!isObj(TILES) || Object.keys(TILES).length === 0) fail("TILES is missing or empty");
 if (!isObj(JOURNEYS) || Object.keys(JOURNEYS).length === 0) fail("JOURNEYS is missing or empty");
 
 // Shared currency and colour registries.
 if (!isObj(RATES) || typeof RATES.asOf !== "string") fail("RATES must be an object with an asOf date");
+if (!isNum(RATES?.HKD) || RATES.HKD <= 0) fail("RATES.HKD: must be a positive VND rate for Hong Kong dollars");
 if (!isObj(FAMILIES) || !Object.keys(FAMILIES).length) fail("FAMILIES is missing or empty");
 for (const [key, f] of Object.entries(FAMILIES || {})) {
   if (!f.en || !f.vi) fail(`FAMILIES.${key}: needs en and vi labels`);
@@ -62,6 +65,13 @@ for (const key of [
   "tripViews", "displayLanguage", "openBudget", "closePanel", "tripDetails", "planLead",
   "baseStays", "dayTrips", "showMap", "budgetHeroKicker", "budgetHeroText", "whereMoney",
   "byStop", "noteBudgetScope", "noteAccommodation", "noteTransport", "routeGlance", "ratesLine",
+  "mandatory", "optional", "optionalVisa", "optionalVisaTrip", "visaShort", "addOn", "visaLegend",
+  "totalTrip", "totalTripEstimate", "tierSwitch", "planLabel", "tierKicker", "onGround", "visaFees",
+  "rowBaseInc", "rowTripInc", "rowTripIncVisa",
+  "optionalBlockTitle", "optionalBlockHint", "includedPlan", "notIncluded", "foodTitle",
+  "activitiesTitle", "avgPP", "forTier", "free", "tourismAppeal", "highSpeedRail",
+  "factMandatory", "factOptional", "noteTier", "noteAtour", "noteVisa",
+  "catSightseeing", "catCulture", "catMall", "catTechnology", "catExcursion", "catNature", "catFamily", "catNightlife", "catFood",
 ]) {
   if (!UI?.[key]?.en || !UI?.[key]?.vi) fail(`UI.${key}: needs en and vi strings`);
 }
@@ -79,6 +89,67 @@ const pictureOk = (p) => {
 };
 
 const isPair = (v) => Array.isArray(v) && v.length === 2 && isNum(v[0]) && isNum(v[1]);
+
+const checkPlaceExtras = (j, s, sat, isTrip, tiered, tids) => {
+  if ("status" in s && !["mandatory", "optional"].includes(s.status)) fail(`${sat}.status: must be "mandatory" or "optional"`);
+  if (tiered && !["mandatory", "optional"].includes(s.status)) fail(`${sat}.status: required for a tiered journey`);
+  if (tiered && !isTrip && s.status !== "mandatory") fail(`${sat}.status: a base stop must be mandatory`);
+  if ("visa" in s && typeof s.visa !== "boolean") fail(`${sat}.visa: must be true or false`);
+  if (s.visa) {
+    if (!isObj(s.visaFee) || !isNum(s.visaFee.amount) || s.visaFee.amount <= 0) fail(`${sat}.visaFee: needs a positive amount when visa is true`);
+    else if (!RATES?.[s.visaFee.cur]) fail(`${sat}.visaFee.cur: "${s.visaFee.cur}" is not in RATES`);
+    if (typeof s.visaNote !== "string" || !s.visaNote) fail(`${sat}.visaNote: required when visa is true`);
+    if (typeof s.visaNoteVi !== "string" || !s.visaNoteVi) fail(`${sat}.visaNoteVi: required when visa is true`);
+  } else if ("visaFee" in s) {
+    fail(`${sat}.visaFee: only allowed when visa is true`);
+  }
+  if (tiered) {
+    if (!Array.isArray(s.pics) || s.pics.length < 10) fail(`${sat}.pics: needs 10 pictures for a tiered journey (got ${s.pics?.length ?? 0})`);
+    if (!isObj(s.tiers)) fail(`${sat}.tiers: missing`);
+    else for (const id of tids) {
+      const t = s.tiers[id];
+      if (!isObj(t)) { fail(`${sat}.tiers.${id}: missing`); continue; }
+      if (!isNum(t.b) || t.b < 0) fail(`${sat}.tiers.${id}.b: must be a number >= 0`);
+      if (isTrip) {
+        if (!(t.tc === null || (isNum(t.tc) && t.tc >= 0))) fail(`${sat}.tiers.${id}.tc: must be a number >= 0 or null`);
+      } else {
+        if (!isNum(t.ac) || t.ac < 0) fail(`${sat}.tiers.${id}.ac: must be a number >= 0`);
+        if (typeof t.room !== "string" || !t.room) fail(`${sat}.tiers.${id}.room: must be a non-empty string`);
+        if (typeof t.roomVi !== "string" || !t.roomVi) fail(`${sat}.tiers.${id}.roomVi: must be a non-empty string`);
+      }
+    }
+    if (typeof s.appeal !== "string" || !s.appeal) fail(`${sat}.appeal: must be a non-empty string`);
+    if (typeof s.appealVi !== "string" || !s.appealVi) fail(`${sat}.appealVi: must be a non-empty string`);
+  } else if ("tiers" in s) {
+    fail(`${sat}.tiers: only allowed when the journey defines tiers`);
+  }
+  if (tiered && (!Array.isArray(s.food) || !s.food.length)) fail(`${sat}.food: needs at least one delicacy`);
+  for (const [fi, f] of (s.food || []).entries()) {
+    const fat = `${sat}.food[${fi}]`;
+    if (!isObj(f)) { fail(`${fat}: not an object`); continue; }
+    for (const k of ["dish", "dishVi", "place", "placeVi"]) if (typeof f[k] !== "string" || !f[k]) fail(`${fat}.${k}: must be a non-empty string`);
+    if (!isNum(f.avg) || f.avg <= 0) fail(`${fat}.avg: must be a number > 0`);
+    if (!RATES?.[f.cur]) fail(`${fat}.cur: "${f.cur}" is not in RATES`);
+    if (!pictureOk(f.pic)) fail(`${fat}.pic: cannot resolve "${f.pic}"`);
+    if (!Array.isArray(f.tiers) || !f.tiers.length) fail(`${fat}.tiers: must be a non-empty array`);
+    else for (const id of f.tiers) if (!tids.includes(id)) fail(`${fat}.tiers: "${id}" is not a journey tier`);
+    if ("note" in f && typeof f.note !== "string") fail(`${fat}.note: must be a string`);
+    if ("noteVi" in f && typeof f.noteVi !== "string") fail(`${fat}.noteVi: must be a string`);
+  }
+  if (tiered && (!Array.isArray(s.activities) || !s.activities.length)) fail(`${sat}.activities: needs at least one activity`);
+  for (const [ai, a] of (s.activities || []).entries()) {
+    const aat = `${sat}.activities[${ai}]`;
+    if (!isObj(a)) { fail(`${aat}: not an object`); continue; }
+    if (!ACT_CATS.has(a.cat)) fail(`${aat}.cat: "${a.cat}" is not a known activity category`);
+    for (const k of ["name", "nameVi"]) if (typeof a[k] !== "string" || !a[k]) fail(`${aat}.${k}: must be a non-empty string`);
+    for (const k of ["detail", "detailVi"]) if (k in a && typeof a[k] !== "string") fail(`${aat}.${k}: must be a string`);
+    if (!isNum(a.price) || a.price < 0) fail(`${aat}.price: must be a number >= 0`);
+    if (!RATES?.[a.cur]) fail(`${aat}.cur: "${a.cur}" is not in RATES`);
+    if ("priceMax" in a && (!isNum(a.priceMax) || a.priceMax < a.price)) fail(`${aat}.priceMax: must be a number >= price`);
+    if (!Array.isArray(a.tiers) || !a.tiers.length) fail(`${aat}.tiers: must be a non-empty array`);
+    else for (const id of a.tiers) if (!tids.includes(id)) fail(`${aat}.tiers: "${id}" is not a journey tier`);
+  }
+};
 
 for (const [id, j] of Object.entries(JOURNEYS || {})) {
   const at = `JOURNEYS.${id}`;
@@ -116,6 +187,30 @@ for (const [id, j] of Object.entries(JOURNEYS || {})) {
 
   if (j.staySelector === "stops+trips" && j.periods) fail(`${at}.periods: must be absent when staySelector is "stops+trips"`);
 
+  const tiered = !!j.tiers;
+  const tids = [];
+  if ("tiers" in j) {
+    if (!isObj(j.tiers)) fail(`${at}.tiers: must be an object`);
+    else {
+      if (!Array.isArray(j.tierOrder) || !j.tierOrder.length) fail(`${at}.tierOrder: must be a non-empty array`);
+      else tids.push(...j.tierOrder);
+      if (!tids.length) tids.push(...Object.keys(j.tiers));
+      for (const id of ["budget", "standard", "premium"]) if (!(id in j.tiers)) fail(`${at}.tiers: missing "${id}" tier`);
+      if (new Set(tids).size !== tids.length || tids.length !== Object.keys(j.tiers).length) fail(`${at}.tierOrder: must list every tier exactly once`);
+      for (const id of tids) {
+        const t = j.tiers[id];
+        if (!isObj(t)) { fail(`${at}.tiers.${id}: must be an object`); continue; }
+        for (const k of ["label", "labelVi", "desc", "descVi"]) if (typeof t[k] !== "string" || !t[k]) fail(`${at}.tiers.${id}.${k}: must be a non-empty string`);
+      }
+      if (!tids.includes(j.defaultTier)) fail(`${at}.defaultTier: must be one of ${tids.join(", ")}`);
+      if (!isObj(j.tierIncludes)) fail(`${at}.tierIncludes: must be an object`);
+      else for (const id of tids) if (!Array.isArray(j.tierIncludes[id])) fail(`${at}.tierIncludes.${id}: must be an array`);
+    }
+    if ("hideMode" in j && typeof j.hideMode !== "boolean") fail(`${at}.hideMode: must be true or false`);
+    if (!isObj(j.statusColors)) fail(`${at}.statusColors: required for a tiered journey`);
+    else for (const k of ["mandatory", "optional", "visa"]) if (!isHex(j.statusColors[k])) fail(`${at}.statusColors.${k}: must be a hex colour`);
+  }
+
   const cities = new Set();
   for (const [i, s] of (j.stops || []).entries()) {
     const sat = `${at}.stops[${i}] (${s?.c ?? "?"})`;
@@ -140,6 +235,7 @@ for (const [id, j] of Object.entries(JOURNEYS || {})) {
     if (s.tn && typeof s.tnVi !== "string") fail(`${sat}.tnVi: must be a string when tn is set`);
     if (!s.cVi && /[\u4e00-\u9fff]/.test(s.c)) fail(`${sat}.cVi: Chinese stops need a Vietnamese name`);
     for (const p of s.pics || []) if (!pictureOk(p)) fail(`${sat}.pics: cannot resolve "${p}" (not a URL, not a file under src/)`);
+    checkPlaceExtras(j, s, sat, false, tiered, tids);
     if (cities.has(s.c)) fail(`${at}: duplicate city "${s.c}"`);
     cities.add(s.c);
   }
@@ -160,6 +256,39 @@ for (const [id, j] of Object.entries(JOURNEYS || {})) {
     if (typeof t.actVi !== "string") fail(`${tat}.actVi: must be a string (may be empty)`);
     if (t.tn && typeof t.tnVi !== "string") fail(`${tat}.tnVi: must be a string when tn is set`);
     if (!t.cVi && /[\u4e00-\u9fff]/.test(t.c)) fail(`${tat}.cVi: Chinese stops need a Vietnamese name`);
+    checkPlaceExtras(j, t, tat, true, tiered, tids);
+  }
+
+  if (tiered) {
+    const optionalNames = new Set((j.trips || []).filter((t) => t.status === "optional").map((t) => t.c));
+    if (isObj(j.tierIncludes)) {
+      for (const id of tids) for (const c of j.tierIncludes[id] || []) {
+        if (!optionalNames.has(c)) fail(`${at}.tierIncludes.${id}: "${c}" is not an optional day trip`);
+      }
+    }
+    if (!isObj(j.about)) fail(`${at}.about: required for a tiered journey`);
+    else {
+      for (const k of ["appealTitle", "appealTitleVi", "appealLead", "appealLeadVi"]) {
+        if (typeof j.about[k] !== "string" || !j.about[k]) fail(`${at}.about.${k}: must be a non-empty string`);
+      }
+      const r = j.about.rail;
+      if (!isObj(r)) fail(`${at}.about.rail: missing`);
+      else {
+        for (const k of ["title", "titleVi", "lead", "leadVi", "source", "sourceVi"]) {
+          if (typeof r[k] !== "string" || !r[k]) fail(`${at}.about.rail.${k}: must be a non-empty string`);
+        }
+        if (!Array.isArray(r.stats) || r.stats.length < 3) fail(`${at}.about.rail.stats: needs at least three stats`);
+        else for (const [i, st] of r.stats.entries()) {
+          for (const k of ["value", "label", "labelVi"]) if (typeof st?.[k] !== "string" || !st[k]) fail(`${at}.about.rail.stats[${i}].${k}: must be a non-empty string`);
+        }
+        if (!Array.isArray(r.tips) || r.tips.length < 2) fail(`${at}.about.rail.tips: needs at least two tips`);
+        else if (!Array.isArray(r.tipsVi) || r.tipsVi.length !== r.tips.length) fail(`${at}.about.rail.tipsVi: must match tips length`);
+        else for (const [i, tip] of r.tips.entries()) {
+          if (typeof tip !== "string" || !tip) fail(`${at}.about.rail.tips[${i}]: must be a non-empty string`);
+          if (typeof r.tipsVi[i] !== "string" || !r.tipsVi[i]) fail(`${at}.about.rail.tipsVi[${i}]: must be a non-empty string`);
+        }
+      }
+    }
   }
 
   for (const key of Object.keys(j.rail || {})) {

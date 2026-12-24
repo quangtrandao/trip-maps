@@ -1,31 +1,96 @@
-Photo credits
+Photo credits — China journey
 
-All photos are hotlinked from Wikimedia Commons via Special:FilePath (?width=1000),
-not stored in this repo. Each file's Commons page lists its author and licence.
+All China photos are stored in src/img/china/ and were downloaded from Wikimedia Commons
+(Commons file descriptions list the author and licence). Resolve any file at:
+https://commons.wikimedia.org/wiki/File:<name>
 
-Guangzhou
-  Canton Tower 20241027 (cropped).jpg
-  Chen Clan Ancestral Hall 2025.06 02.jpg
-  ShamianIsland.JPG
 
-Foshan & Shunde
-  Foshan Ancestral Temple 39545-Foshan (49042476728).jpg
-  Foshan Ancestral Temple 39539-Foshan (49042475643).jpg
-  Xiqiaoshan2.jpg
+Guangzhou — places (10 photos)
+  places/guangzhou-01.jpg — "Canton Tower 20241027 (cropped).jpg" — Tim Wu — CC BY-SA 4.0
+  places/guangzhou-02.jpg — "Chen Clan Ancestral Hall 2025.06 02.jpg" — Shujianyang — CC BY-SA 4.0
+  places/guangzhou-03.jpg — "ShamianIsland.JPG" — unknown author — CC BY-SA 3.0
+  places/guangzhou-04.jpg — "Zhujiang New Town skyline across the Pearl River, Guangzhou, July 2023.jpg" — Losthornet — CC BY-SA 4.0
+  places/guangzhou-05.jpg — "Sun Yat-sen Memorial Hall Guangzhou.jpg" — Shujianyang — CC BY 4.0
+  places/guangzhou-06.jpg — "Sacred Heart Cathedral of Guangzhou 2025.06 02.jpg" — Shujianyang — CC BY-SA 4.0
+  places/guangzhou-07.jpg — "Site of King’s Tomb, Nanyue King Museum 2025.06-01.jpg" — Shujianyang — CC BY-SA 4.0
+  places/guangzhou-08.jpg — "Guangdong Museum 20170915-2.jpg" — そらみみ — CC BY-SA 4.0
+  places/guangzhou-09.jpg — "Guangzhou Opera House(Near).JPG" — Mr a — CC BY 3.0
+  places/guangzhou-10.jpg — "Shangxiajiu.JPG" — The original uploader was Mungs at Chinese Wikipedia. — CC BY-SA 3.0
 
-Shenzhen
-  Commercial area of futian to east2020.jpg
-  Huaqiangbei&Shennan Cross2021.jpg
-  WINDOWS OF THE WORLD SHENZHEN (13).jpg
+Shenzhen — places (10 photos)
+  places/shenzhen-01.jpg — "Commercial area of futian to east2020.jpg" — Charlie fong — CC BY-SA 4.0
+  places/shenzhen-02.jpg — "Huaqiangbei&Shennan Cross2021.jpg" — Charlie fong — CC BY-SA 4.0
+  places/shenzhen-03.jpg — "WINDOWS OF THE WORLD SHENZHEN (13).jpg" — Dinkun Chen — CC BY-SA 4.0
+  places/shenzhen-04.jpg — "Huaqiangbei at night.jpg" — ShiyuZW — CC BY-SA 4.0
+  places/shenzhen-05.jpg — "Shenzhen Bay Park - 2019-12-09 - 2.jpg" — Mx. Granger — CC0
+  places/shenzhen-06.jpg — "Shenzhen Bay Bridge2021.jpg" — Charlie fong — CC BY-SA 4.0
+  places/shenzhen-07.jpg — "Night of Civic Center Shenzhen from Lianhua Mountain.jpg" — Sparktour — CC BY-SA 4.0
+  places/shenzhen-08.jpg — "Shenzhen MIXC (3).jpg" — Dinkun Chen — CC BY-SA 4.0
+  places/shenzhen-09.jpg — "Dameisha Beach 230530 (1).jpg" — Nkon21 — CC BY-SA 4.0
+  places/shenzhen-10.jpg — "Sea World in Shekou Shenzhen2021.jpg" — Charlie fong — CC BY-SA 4.0
 
-Zhaoqing
-  Zhaoqing Qixing Yan 2013.10.13 11-56-53.jpg
-  七星岩远眺.JPG
-  Zhaoqing Qixing Yan 2013.10.13 12-13-53.jpg
+Foshan & Shunde — places (10 photos)
+  places/foshan-01.jpg — "Foshan Ancestral Temple 39545-Foshan (49042476728).jpg" — xiquinhosilva — CC BY 2.0
+  places/foshan-02.jpg — "Foshan Ancestral Temple 39539-Foshan (49042475643).jpg" — xiquinhosilva — CC BY 2.0
+  places/foshan-03.jpg — "Xiqiaoshan2.jpg" — Whw — Public domain
+  places/foshan-04.jpg — "Foshan Zu Miao 2012.11.20 15-42-04.jpg" — Zhangzhugang — CC BY-SA 3.0
+  places/foshan-05.jpg — "Ronggui Skyline (cropped).jpg" — Caiguanhao — CC BY-SA 4.0
+  places/foshan-06.jpg — "Qinghui Garden 2.jpg" — EditQ — CC BY-SA 4.0
+  places/foshan-07.jpg — "Qinghui Garden 1.jpg" — EditQ — CC BY-SA 4.0
+  places/foshan-08.jpg — "Qinghui Garden 10.jpg" — EditQ — CC BY-SA 4.0
+  places/foshan-09.jpg — "Huagai Pedestrian Street, Daliang, Shunde.JPG" — Deadkid dk — CC BY-SA 3.0
+  places/foshan-10.jpg — "Shunde OCT Harbour PLUS 1.jpg" — EditQ — CC BY-SA 4.0
 
-Hong Kong
-  High West and Victoria Peak from Victoria Gap (crop1).jpg
-  Victoria Harbour (Hong Kong).jpg
-  Tsim Sha Tsui Ferry Pier.jpg
+Zhaoqing — places (10 photos)
+  places/zhaoqing-01.jpg — "Zhaoqing Qixing Yan 2013.10.13 11-56-53.jpg" — Zhangzhugang — CC BY-SA 3.0
+  places/zhaoqing-02.jpg — "七星岩远眺.JPG" — Jeffery Law — CC BY-SA 4.0
+  places/zhaoqing-03.jpg — "Zhaoqing Qixing Yan 2013.10.13 12-13-53.jpg" — Zhangzhugang — CC BY-SA 3.0
+  places/zhaoqing-04.jpg — "七星岩牌坊.jpg" — 星星 — CC BY-SA 4.0
+  places/zhaoqing-05.jpg — "牌坊广场全景.jpg" — Jeffery Law — CC BY-SA 4.0
+  places/zhaoqing-06.jpg — "Zhaoqing Yuejiang Lou 2013.11.16 12-21-01.jpg" — Zhangzhugang — CC BY-SA 4.0
+  places/zhaoqing-07.jpg — "肇庆城墙.JPG" — 星星 — CC BY-SA 4.0
+  places/zhaoqing-08.jpg — "Zhaoqing Mei'an 2013.11.16 11-11-25.jpg" — Zhangzhugang — CC BY-SA 4.0
+  places/zhaoqing-09.jpg — "Panoramic Dinghu.jpg" — Memes — CC BY-SA 3.0
+  places/zhaoqing-10.jpg — "Dinghushan dingyuan.JPG" — 空雨 — Public domain
 
-Resolve any file at: https://commons.wikimedia.org/wiki/File:<name>
+Hong Kong — places (10 photos)
+  places/hongkong-01.jpg — "High West and Victoria Peak from Victoria Gap (crop1).jpg" — Daniel Case — CC BY-SA 3.0
+  places/hongkong-02.jpg — "Victoria Harbour (Hong Kong).jpg" — Mk2010 — CC BY-SA 3.0
+  places/hongkong-03.jpg — "Tsim Sha Tsui Ferry Pier.jpg" — Baycrest — CC BY-SA 2.5
+  places/hongkong-04.jpg — "Hong Kong Skyline view from the peak 2017.jpg" — Simeon W from Wellington, New Zealand — CC BY 2.0
+  places/hongkong-05.jpg — "Hong Kong Harbour Night 2019-06-11.jpg" — Benh LIEU SONG (Flickr) — CC BY-SA 4.0
+  places/hongkong-06.jpg — "Star Ferry (Night Star) 20180409.jpg" — SH6188 — CC BY-SA 4.0
+  places/hongkong-07.jpg — "Hong Kong Palace Museum 2022.jpg" — xiquinhosilva — CC BY 2.0
+  places/hongkong-08.jpg — "Avenue of Stars 201901.jpg" — Wpcpey — CC BY-SA 4.0
+  places/hongkong-09.jpg — "Tian Tan Buddha 2023081302.jpg" — Huangdan2060 — CC BY 4.0
+  places/hongkong-10.jpg — "Ngong Ping 360 Cable Car and HKG 2021-09.jpg" — Sparktour — CC BY-SA 4.0
+
+Guangzhou delicacies
+  food/gz-dimsum.jpg — "Chinese DimSum (9023590541).jpg" — LeonardKong — CC BY 2.0
+  food/gz-changfen.jpg — "Cha siu choeng.jpg" — Takeaway — CC BY-SA 3.0
+  food/gz-roastgoose.jpg — "Roast goose with rice (48892093826).jpg" — Vee Satayamas from Bangkok, Thailand — CC BY 2.0
+
+Shenzhen delicacies
+  food/sz-dimsum.jpg — "Char siu bao.jpg" — Takeaway — CC BY-SA 3.0
+  food/sz-beefhotpot.jpg — "牛人日志潮汕牛肉火锅.jpg" — NAN LIU — CC BY-SA 4.0
+  food/sz-oysters.jpg — "Steamed Oysters.jpg" — Alpha — CC BY-SA 2.0
+  food/sz-milktea.jpg — "Bubble tea served in light bulb glass.jpg" — Misaochan2 — CC BY-SA 3.0
+  food/sz-bakery.jpg — "Pineapple buns.jpg" — Party Lin — CC BY 2.0
+
+Foshan & Shunde delicacies
+  food/fs-doubleskin.jpg — "Double skin milk.jpg" — Guanlin (Gary) He — CC BY-SA 4.0
+  food/fs-saltedmilk.jpg — "DaliangSaltedMilk.jpg" — Hhaithait — CC BY-SA 3.0
+  food/fs-congee.jpg — "Chinese rice congee.jpg" — Daiju Azuma — CC BY-SA 2.5
+  food/fs-stirfriedmilk.jpg — "Cuisine of Guangdong (Museum of Shunde) 2.jpg" — Pauloleong2002 — CC BY-SA 4.0
+
+Zhaoqing delicacies
+  food/zq-zongzi.jpg — "Zongzi.jpg" — The original uploader was Allentchang at English Wikipedia. — CC BY-SA 3.0
+  food/zq-goose.jpg — "Roastedgoose.jpg" — sfllaw — CC BY-SA 2.0
+  food/zq-fish.jpg — "Beijiang River Fish 2026.jpg" — Yongjaerim — CC BY 4.0
+
+Hong Kong delicacies
+  food/hk-breakfast.jpg — "Typical breakfast of Cha Chaan Teng with Hong Kong style Milk Tea.JPG" — The original uploader was Rseric at English Wikipedia. — CC BY-SA 2.5
+  food/hk-milktea.jpg — "蘭芳園‘絲襪奶茶’.jpg" — 唐787 — CC BY-SA 4.0
+  food/hk-eggtart.jpg — "Egg Tarts with Puff Pastry.jpg" — See-ming Lee — CC BY 2.0
+  food/hk-wonton.jpg — "HK SW 上環 Sheung Wan 皇后大道中 303 Queen's Road Central 權記雲吞麵 Wonton noodle soup shop June 2020 SS2 10.jpg" — Gadium irggvbobjv — CC BY-SA 4.0
+  food/hk-roastgoose.jpg — "Roasted goose.jpg" — Romi — CC0

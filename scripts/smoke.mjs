@@ -188,13 +188,19 @@ async function testMount(b) {
   assert((await b.evalJs("[...document.querySelectorAll('#journeys button')].map(x => x.textContent).join('|')")) === "China|Japan|Europe", "destinations: China, Japan, Europe tabs");
   assert((await b.evalJs("[...document.querySelectorAll('#panel-switch button')].map(x => x.textContent).join('|')")) === "Itinerary|Budget|About", "panels: Itinerary, Budget, About buttons");
   assert((await b.evalJs("document.getElementById('site-logo').getAttribute('src')")) === "img/uebsite-logo-en.png", "header: English UEB-SITE logo");
-  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("On-ground budget"), "header: budget pill is labelled");
-  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$2,246"), "china: budget pill shows USD total");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("Total trip"), "header: budget pill is labelled with the all-in trip total");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("Standard"), "china: budget pill names the active tier");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$1,468"), "china: budget pill shows the standard all-in USD total");
   assert(await b.evalJs("document.querySelectorAll('.vi').length === 0"), "language: English mode shows one language");
   assert((await count(b, ".leaflet-marker-icon .stop")) === 5, "china: 5 markers");
   assert((await count(b, ".leaflet-control-layers")) === 0, "map: floating layer switcher removed");
-  assert((await count(b, ".legend .sw:not(.dashed)")) === 3, "china: legend lists 3 transport families");
-  assert((await count(b, ".legend .leg-row")) === 4, "china: legend adds the day-trip row");
+  const chinaLegend = await b.evalJs("document.querySelector('.legend')?.textContent || ''");
+  assert((await count(b, ".legend .sw:not(.dashed)")) === 1, "china: legend has one solid base row");
+  assert((await count(b, ".legend .leg-row")) === 4, "china: legend lists mandatory base, mandatory trip, optional and visa rows");
+  assert(chinaLegend.includes("Mandatory base") && chinaLegend.includes("Optional day trip") && chinaLegend.includes("Optional + visa · Hong Kong"), "china: legend names status instead of transport type");
+  assert(!chinaLegend.includes("High-speed rail") && !chinaLegend.includes("Metro") && !chinaLegend.includes("Cross-border"), "china: transport types are removed from the legend");
+  assert((await count(b, ".leaflet-marker-icon .stop.base.mandatory")) === 1 && (await count(b, ".leaflet-marker-icon .stop.trip.mandatory")) === 1, "china: Guangzhou and Shenzhen are mandatory markers");
+  assert((await count(b, ".leaflet-marker-icon .stop.trip.optional")) === 2 && (await count(b, ".leaflet-marker-icon .stop.trip.visa")) === 1, "china: two optional markers and one visa-required Hong Kong marker");
 
   await b.navigate("/?trip=japan");
   assert(await b.waitFor("document.title === 'Hokuriku 2'", 8000), "japan: title is Hokuriku 2");
@@ -231,8 +237,9 @@ async function testLegs(b) {
   const chinaPaths = await count(b, "path.leaflet-interactive");
   assert(chinaPaths === 4, `china: 4 day-trip paths (got ${chinaPaths})`);
   const chinaStrokes = await b.evalJs("[...new Set([...document.querySelectorAll('path.leaflet-interactive')].map(p => p.getAttribute('stroke')))]");
-  const chinaColours = ["#d6336c", "#7048e8", "#1c7ed6", "#0c8599", "#2f9e44"];
-  assert(chinaStrokes.every((c) => chinaColours.includes(c)), `china: every path uses a journey colour (${chinaStrokes.join(",")})`);
+  const chinaColours = ["#e8590c", "#2f9e44", "#c2255c"];
+  assert(chinaStrokes.every((c) => chinaColours.includes(c)), `china: every path uses a status colour (${chinaStrokes.join(",")})`);
+  assert(chinaStrokes.includes("#e8590c") && chinaStrokes.includes("#2f9e44") && chinaStrokes.includes("#c2255c"), "china: mandatory, optional and visa routes have distinct colours");
 
   await b.navigate("/?trip=japan");
   await b.sleep(1500);
@@ -316,7 +323,7 @@ async function testToggle(b) {
   assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "toggle: clicking china switches the map");
   assert((await b.evalJs("location.search")) === "?trip=china", "toggle: url mirrors the journey");
   assert((await count(b, ".leaflet-marker-icon .stop")) === 5, "toggle: china markers after switch");
-  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$2,246"), "toggle: budget pill follows the journey");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$1,468"), "toggle: budget pill follows the journey");
 
   for (const id of ["japan", "china", "japan"]) {
     await b.evalJs(`document.querySelector("#journeys button[data-journey='${id}']").click()`);
@@ -345,8 +352,8 @@ async function testToggle(b) {
   await b.evalJs("document.querySelector(\"#journeys button[data-journey='china']\").click()");
   await b.sleep(4000);
   const pathsAfter = await count(b, "path.leaflet-interactive");
-  const greensAfter = await b.evalJs("[...document.querySelectorAll('path.leaflet-interactive')].filter(p => p.getAttribute('stroke') === '#2f9e44').length");
-  assert(pathsAfter === 4 && greensAfter === 0, `switch during slow route lookups keeps china's lines (paths ${pathsAfter}, japan-green ${greensAfter})`);
+  const strokesAfter = await b.evalJs("[...new Set([...document.querySelectorAll('path.leaflet-interactive')].map(p => p.getAttribute('stroke')))]");
+  assert(pathsAfter === 4 && strokesAfter.every((c) => ["#e8590c", "#2f9e44", "#c2255c"].includes(c)), `switch during slow route lookups keeps china's lines (paths ${pathsAfter}, colours ${strokesAfter.join(",")})`);
   await b.clearInitScripts();
 
   await b.navigate("/?trip=italy");
@@ -356,9 +363,186 @@ async function testToggle(b) {
   await click(b, "#journeys button[data-journey='china']");
   assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "toggle with panel open: switches journey");
   assert((await b.evalJs("document.getElementById('panel').classList.contains('open')")) === true, "toggle with panel open: keeps panel open");
-  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$2,246'", 4000), "toggle with panel open: refreshes budget for China");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$1,468'", 4000), "toggle with panel open: refreshes budget for China");
   assert((await b.evalJs("document.querySelector('.day-card, .budget-day-table tbody')?.textContent || ''")).length > 0, "toggle with panel open: content is re-rendered");
   assert(b.exceptions.length === 0, `no page exceptions while toggling (${b.exceptions.join(" | ")})`);
+}
+
+async function testChina(b) {
+  const resetChina = () => b.evalJs(`(() => {
+    for (const k of ['tripmap_tier:china','tripmap_optional:china:budget','tripmap_optional:china:standard','tripmap_optional:china:premium']) localStorage.removeItem(k);
+  })()`);
+  const optState = async () => JSON.parse(await b.evalJs("JSON.stringify(Object.fromEntries([...document.querySelectorAll('input[data-opt]')].map(i => [i.dataset.opt, i.checked])))"));
+
+  await b.navigate("/?trip=china");
+  await resetChina();
+  await b.navigate("/?trip=china");
+  assert(await b.waitFor("document.title === 'Guangzhou 2'", 8000), "china deep dive: mounted");
+
+  // Guangzhou popup: 10 photos, hotel, food with average budgets and photos, activities.
+  await openMarker(b, 0);
+  const gzPop = await b.evalJs("document.querySelector('.leaflet-popup .pop')?.textContent || ''");
+  const gzPhotos = await count(b, ".leaflet-popup .trk img");
+  assert(gzPhotos === 10, `china: Guangzhou has 10 photos in the pool (got ${gzPhotos})`);
+  assert((await b.evalJs("document.querySelector('.leaflet-popup .ct')?.textContent")) === "1/10", "china: Guangzhou carousel starts at 1/10");
+  assert(await b.waitFor("[...document.querySelectorAll('.leaflet-popup .trk img')].every(i => i.complete && i.naturalWidth > 0)", 12000), "china: all 10 Guangzhou photos decode");
+  assert(gzPop.includes("Mandatory") && gzPop.includes("Atour Hotel"), "china: Guangzhou popup marks it mandatory and names Atour");
+  assert(gzPop.includes("Executive") && gzPop.includes("avg $18 / person"), "china: Guangzhou popup shows the tier room and Dao Tao Ju average budget");
+  assert((await count(b, ".leaflet-popup .food-item")) === 3, "china: Guangzhou lists 3 delicacy and restaurant suggestions");
+  assert((await count(b, ".leaflet-popup .food-item img")) === 3, "china: every Guangzhou delicacy has a picture");
+  assert(gzPop.includes("Dao Tao Ju") && gzPop.includes("Yin Ji Chang Fen") && gzPop.includes("Bing Sheng"), "china: Guangzhou names all three restaurants");
+  assert((await count(b, ".leaflet-popup .act-item")) === 9, "china: Guangzhou lists activity options");
+  assert(gzPop.includes("Mall") && gzPop.includes("Technology") && gzPop.includes("Excursion"), "china: activities cover mall, technology and excursion categories");
+  await click(b, ".leaflet-popup .nx");
+  assert(await b.waitFor("document.querySelector('.leaflet-popup .ct')?.textContent === '2/10'", 4000), "china: Guangzhou carousel advances to 2/10");
+  await click(b, ".leaflet-popup-close-button");
+  assert(await b.waitFor("!document.querySelector('.leaflet-popup')", 4000), "china: Guangzhou popup closes");
+
+  // Hong Kong: optional, visa note, rose marker, no transport type.
+  await click(b, '.leaflet-marker-icon[title="Hong Kong"]');
+  assert(await b.waitFor("!!document.querySelector('.leaflet-popup .pop[data-key=\"Hong Kong\"]')", 5000), "china: Hong Kong popup opens");
+  const hkPop = await b.evalJs("document.querySelector('.leaflet-popup .pop')?.textContent || ''");
+  assert(hkPop.includes("Optional · visa required"), "china: Hong Kong popup is marked optional with visa required");
+  assert(hkPop.includes("HK$330") && hkPop.includes("about 4 weeks"), "china: Hong Kong popup explains the visa fee and lead time");
+  assert(hkPop.includes("$189") && hkPop.includes("HK$330 visa"), "china: Hong Kong stop budget includes the visa fee at the standard tier");
+  assert((await count(b, ".leaflet-popup .pop-sec.visa-note")) === 1, "china: Hong Kong has a dedicated visa note");
+  assert((await count(b, ".leaflet-popup .food-item")) === 5 && (await count(b, ".leaflet-popup .act-item")) === 9, "china: Hong Kong lists 5 restaurants and 9 activities");
+  assert(hkPop.includes("Australian Dairy Company") && hkPop.includes("Lan Fong Yuen") && hkPop.includes("Kam's Roast Goose"), "china: Hong Kong names its restaurant suggestions");
+  assert(hkPop.includes("Hong Kong Disneyland") && hkPop.includes("Ocean Park") && hkPop.includes("HK$"), "china: Hong Kong activities show family options and prices");
+  assert(!/High-speed|Cross-border HSR|Type/i.test(hkPop), "china: Hong Kong popup omits transport type");
+  await click(b, ".leaflet-popup-close-button");
+  assert(await b.waitFor("!document.querySelector('.leaflet-popup')", 4000), "china: Hong Kong popup closes");
+
+  // Leg tooltip and card no longer show a transport type.
+  await b.evalJs("document.querySelector('path.leaflet-interactive').dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
+  assert(await b.waitFor("!!document.querySelector('.leaflet-tooltip.leg')", 4000), "china: leg tooltip opens");
+  const legTip = await b.evalJs("document.querySelector('.leaflet-tooltip.leg')?.textContent || ''");
+  assert(legTip.includes("Guangzhou → Foshan & Shunde") && legTip.includes("each way"), "china: leg tooltip shows route, time and cost");
+  assert(!legTip.includes("Metro") && !legTip.includes("High-speed"), "china: leg tooltip omits transport type");
+  await click(b, "path.leaflet-interactive", 0);
+  assert(await b.waitFor("!!document.querySelector('.leaflet-popup .pop[data-kind=\"leg\"]')", 4000), "china: leg popup opens");
+  const legPop = await b.evalJs("document.querySelector('.leaflet-popup .pop[data-kind=\"leg\"]')?.textContent || ''");
+  assert(legPop.includes("Guangzhou → Foshan & Shunde") && legPop.includes("each way") && legPop.includes("return (estimate)"), "china: leg popup shows route, time and cost");
+  assert(!legPop.includes("Type") && !legPop.includes("Metro"), "china: leg popup has no transport type row");
+  await click(b, ".leaflet-popup-close-button");
+  assert(await b.waitFor("!document.querySelector('.leaflet-popup')", 4000), "china: leg popup closes");
+
+  // Itinerary: mandatory first, optional group, food/activities on every card.
+  await click(b, "#view-itin");
+  assert(await b.waitFor("document.getElementById('panel-title').textContent === 'Itinerary'", 4000), "china: itinerary panel opens");
+  assert((await count(b, "#panel-body .day-card")) === 5, "china: itinerary has 5 cards");
+  assert((await count(b, "#panel-body .day-card.base.mandatory")) === 1 && (await count(b, "#panel-body .day-card.trip.mandatory")) === 1, "china: itinerary marks Guangzhou and Shenzhen as mandatory");
+  assert((await count(b, "#panel-body .day-card.trip.optional")) === 2 && (await count(b, "#panel-body .day-card.trip.visa")) === 1, "china: itinerary marks three optional trips and Hong Kong as visa");
+  const itin = await b.evalJs("document.getElementById('panel-body').textContent");
+  assert(itin.includes("Optional day trips") && itin.includes("Standard") && itin.includes("Atour Hotel"), "china: itinerary explains optional trips, tier and Atour stay");
+  assert(itin.includes("Dao Tao Ju") && itin.includes("Huaqiangbei electronics market") && itin.includes("Baker & Spice"), "china: itinerary cards carry food and activity suggestions");
+  assert((await count(b, '#panel-body .day-card[data-stop="Hong Kong"] .food-item')) === 5 && (await count(b, '#panel-body .day-card[data-stop="Hong Kong"] .act-item')) === 9, "china: Hong Kong itinerary card carries its restaurants and activities");
+  assert((await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Hong Kong\"]')?.textContent || ''")).includes("Optional day trip · visa required"), "china: Hong Kong itinerary card says optional and visa required");
+  assert((await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Shenzhen\"] .day-num')?.textContent || ''")).includes("Mandatory day trip"), "china: Shenzhen itinerary card says mandatory day trip");
+  await click(b, "#panel-close");
+
+  // Budget tiers and optional toggles.
+  await click(b, "#view-budget");
+  assert(await b.waitFor("document.getElementById('panel-title').textContent === 'Budget'", 4000), "china: budget panel opens");
+  assert((await count(b, ".tier-btn")) === 3, "china budget: three tier buttons");
+  assert((await b.evalJs("document.querySelector('.tier-btn[data-tier=\"standard\"]').getAttribute('aria-pressed')")) === "true", "china budget: standard tier is selected by default");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$1,468'", 4000), "china budget: standard total is $1,468");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "Standard tier · per person · USD", "china budget: kicker names the tier");
+  assert((await b.evalJs("document.querySelector('.budget-hero').textContent")) === "Total trip · Standard · per person$1,468All-in estimate for 6 nights, including Atour stay, day-trip travel and visa fees when Hong Kong is included.", "china budget: hero explains the all-in standard estimate");
+  const miniStd = await b.evalJs("document.querySelector('.budget-mini').textContent");
+  assert((await count(b, ".budget-mini .mini-card")) === 4 && miniStd.includes("$958") && miniStd.includes("$458") && miniStd.includes("$52") && miniStd.includes("$0"), "china budget: standard breakdown shows on-ground, Atour, transport and visa");
+  assert((await b.evalJs("document.querySelector('.tier-brief').textContent")).includes("Executive king or twin room"), "china budget: tier brief names the Atour room");
+  let st = await optState();
+  assert(st["Foshan & Shunde"] === true && st["Zhaoqing"] === true && st["Hong Kong"] === false, "china budget: standard suggests Shunde and Zhaoqing, leaves Hong Kong off");
+  const optStd = await b.evalJs("document.querySelector('.opt-list').textContent");
+  assert(optStd.includes("$70") && optStd.includes("$87") && optStd.includes("$290"), "china budget: optional prices include on-ground, return travel and visa");
+  assert((await count(b, ".budget-day-table tbody tr.excluded")) === 1, "china budget: Hong Kong is excluded from the standard plan");
+  const exRow = await b.evalJs("document.querySelector('.budget-day-table tbody tr.excluded')?.textContent || ''");
+  assert(exRow.includes("Not included") && exRow.includes("$290") && exRow.includes("return travel + visa"), "china budget: excluded row is labelled with its all-in add-on cost");
+
+  // Budget tier.
+  await click(b, ".tier-btn[data-tier='budget']");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$896'", 4000), "china budget: budget tier total is $896");
+  assert(await b.waitFor("document.getElementById('total-pill').textContent.includes('$896')", 3000), "china budget: header pill follows the budget tier");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "Budget tier · per person · USD", "china budget: kicker follows the budget tier");
+  st = await optState();
+  assert(st["Foshan & Shunde"] === true && st["Zhaoqing"] === false && st["Hong Kong"] === false, "china budget: budget tier suggests only Shunde and skips Hong Kong");
+  const optBudget = await b.evalJs("document.querySelector('.opt-list').textContent");
+  assert(optBudget.includes("$41") && optBudget.includes("$53") && optBudget.includes("$193"), "china budget: budget-tier optional prices match the add-on totals");
+  assert((await b.evalJs("document.querySelector('.budget-hero').textContent")).includes("Atour"), "china budget: budget hero still names Atour");
+  assert((await count(b, ".budget-day-table tbody tr.excluded")) === 2, "china budget: two optional trips are excluded at budget tier");
+  await click(b, 'input[data-opt="Zhaoqing"]');
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$949'", 4000), "china budget: adding Zhaoqing at budget tier recalculates to $949");
+  assert(await b.waitFor("document.getElementById('total-pill').textContent.includes('$949')", 3000), "china budget: header pill recalculates when an optional trip is added");
+  assert((await optState())["Zhaoqing"] === true, "china budget: Zhaoqing checkbox stays checked after re-render");
+  await click(b, 'input[data-opt="Zhaoqing"]');
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$896'", 4000), "china budget: removing Zhaoqing returns to $896");
+
+  // Standard + Hong Kong add-on.
+  await click(b, ".tier-btn[data-tier='standard']");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$1,468'", 4000), "china budget: switching back to standard gives $1,468");
+  await click(b, 'input[data-opt="Hong Kong"]');
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$1,758'", 4000), "china budget: adding Hong Kong at standard tier recalculates to $1,758");
+  assert(await b.waitFor("document.getElementById('total-pill').textContent.includes('$1,758')", 3000), "china budget: header pill includes the Hong Kong add-on");
+  assert((await count(b, ".budget-day-table tbody tr.excluded")) === 0, "china budget: Hong Kong row joins the plan when added");
+  assert((await optState())["Hong Kong"] === true, "china budget: Hong Kong checkbox stays checked");
+
+  // Premium tier.
+  await click(b, ".tier-btn[data-tier='premium']");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$2,800'", 4000), "china budget: premium tier total is $2,800");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "Premium tier · per person · USD", "china budget: kicker follows the premium tier");
+  st = await optState();
+  assert(st["Foshan & Shunde"] === true && st["Zhaoqing"] === true && st["Hong Kong"] === true, "china budget: premium recommends all three optional trips");
+  assert((await count(b, ".budget-mini .mini-card.visa")) === 1 && (await b.evalJs("document.querySelector('.budget-mini').textContent")).includes("$42"), "china budget: premium breakdown shows the $42 visa fee");
+  assert((await b.evalJs("document.querySelector('.budget-day-table tfoot').textContent")).includes("$2,800"), "china budget: table total matches the premium total");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$2,800"), "china budget: header pill follows the premium tier");
+
+  // Itinerary suggestions follow the active tier.
+  await click(b, "#panel-close");
+  await click(b, "#view-itin");
+  assert(await b.waitFor("document.getElementById('panel-title').textContent === 'Itinerary'", 4000), "china itinerary: reopens after changing tier");
+  assert((await count(b, '#panel-body .day-card[data-stop="Guangzhou"] .food-item.fit')) === 2 && (await count(b, '#panel-body .day-card[data-stop="Guangzhou"] .act-item.fit')) === 7, "china itinerary: Guangzhou suggestions follow the premium tier");
+  assert((await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Guangzhou\"]').textContent")).includes("For Premium") && (await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Guangzhou\"]').textContent")).includes("$1,262"), "china itinerary: premium fit labels and on-ground cost are shown");
+  await click(b, "#panel-close");
+  await click(b, "#view-budget");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$2,800'", 4000), "china budget: premium stays selected after visiting the itinerary");
+
+  // Back to standard without Hong Kong, then VI.
+  await click(b, ".tier-btn[data-tier='standard']");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$1,758'", 4000), "china budget: standard tier remembers the Hong Kong add-on");
+  await click(b, 'input[data-opt="Hong Kong"]');
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$1,468'", 4000), "china budget: removing Hong Kong returns to $1,468");
+  await click(b, "#lang-vi");
+  assert(await b.waitFor("document.documentElement.lang === 'vi' && document.querySelector('.budget-total')?.textContent === '38.615.440 ₫'", 5000), "china budget: Vietnamese shows the standard total in VND");
+  assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "Gói Tiêu chuẩn · mỗi người · VND", "china budget: Vietnamese kicker names the tier");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("38.615.440 ₫"), "china budget: Vietnamese header pill shows VND");
+  assert((await b.evalJs("document.getElementById('panel-body').textContent")).includes("Chuyến đi trong ngày tùy chọn"), "china budget: optional block is translated");
+  st = await optState();
+  assert(st["Foshan & Shunde"] === true && st["Zhaoqing"] === true && st["Hong Kong"] === false, "china budget: optional choices survive the language switch");
+  await click(b, "#lang-en");
+  assert(await b.waitFor("document.documentElement.lang === 'en' && document.querySelector('.budget-total')?.textContent === '$1,468'", 5000), "china budget: switching back to English restores the USD total");
+  await click(b, "#panel-close");
+
+  // About: appeal, high-speed rail, 10-photo carousel.
+  await click(b, "#view-about");
+  assert(await b.waitFor("document.getElementById('panel-title').textContent === 'About this trip'", 4000), "china about: panel opens");
+  assert((await count(b, ".about-car .trk img")) === 10, "china about: gallery uses 10 photos");
+  assert(await b.waitFor("[...document.querySelectorAll('.about-car .trk img')].every(i => i.complete && i.naturalWidth > 0)", 12000), "china about: all 10 gallery photos decode");
+  assert((await b.evalJs("document.querySelector('.about-car .ct')?.textContent")) === "1/10", "china about: gallery starts at 1/10");
+  await click(b, ".about-car .nx");
+  assert(await b.waitFor("document.querySelector('.about-car .ct')?.textContent === '2/10'", 4000), "china about: gallery advances to 2/10");
+  const about = await b.evalJs("document.getElementById('panel-body').textContent");
+  assert(about.includes("What makes it appealing to visit") && about.includes("UNESCO City of Gastronomy") && about.includes("harbour skyline"), "china about: explains what makes each place appealing");
+  assert((await count(b, ".appeal-list li")) === 5, "china about: appeal list covers all five places");
+  assert((await count(b, ".about-fact")) === 4 && about.includes("Guangzhou · Shenzhen") && about.includes("Foshan & Shunde · Zhaoqing · Hong Kong"), "china about: facts split mandatory and optional places");
+  assert(about.includes("50,000+ km") && about.includes("350 km/h") && about.includes("~35 min") && about.includes("~48 min"), "china about: high-speed rail stats cover network, speed and two day-trip routes");
+  assert(about.includes("12306") && about.includes("60–90 minutes") && about.includes("second class"), "china about: explains booking, border timing and classes");
+  assert((await count(b, ".rail-card .rail-stat")) === 4, "china about: four rail stat cards");
+  assert((await count(b, ".timeline li")) === 5, "china about: route timeline lists all five places");
+  assert(about.includes("HK$330") && about.includes("visa"), "china about: notes the Hong Kong visa fee");
+  await b.evalJs("document.querySelector('.about-card.rail-card').scrollIntoView()");
+  await click(b, "#panel-close");
+  assert(b.exceptions.length === 0, `no page exceptions in China deep dive (${b.exceptions.join(" | ")})`);
 }
 
 async function testItaly(b) {
@@ -381,20 +565,26 @@ async function testItaly(b) {
 
 async function testColours(b) {
   const familyColours = ["#d6336c", "#7048e8", "#1c7ed6", "#0c8599", "#2f9e44"];
+  const statusColours = ["#e8590c", "#2f9e44", "#c2255c"];
   const strokes = async () =>
     b.evalJs("[...new Set([...document.querySelectorAll('path.leaflet-interactive')].map(p => p.getAttribute('stroke')))]");
 
   await b.navigate("/?trip=china");
   await b.sleep(1800);
   const china = await strokes();
-  assert(china.every((c) => familyColours.includes(c)), `china: strokes come from the shared palette (${china.join(",")})`);
+  assert(china.every((c) => statusColours.includes(c)), `china: strokes come from the status palette (${china.join(",")})`);
+  assert(!china.includes("#d6336c"), "china: high-speed red is gone because transport type is no longer an indicator");
+  assert(china.includes("#c2255c"), "china: Hong Kong uses its own visa-required colour");
 
   await b.navigate("/?trip=italy");
   await b.sleep(1800);
   const italy = await strokes();
   assert(italy.every((c) => familyColours.includes(c)), `italy: strokes come from the shared palette (${italy.join(",")})`);
-  assert(china.includes("#d6336c") && italy.includes("#d6336c"), "high-speed is the same red in china and italy");
   assert(italy.length <= 5, `italy: five families at most (${italy.length})`);
+  await b.navigate("/?trip=japan");
+  await b.sleep(1200);
+  const japan = await strokes();
+  assert(japan.every((c) => familyColours.includes(c)), `japan: strokes still use the transport palette (${japan.join(",")})`);
 }
 
 async function testBilingual(b) {
@@ -471,7 +661,7 @@ async function testRegressions(b) {
   assert((await count(b, ".leaflet-tile-pane .leaflet-layer")) === 1, "map: one base tile layer");
 
   // Unreachable photos degrade to the existing empty state.
-  await b.blockUrls(["*Special:FilePath*"]);
+  await b.blockUrls(["*img/china/*"]);
   await b.navigate("/?trip=china");
   await b.sleep(1200);
   await openMarker(b, 0);
@@ -479,7 +669,7 @@ async function testRegressions(b) {
   assert(degraded, "china: blocked photos fall back to 'No picture yet'");
   const degradedText = await b.evalJs("document.querySelector('.leaflet-popup .none')?.textContent || ''");
   assert(degradedText.includes("No picture yet"), "china: fallback text is the localised empty state");
-  const brokenImgs = await count(b, ".leaflet-popup img");
+  const brokenImgs = await count(b, ".leaflet-popup .trk img");
   assert(brokenImgs === 0, `china: failed images are removed from the carousel (${brokenImgs} left)`);
   await b.evalJs("document.querySelector('path.leaflet-interactive')?.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))");
   await b.sleep(600);
@@ -513,6 +703,7 @@ async function main() {
     await testLegs(b);
     await testPanels(b);
     await testToggle(b);
+    await testChina(b);
     await testItaly(b);
     await testColours(b);
     await testBilingual(b);
