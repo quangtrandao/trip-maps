@@ -70,7 +70,9 @@ for (const key of [
   "rowBaseInc", "rowTripInc", "rowTripIncVisa",
   "optionalBlockTitle", "optionalBlockHint", "includedPlan", "notIncluded", "foodTitle",
   "activitiesTitle", "avgPP", "forTier", "free", "tourismAppeal", "highSpeedRail",
-  "factMandatory", "factOptional", "noteTier", "noteAtour", "noteVisa",
+  "factMandatory", "factOptional", "noteTier", "noteFamily", "noteAtour", "noteVisa",
+  "perAdult", "onGroundAdults", "stayOneRoom", "infantExtras", "travelAdults", "visaFeesPeople",
+  "airfare", "airfareRow", "airfareRowDetail", "byPlaceAirfare",
   "catSightseeing", "catCulture", "catMall", "catTechnology", "catExcursion", "catNature", "catFamily", "catNightlife", "catFood",
 ]) {
   if (!UI?.[key]?.en || !UI?.[key]?.vi) fail(`UI.${key}: needs en and vi strings`);
@@ -205,6 +207,28 @@ for (const [id, j] of Object.entries(JOURNEYS || {})) {
     if ("hideMode" in j && typeof j.hideMode !== "boolean") fail(`${at}.hideMode: must be true or false`);
     if (!isObj(j.statusColors)) fail(`${at}.statusColors: required for a tiered journey`);
     else for (const k of ["mandatory", "optional", "visa"]) if (!isHex(j.statusColors[k])) fail(`${at}.statusColors.${k}: must be a hex colour`);
+    if (!isObj(j.party)) fail(`${at}.party: required for a tiered journey`);
+    else {
+      const p = j.party;
+      for (const k of ["adults", "children", "infants"]) if (!Number.isInteger(p[k]) || p[k] < 0) fail(`${at}.party.${k}: must be an integer >= 0`);
+      if ((p.adults || 0) + (p.children || 0) + (p.infants || 0) < 1) fail(`${at}.party: at least one traveler is required`);
+      for (const k of ["label", "labelVi", "short", "shortVi", "pill", "pillVi"]) if (typeof p[k] !== "string" || !p[k]) fail(`${at}.party.${k}: must be a non-empty string`);
+      if (!isObj(p.infantDaily)) fail(`${at}.party.infantDaily: must be an object`);
+      else for (const id of tids) if (!isNum(p.infantDaily[id]) || p.infantDaily[id] < 0) fail(`${at}.party.infantDaily.${id}: must be a number >= 0`);
+    }
+    if (!isObj(j.airfare)) fail(`${at}.airfare: required for a tiered journey`);
+    else {
+      const a = j.airfare;
+      for (const k of ["route", "routeVi", "dates", "datesVi", "note", "noteVi"]) if (typeof a[k] !== "string" || !a[k]) fail(`${at}.airfare.${k}: must be a non-empty string`);
+      if (!isNum(a.infantRate) || a.infantRate < 0 || a.infantRate > 1) fail(`${at}.airfare.infantRate: must be a number between 0 and 1`);
+      if (!isObj(a.tiers)) fail(`${at}.airfare.tiers: must be an object`);
+      else for (const id of tids) {
+        const t = a.tiers[id];
+        if (!isObj(t)) { fail(`${at}.airfare.tiers.${id}: missing`); continue; }
+        if (!isNum(t.adult) || t.adult <= 0) fail(`${at}.airfare.tiers.${id}.adult: must be a number > 0`);
+        for (const k of ["label", "labelVi"]) if (typeof t[k] !== "string" || !t[k]) fail(`${at}.airfare.tiers.${id}.${k}: must be a non-empty string`);
+      }
+    }
   }
 
   const cities = new Set();

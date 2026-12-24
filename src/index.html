@@ -236,6 +236,10 @@ body.panel-open #bar{z-index:1400}
 .day-num.trip.mandatory{color:var(--orange-dark);background:var(--orange-soft)}
 .day-num.trip.optional{color:var(--green-dark);background:var(--green-soft)}
 .day-num.trip.visa{color:#a61e4d;background:#fde8ec}
+.trip-context{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.trip-context .badge{font-size:9.5px;padding:4px 9px}
+.budget-day-table tr.air-row td{background:#fffaf4;font-weight:600}
+.budget-day-table tr.air-row td:first-child{font-weight:700}
 .tier-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f1ece4;border:1px solid #e7dfd4;border-radius:14px;padding:4px;margin:0 0 10px}
 .tier-btn{border:0;background:transparent;border-radius:10px;padding:9px 4px;font:600 12px var(--font-ui);color:var(--ink);cursor:pointer;min-height:40px;transition:background .16s ease,color .16s ease,transform .16s ease}
 .tier-btn:hover{background:rgba(255,255,255,.7)}
@@ -513,21 +517,31 @@ const UI={
  goodToKnow:{en:"Good to know",vi:"Cần biết"},
  tierSwitch:{en:"Budget tier",vi:"Gói ngân sách"},
  planLabel:{en:"{tier} plan",vi:"Gói {tier}"},
- rowBaseInc:{en:"hotel + on-ground",vi:"khách sạn + chi tiêu"},
- rowTripInc:{en:"on-ground + return travel",vi:"chi tiêu + đi lại khứ hồi"},
- rowTripIncVisa:{en:"on-ground + return travel + visa",vi:"chi tiêu + đi lại khứ hồi + visa"},
- tierKicker:{en:"{tier} tier · per person · {cur}",vi:"Gói {tier} · mỗi người · {cur}"},
+ perAdult:{en:"per adult",vi:"mỗi người lớn"},
+ rowBaseInc:{en:"{adults} adults on-ground + 1 room + infant extras",vi:"{adults} người lớn chi tiêu + 1 phòng + phụ phí em bé"},
+ rowTripInc:{en:"{adults} adults: on-ground + return travel",vi:"{adults} người lớn: chi tiêu + đi lại khứ hồi"},
+ rowTripIncVisa:{en:"{adults} adults: on-ground + return travel + visas for {travelers}",vi:"{adults} người lớn: chi tiêu + đi lại khứ hồi + visa cho {travelers} người"},
+ tierKicker:{en:"{tier} tier · {party} · {cur}",vi:"Gói {tier} · {party} · {cur}"},
  totalTrip:{en:"Total trip",vi:"Tổng chi phí"},
  totalTripEstimate:{en:"Total trip cost",vi:"Tổng chi phí chuyến đi"},
- allInHero:{en:"All-in estimate for {nights}, including Atour stay, day-trip travel and visa fees when Hong Kong is included.",vi:"Ước tính trọn gói cho {nights}, gồm khách sạn Atour, đi lại trong ngày và lệ phí visa khi chọn Hồng Kông."},
+ allInHero:{en:"All-in estimate for {party} over {nights}, including Hanoi ↔ Guangzhou airfare, Atour room, day trips and visa fees when Hong Kong is added.",vi:"Ước tính trọn gói cho {party} trong {nights}, gồm vé máy bay Hà Nội ↔ Quảng Châu, khách sạn Atour, đi lại trong ngày và lệ phí visa khi chọn Hồng Kông."},
  onGround:{en:"On-ground",vi:"Chi tiêu tại điểm"},
+ onGroundAdults:{en:"On-ground ({adults} adults)",vi:"Chi tiêu ({adults} người lớn)"},
+ stayOneRoom:{en:"Atour · 1 room",vi:"Atour · 1 phòng"},
+ infantExtras:{en:"Infant extras ({days} days)",vi:"Phụ phí em bé ({days} ngày)"},
+ travelAdults:{en:"Day-trip travel ({adults} adults)",vi:"Đi lại trong ngày ({adults} người lớn)"},
  visaFees:{en:"Visa fees",vi:"Lệ phí visa"},
+ visaFeesPeople:{en:"Visa fees ({travelers} travelers)",vi:"Lệ phí visa ({travelers} người)"},
+ airfare:{en:"Airfare",vi:"Vé máy bay"},
+ airfareRow:{en:"Airfare · Hanoi (HAN) ↔ Guangzhou (CAN)",vi:"Vé máy bay · Hà Nội (HAN) ↔ Quảng Châu (CAN)"},
+ airfareRowDetail:{en:"{dates} · {adults} adults + lap infant · {fare}",vi:"{dates} · {adults} người lớn + em bé nằm · {fare}"},
+ byPlaceAirfare:{en:"By place and airfare",vi:"Theo điểm đến và vé máy bay"},
  optionalBlockTitle:{en:"Optional day trips",vi:"Chuyến đi trong ngày tùy chọn"},
- optionalBlockHint:{en:"Tap to add or remove. Mandatory Guangzhou and Shenzhen always stay in the plan.",vi:"Chạm để thêm hoặc bỏ. Quảng Châu và Thâm Quyến bắt buộc luôn có trong kế hoạch."},
+ optionalBlockHint:{en:"Prices are the all-in add-on for 2 adults + 1 infant. Tap to add or remove; mandatory Guangzhou and Shenzhen always stay in the plan.",vi:"Giá là khoản cộng thêm trọn gói cho 2 người lớn + 1 em bé. Chạm để thêm hoặc bỏ; Quảng Châu và Thâm Quyến bắt buộc luôn có trong kế hoạch."},
  includedPlan:{en:"Included in this plan",vi:"Có trong kế hoạch"},
  notIncluded:{en:"Not included",vi:"Không gồm"},
- planLeadTier:{en:"{nights} in Guangzhou, {trips} available; {tier} plan selected.",vi:"{nights} tại Quảng Châu, {trips} có thể chọn; đang xem gói {tier}."},
- tierCostNote:{en:"Costs below use the {tier} tier. Change the tier in Budget to recalculate.",vi:"Chi phí bên dưới theo gói {tier}. Đổi gói trong Ngân sách để tính lại."},
+ planLeadTier:{en:"{nights} in Guangzhou, {trips} available; {tier} plan selected for {party}.",vi:"{nights} tại Quảng Châu, {trips} có thể chọn; đang xem gói {tier} cho {party}."},
+ tierCostNote:{en:"Place costs below are per adult for the {tier} tier. The Budget tab totals {party} including airfare.",vi:"Chi phí bên dưới là mỗi người lớn theo gói {tier}. Mục Ngân sách tính tổng cho {party}, đã gồm vé máy bay."},
  optionalTripsTitle:{en:"Optional day trips",vi:"Chuyến đi tùy chọn"},
  optionalTripsHint:{en:"Add or remove these in Budget.",vi:"Thêm hoặc bỏ trong mục Ngân sách."},
  foodTitle:{en:"Delicacies & restaurants",vi:"Món ngon & quán ăn"},
@@ -548,9 +562,10 @@ const UI={
  highSpeedRail:{en:"High-speed rail",vi:"Tàu cao tốc"},
  factMandatory:{en:"Mandatory",vi:"Bắt buộc"},
  factOptional:{en:"Optional",vi:"Tùy chọn"},
- noteTier:{en:"The total is an all-in estimate per person for the selected tier: on-ground spending, one Atour room for the whole stay, return day-trip rail or metro, and the Hong Kong visa fee when included.",vi:"Tổng chi phí là ước tính trọn gói mỗi người cho gói đang chọn: chi tiêu tại điểm, một phòng Atour cho cả kỳ nghỉ, vé tàu hoặc metro khứ hồi trong ngày và lệ phí visa Hồng Kông khi chọn."},
- noteAtour:{en:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun is the first-timer base: Wuyangcun metro is about 90 m away, Zhujiang New Town is one stop on Line 5, Canton Tower is one more stop after changing to Line 3, and old-town sights are a short ride away. Foreign passports are accepted.",vi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun là điểm dừng lý tưởng cho người mới: ga metro Wuyangcun cách khoảng 90 m, Châu Giang Tân Thành cách một ga tuyến 5, tháp Canton thêm một ga sau khi đổi sang tuyến 3, phố cổ chỉ cách một đoạn metro ngắn. Khách sạn nhận hộ chiếu nước ngoài."},
- noteVisa:{en:"Hong Kong needs a visa or entry permit for most foreign passports, including Vietnam. The HK$330 government fee is included only when Hong Kong is selected; allow about four weeks and check your nationality before booking.",vi:"Hồng Kông yêu cầu visa hoặc giấy phép nhập cảnh với hầu hết hộ chiếu nước ngoài, trong đó có Việt Nam. Lệ phí chính phủ 330 HK$ chỉ được cộng khi chọn Hồng Kông; nên nộp trước khoảng bốn tuần và kiểm tra quốc tịch trước khi đặt vé."},
+ noteTier:{en:"The total is an all-in estimate for 2 adults + 1 infant in the selected tier: Hanoi ↔ Guangzhou airfare (2 adult round trips plus a lap infant at 10%), on-ground costs for 2 adults, one Atour room, 7 days of infant supplies, return day-trip travel for 2 adults, and Hong Kong visas for all 3 travelers when included.",vi:"Tổng chi phí là ước tính trọn gói cho 2 người lớn + 1 em bé theo gói đang chọn: vé máy bay Hà Nội ↔ Quảng Châu (2 vé người lớn khứ hồi + em bé nằm chung ghế 10%), chi tiêu cho 2 người lớn, một phòng Atour, 7 ngày phụ phí em bé, đi lại khứ hồi trong ngày cho 2 người lớn và visa Hồng Kông cho cả 3 người khi chọn."},
+ noteFamily:{en:"Family assumptions: 2 adults share one Atour room with the 1-year-old. On China Railway, a child under 6 rides free without a separate seat, so day-trip tickets are counted for 2 adults only. Infant extras are estimated at CN¥{rate}/day × {days} days for diapers, formula, snacks and short taxis.",vi:"Giả định cho gia đình: 2 người lớn ở chung một phòng Atour với em bé 1 tuổi. Trên đường sắt Trung Quốc, trẻ dưới 6 tuổi đi miễn phí nếu không lấy ghế riêng, nên vé đi trong ngày chỉ tính cho 2 người lớn. Phụ phí em bé ước tính {rate} CN¥/ngày × {days} ngày cho tã, sữa, đồ ăn vặt và taxi ngắn."},
+ noteAtour:{en:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun is the first-timer base: Wuyangcun metro is about 90 m away, Zhujiang New Town is one stop on Line 5, Canton Tower is one more stop after changing to Line 3, and old-town sights are a short ride away. Foreign passports are accepted; request a crib when booking.",vi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun là điểm dừng lý tưởng cho người mới: ga metro Wuyangcun cách khoảng 90 m, Châu Giang Tân Thành cách một ga tuyến 5, tháp Canton thêm một ga sau khi đổi sang tuyến 3, phố cổ chỉ cách một đoạn metro ngắn. Khách sạn nhận hộ chiếu nước ngoài; nên xin nôi khi đặt phòng."},
+ noteVisa:{en:"Hong Kong needs a visa or entry permit for most foreign passports, including Vietnam. The HK$330 government fee is charged per traveler (3 visas: 2 adults + infant) and included only when Hong Kong is selected; allow about four weeks and check your nationality before booking. Mainland China entry documents (a visa, or visa-free eligibility for your passport) are not included; check the current rule for your nationality.",vi:"Hồng Kông yêu cầu visa hoặc giấy phép nhập cảnh với hầu hết hộ chiếu nước ngoài, trong đó có Việt Nam. Lệ phí chính phủ 330 HK$ tính theo từng người (3 visa: 2 người lớn + em bé) và chỉ được cộng khi chọn Hồng Kông; nên nộp trước khoảng bốn tuần và kiểm tra quốc tịch trước khi đặt vé. Giấy tờ nhập cảnh Trung Quốc đại lục (visa hoặc diện miễn visa theo hộ chiếu) chưa được tính; hãy kiểm tra quy định hiện hành theo quốc tịch của gia đình."},
  ratesTitle:{en:"Exchange rates",vi:"Tỷ giá"},
  ratesLine:{en:"Prices are estimates · rates {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫ · 1 HK$ = {hkd} ₫",vi:"Giá là ước tính · tỷ giá {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫ · 1 HK$ = {hkd} ₫"}
 };
@@ -559,7 +574,7 @@ const TILES={
 };
 const JOURNEYS={
 china:{
- title:"Guangzhou 2",titleVi:"Quảng Châu 2",sub:"",subVi:"",label:"China",labelVi:"Trung Quốc",
+ title:"Guangzhou 2",titleVi:"Quảng Châu 2",sub:"6 nights · 8–14 Apr 2027",subVi:"6 đêm · 8–14/4/2027",label:"China",labelVi:"Trung Quốc",
  notionUrl:"https://app.notion.com/p/PLACEHOLDER-GUANGZHOU2",
  currency:{code:"CNY",symbol:"CN¥",locale:"en-US"},
  map:{center:[22.9,113.6],zoom:8,fitInclude:"stops+trips"},
@@ -568,13 +583,22 @@ china:{
  hideMode:true,
  statusColors:{mandatory:"#e8590c",optional:"#2f9e44",visa:"#c2255c"},
  tiers:{
-  budget:{label:"Budget",labelVi:"Tiết kiệm",desc:"Mandatory Guangzhou and Shenzhen, plus a cheap food day in Shunde. Atour's entry room, metro and second-class rail, Dao Tao Ju dim sum, street food and free sights. Zhaoqing and Hong Kong stay off.",descVi:"Bắt buộc Quảng Châu và Thâm Quyến, cộng thêm một ngày ăn ngon giá rẻ ở Thuận Đức. Phòng phổ thông của Atour, đi metro và tàu hạng hai, điểm tâm Đào Đào Cư, ăn quán bình dân và tham quan miễn phí. Chưa gồm Triệu Khánh và Hồng Kông."},
-  standard:{label:"Standard",labelVi:"Tiêu chuẩn",desc:"The balanced plan: mandatory Guangzhou and Shenzhen, plus Shunde and Zhaoqing. Atour's executive room, first-class rail on day trips, Dao Tao Ju dim sum and one signature Cantonese dinner. Hong Kong stays off because of visa and cost.",descVi:"Phương án cân bằng: Quảng Châu và Thâm Quyến bắt buộc, thêm Thuận Đức và Triệu Khánh. Phòng Executive của Atour, tàu hạng nhất cho chuyến trong ngày, điểm tâm Đào Đào Cư và một bữa Quảng Đông đặc sản. Hồng Kông để ngoài vì visa và chi phí."},
-  premium:{label:"Premium",labelVi:"Cao cấp",desc:"All-in comfort: every day trip including Hong Kong (visa included), Atour's largest room, business-class rail, Chimelong or Ocean Park, and the best tables.",descVi:"Trọn vẹn, thoải mái: cả bốn chuyến trong ngày gồm Hồng Kông (đã tính visa), phòng lớn nhất của Atour, tàu hạng thương gia, Chimelong hoặc Ocean Park và những bàn ăn ngon nhất."}
+  budget:{label:"Budget",labelVi:"Tiết kiệm",desc:"Mandatory Guangzhou and Shenzhen, plus a cheap food day in Shunde. Atour's entry room, metro and second-class rail, Dao Tao Ju dim sum, street food and free sights. Economy saver flights. Zhaoqing and Hong Kong stay off.",descVi:"Bắt buộc Quảng Châu và Thâm Quyến, cộng thêm một ngày ăn ngon giá rẻ ở Thuận Đức. Phòng phổ thông của Atour, đi metro và tàu hạng hai, điểm tâm Đào Đào Cư, ăn quán bình dân và tham quan miễn phí. Vé máy bay phổ thông tiết kiệm. Chưa gồm Triệu Khánh và Hồng Kông."},
+  standard:{label:"Standard",labelVi:"Tiêu chuẩn",desc:"The balanced plan: mandatory Guangzhou and Shenzhen, plus Shunde and Zhaoqing. Atour's executive room, first-class rail on day trips, Dao Tao Ju dim sum and one signature Cantonese dinner. Economy flexible flights. Hong Kong stays off because of visa and cost.",descVi:"Phương án cân bằng: Quảng Châu và Thâm Quyến bắt buộc, thêm Thuận Đức và Triệu Khánh. Phòng Executive của Atour, tàu hạng nhất cho chuyến trong ngày, điểm tâm Đào Đào Cư và một bữa Quảng Đông đặc sản. Vé máy bay phổ thông linh hoạt. Hồng Kông để ngoài vì visa và chi phí."},
+  premium:{label:"Premium",labelVi:"Cao cấp",desc:"All-in comfort: every day trip including Hong Kong (visa included), Atour's largest room, business-class rail, business saver flights, Chimelong or Ocean Park, and the best tables.",descVi:"Trọn vẹn, thoải mái: cả bốn chuyến trong ngày gồm Hồng Kông (đã tính visa), phòng lớn nhất của Atour, tàu hạng thương gia, vé máy bay hạng thương gia tiết kiệm, Chimelong hoặc Ocean Park và những bàn ăn ngon nhất."}
  },
  tierOrder:["budget","standard","premium"],
  defaultTier:"standard",
  tierIncludes:{budget:["Foshan & Shunde"],standard:["Foshan & Shunde","Zhaoqing"],premium:["Foshan & Shunde","Zhaoqing","Hong Kong"]},
+ party:{adults:2,children:0,infants:1,label:"2 adults + 1 infant (1 year)",labelVi:"2 người lớn + 1 em bé (1 tuổi)",short:"2 adults + 1 infant",shortVi:"2 người lớn + 1 bé",pill:"Family of 3",pillVi:"Gia đình 3 người",infantDaily:{budget:50,standard:80,premium:120}},
+ airfare:{
+  route:"Hanoi (HAN) ↔ Guangzhou (CAN)",routeVi:"Hà Nội (HAN) ↔ Quảng Châu (CAN)",
+  dates:"8–14 Apr 2027",datesVi:"8–14/4/2027",
+  infantRate:0.10,
+  tiers:{budget:{adult:2050,label:"Economy saver",labelVi:"Phổ thông tiết kiệm"},standard:{adult:2450,label:"Economy flexible",labelVi:"Phổ thông linh hoạt"},premium:{adult:5100,label:"Business saver",labelVi:"Hạng thương gia tiết kiệm"}},
+  note:"Round-trip direct flights, Hanoi (HAN) ↔ Guangzhou (CAN), 8–14 Apr 2027. Hung Kings' Commemoration Day is Fri 16 Apr 2027, so the long weekend 16–18 Apr falls inside Canton Fair Phase 1 (15–19 Apr); hotel rates then surge 1.6–2.1×. This plan travels the week before and flies home on 14 Apr, ahead of both. Airfare covers 2 adults plus a lap infant at 10% of the adult fare (no seat). Prices are round-trip estimates with taxes; book 6–8 weeks ahead. If dates slip, 6–12 May 2027 (after Phase 3 ends on 5 May) is the next fair-free window.",
+  noteVi:"Chuyến bay thẳng khứ hồi Hà Nội (HAN) ↔ Quảng Châu (CAN), 8–14/4/2027. Giỗ Tổ Hùng Vương năm 2027 là thứ Sáu 16/4, nên kỳ nghỉ 16–18/4 rơi đúng vào Giai đoạn 1 Hội chợ Canton (15–19/4); giá phòng khách sạn khi đó tăng 1,6–2,1 lần. Kế hoạch này đi tuần trước và bay về ngày 14/4, trước cả hai đợt cao điểm. Vé máy bay tính cho 2 người lớn và 1 em bé nằm chung ghế (10% giá vé người lớn, không có ghế riêng). Giá là ước tính khứ hồi đã gồm thuế; nên đặt trước 6–8 tuần. Nếu lùi ngày, khung 6–12/5/2027 (sau Giai đoạn 3 kết thúc ngày 5/5) là cửa sổ tránh hội chợ tiếp theo."
+ },
  stops:[
 {hd:0,hu:"https://www.google.com/maps/search/?api=1&query=Atour+Hotel+Guangzhou+Zhujiang+New+Town+Wuyangcun+Metro+Station",pics:CP("guangzhou"),c:"Guangzhou",cVi:"Quảng Châu",r:"Guangdong (PRD)",ll:[23.1291,113.2644],n:6,status:"mandatory",acc:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun",accVi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun",ac:3120,b:5000,t:"",m:0,
  tiers:{budget:{b:2800,ac:2520,room:"Superior king or twin room",roomVi:"Phòng Superior giường King hoặc Twin"},standard:{b:5000,ac:3120,room:"Executive king or twin room",roomVi:"Phòng Executive giường King hoặc Twin"},premium:{b:8600,ac:3900,room:"Largest executive room (33–40 m²)",roomVi:"Phòng Executive lớn nhất (33–40 m²)"}},
@@ -920,7 +944,32 @@ const cnyEquiv = (amount, cur = "CNY") => (Number(amount) || 0) * (RATES[cur] ||
 const visaFeeShort = (s) => (s.visaFee ? (s.visaFee.cur === "HKD" ? "HK$" : s.visaFee.cur + " ") + s.visaFee.amount : "");
 const placeVisa = (s) => (s.visaFee ? cnyEquiv(s.visaFee.amount, s.visaFee.cur) : 0);
 const placeCost = (s) => placeB(s) + placeVisa(s);
-const placeTripTotal = (s) => placeCost(s) + (s.base ? 2 * (placeTc(s) || 0) : (placeTc(s) || 0));
+const partyOf = () => J?.party || null;
+const partyInfo = () => partyOf() || { adults: 1, children: 0, infants: 0, label: "1 adult", labelVi: "1 người lớn", short: "1 adult", shortVi: "1 người lớn", pill: "1 adult", pillVi: "1 người lớn", infantDaily: {} };
+const partyShort = () => { const p = partyInfo(); return pick(p.short || p.label || "", p.shortVi || p.labelVi || ""); };
+const partyFull = () => { const p = partyInfo(); return pick(p.label || "", p.labelVi || p.label || ""); };
+const partyPill = () => { const p = partyInfo(); return pick(p.pill || p.short || "", p.pillVi || p.shortVi || ""); };
+const partyAdults = () => Number(partyInfo().adults) || 0;
+const partyTravelers = () => { const p = partyInfo(); return (Number(p.adults) || 0) + (Number(p.children) || 0) + (Number(p.infants) || 0) || 1; };
+const tierDays = () => nightsTotal() + 1;
+const infantRateFor = (tier = activeTier) => { const p = partyOf(); return p?.infantDaily?.[tier] != null ? Number(p.infantDaily[tier]) : 0; };
+const infantExtrasTotal = (tier = activeTier) => infantRateFor(tier) * tierDays();
+const airfareTier = (tier = activeTier) => {
+  const a = J?.airfare, t = a?.tiers?.[tier];
+  if (!t) return 0;
+  const p = partyInfo();
+  const rate = Number(a.infantRate ?? 0.10);
+  return (Number(t.adult) || 0) * ((Number(p.adults) || 0) + (Number(p.children) || 0) * 0.75 + (Number(p.infants) || 0) * rate);
+};
+const airfareAdult = (tier = activeTier) => Number(J?.airfare?.tiers?.[tier]?.adult) || 0;
+const airfareFareLabel = (tier = activeTier) => { const t = J?.airfare?.tiers?.[tier]; return t ? pick(t.label, t.labelVi) : ""; };
+const placeTripTotal = (s) => {
+  const p = partyOf();
+  if (!p) return placeCost(s) + (s.base ? 2 * (placeTc(s) || 0) : (placeTc(s) || 0));
+  const adults = Number(p.adults) || 0, travelers = partyTravelers();
+  return placeB(s) * adults + placeVisa(s) * travelers + (s.base ? 2 * (placeTc(s) || 0) * adults : (placeTc(s) || 0) * adults);
+};
+const placeRowTotal = (s) => (s.base ? placeTripTotal(s) : placeB(s) * partyAdults() + placeAc(s) + infantExtrasTotal());
 const statusClass = (s) => (s.status === "optional" ? (s.visa ? "visa" : "optional") : "mandatory");
 const statusColor = (s) => {
   if (!J?.statusColors) return null;
@@ -968,21 +1017,26 @@ function includedKeys() {
 function budgetBreakdown() {
   const inc = includedKeys();
   const tiered = hasTiers();
-  let onGround = 0, stay = 0, transport = 0, visa = 0;
+  const p = partyOf();
+  const adults = p ? partyAdults() : 1;
+  const travelers = p ? partyTravelers() : 1;
+  let onGround = 0, infant = 0, stay = 0, transport = 0, visa = 0, airfare = 0;
   for (const s of allPlaces()) {
     if (tiered && !inc.has(s.c)) continue;
-    onGround += placeB(s);
-    visa += placeVisa(s);
+    onGround += placeB(s) * adults;
+    visa += placeVisa(s) * travelers;
     const tc = placeTc(s) || 0;
     if (!s.base) {
       stay += placeAc(s);
-      if (s.tc != null) transport += tc;
+      if (s.tc != null) transport += tc * adults;
     } else if (s.tc != null) {
-      transport += 2 * tc;
+      transport += 2 * tc * adults;
     }
   }
-  const total = tiered ? onGround + stay + transport + visa : onGround;
-  return { onGround, stay, transport, visa, total, included: inc, tiered };
+  if (p) infant = infantExtrasTotal();
+  if (J.airfare) airfare = airfareTier();
+  const total = tiered ? onGround + infant + stay + transport + visa + airfare : onGround;
+  return { onGround, infant, stay, transport, visa, airfare, total, included: inc, tiered, adults, travelers };
 }
 const budgetTotal = () => budgetBreakdown().total;
 const CAT_KEYS = { sightseeing: "catSightseeing", culture: "catCulture", mall: "catMall", technology: "catTechnology", excursion: "catExcursion", nature: "catNature", family: "catFamily", nightlife: "catNightlife", food: "catFood" };
@@ -1129,7 +1183,8 @@ function stopCard(s) {
   const food = (s.food || []).length ? `<div class="pop-sec"><h4>${esc(ui("foodTitle"))}</h4>${foodListHTML(s)}</div>` : "";
   const acts = (s.activities || []).length ? `<div class="pop-sec"><h4>${esc(tf("activitiesTitle", { place: localName(s) }))}</h4>${activityListHTML(s)}</div>` : "";
   const visa = s.visa ? `<div class="pop-sec visa-note"><h4>${esc(ui("visaAndCost"))}</h4><p>${esc(localVisaNote(s))}</p></div>` : "";
-  const budgetSub = s.visa ? ui("inclVisa") : ui(isDayTrip ? "stopBudgetKindTrip" : "stopBudgetKindBase");
+  const budgetKind = s.visa ? ui("inclVisa") : ui(isDayTrip ? "stopBudgetKindTrip" : "stopBudgetKindBase");
+  const budgetSub = hasTiers() ? `${ui("perAdult")} · ${budgetKind}` : budgetKind;
   const budgetHead = hasTiers() ? `${ui("stopBudget")} · ${tierLabel()}` : ui("stopBudget");
   d.innerHTML = `${carHTML(s.pics || [], localName(s))}<div class="pop-body"><div class="pop-badges">${popupBadges(s)}</div><h3>${esc(localName(s))}</h3><p class="region">${esc(s.r)} · ${esc(context)}</p>${stay}${what}${travel}${visa}<div class="budget-strip"><span class="bs-label">${esc(budgetHead)}<small>${esc(budgetSub)}</small></span><strong>${money(placeCost(s))}</strong></div>${food}${acts}<button type="button" class="see-day" data-itinerary="${esc(s.c)}">${esc(ui("seeItinerary"))}</button></div>`;
   wireCar(d, s.pics || []);
@@ -1390,7 +1445,7 @@ function cardStop(s) {
   const stay = placeAc(s) > 0 ? stayLine(s) : esc(ui("freeStay"));
   const cls = "day-card base" + (s.status ? " " + statusClass(s) : "");
   const num = s.status ? `${ui("mandatoryBase")} · ${localPeriod(s)}` : `${ui("base")} · ${localPeriod(s)}`;
-  const costSmall = hasTiers() ? `${ui("stopBudget")} · ${tierLabel()}` : ui("stopBudget");
+  const costSmall = hasTiers() ? `${ui("perAdult")} · ${tierLabel()}` : ui("stopBudget");
   return `<article class="${cls}" data-stop="${esc(s.c)}" aria-labelledby="stop-${esc(s.c)}"><div class="day-top"><span class="day-num">${esc(num)}</span><span class="day-date">${esc(s.r)}</span></div><h3 id="stop-${esc(s.c)}">${esc(localName(s))}</h3>${blocks.length ? `<ul class="day-blocks">${blocks.join("")}</ul>` : ""}<div class="day-notes"><div><b>${esc(ui("stay"))}:</b> ${stay}</div></div><div class="day-foot"><div class="day-cost"><small>${esc(costSmall)}</small>${money(placeCost(s))}</div><button type="button" class="day-btn" data-place="${esc(s.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(s) }))}">${esc(ui("showMap"))}</button></div>${placeExtraHTML(s)}</article>`;
 }
 
@@ -1404,7 +1459,7 @@ function cardTrip(t, base) {
   const cls = "day-card trip" + (t.status ? " " + statusClass(t) : "");
   const numCls = "day-num trip" + (t.status ? " " + statusClass(t) : "");
   const num = t.status ? `${tripStatusText(t)} · ${tf("from", { place: localName(base) })}` : `${ui("dayTrip")} · ${tf("from", { place: localName(base) })}`;
-  const costSmall = hasTiers() ? `${ui("stopBudget")} · ${tierLabel()}` : ui("stopBudget");
+  const costSmall = hasTiers() ? `${ui("perAdult")} · ${tierLabel()}` : ui("stopBudget");
   return `<article class="${cls}" data-stop="${esc(t.c)}" aria-labelledby="trip-${esc(t.c)}"><div class="day-top"><span class="${numCls}">${esc(num)}</span><span class="day-date">${esc(t.r)}</span></div><h3 id="trip-${esc(t.c)}">${esc(localName(t))}</h3><ul class="day-blocks">${blocks.join("")}</ul><div class="day-foot"><div class="day-cost"><small>${esc(costSmall)}</small>${money(placeCost(t))}</div><button type="button" class="day-btn" data-place="${esc(t.c)}" aria-label="${esc(tf("showPlaceMap", { place: localName(t) }))}">${esc(ui("showMap"))}</button></div>${placeExtraHTML(t)}</article>`;
 }
 
@@ -1412,7 +1467,7 @@ function renderItinerary() {
   const nights = nightsTotal();
   const hasStatus = !!J.statusColors;
   const lead = hasTiers()
-    ? tf("planLeadTier", { nights: nightsText(nights), trips: tripCountText(J.trips.length), tier: tierLabel() })
+    ? tf("planLeadTier", { nights: nightsText(nights), trips: tripCountText(J.trips.length), tier: tierLabel(), party: partyShort() })
     : tf("planLead", { nights: nightsText(nights), stops: J.stops.length, trips: tripCountText(J.trips.length) });
   let key;
   if (hasStatus) {
@@ -1436,7 +1491,7 @@ function renderItinerary() {
       for (const t of opt) cards += cardTrip(t, s);
     }
   }
-  const tierNote = hasTiers() ? `<p class="panel-lead tier-note">${esc(tf("tierCostNote", { tier: tierLabel() }))}</p>` : "";
+  const tierNote = hasTiers() ? `<p class="panel-lead tier-note">${esc(tf("tierCostNote", { tier: tierLabel(), party: partyShort() }))}</p>` : "";
   return `<p class="panel-lead">${esc(lead)}</p><div class="itin-key">${key}</div>${tierNote}${cards}`;
 }
 
@@ -1469,36 +1524,36 @@ function renderTieredBudget() {
   const inc = bd.included;
   const base = J.stops[0];
   const room = localTierRoom(base);
+  const adults = bd.adults, travelers = bd.travelers, days = tierDays();
+  const air = J.airfare || {};
+  const airRoute = pick(air.route || "", air.routeVi || air.route || "");
+  const airDates = pick(air.dates || "", air.datesVi || air.dates || "");
+  const airNote = pick(air.note || "", air.noteVi || air.note || "");
   const tierBtns = tierIds().map((id) => `<button type="button" class="tier-btn" data-tier="${esc(id)}" aria-pressed="${id === activeTier}">${esc(tierLabel(id))}</button>`).join("");
+  const context = `<div class="trip-context"><span class="badge tier">${esc(partyFull())}</span><span class="badge credit">${esc(airRoute)} · ${esc(airDates)}</span></div>`;
   const brief = `<div class="tier-brief"><div class="tb-top"><span class="tb-name">${esc(tf("planLabel", { tier: tierLabel() }))}</span><span class="tb-hotel">${esc(localAcc(base) || ui("accommodation"))}${room ? " · " + esc(room) : ""}</span></div><p>${esc(tierDesc())}</p></div>`;
   const optHTML = optionalTrips().map((t) => {
     const on = inc.has(t.c);
     const cls = `opt-toggle${on ? " on" : ""}${t.visa ? " visa" : ""}`;
-    const detail = `${tf("dayTripFrom", { place: localName(tripBase(t)) })} · ${ui(t.visa ? "rowTripIncVisa" : "rowTripInc")}${t.visaFee ? ` (${visaFeeShort(t)})` : ""}`;
+    const detail = `${tf("dayTripFrom", { place: localName(tripBase(t)) })} · ${tf(t.visa ? "rowTripIncVisa" : "rowTripInc", { adults, travelers })}${t.visaFee ? ` (${visaFeeShort(t)} each)` : ""}`;
     return `<label class="${cls}"><input type="checkbox" data-opt="${esc(t.c)}"${on ? " checked" : ""}><span class="opt-main"><b>${esc(localName(t))}${t.visa ? ` <span class="badge status-visa">${esc(ui("visaShort"))}</span>` : ""}</b><small>${esc(detail)}</small></span><span class="opt-cost">${money(placeTripTotal(t))}<small>${esc(on ? ui("includedPlan") : ui("notIncluded"))}</small></span></label>`;
   }).join("");
   const optionalBlock = optionalTrips().length ? `<div class="section-title">${esc(ui("optionalBlockTitle"))}</div><div class="opt-list">${optHTML}</div><p class="budget-opt-note">${esc(ui("optionalBlockHint"))}</p>` : "";
-  const baseSum = placeB(base);
-  const tripSum = J.trips.filter((t) => inc.has(t.c)).reduce((a, t) => a + placeCost(t), 0);
-  const maxCat = Math.max(baseSum, tripSum, 1);
-  const cat = (key, label, sum, open, items) => {
-    const pct = Math.max(6, Math.round((sum / maxCat) * 100));
-    return `<details class="budget-cat" data-cat="${key}"${open ? " open" : ""}><summary><span class="cat-top"><span>${esc(label)}</span><span class="amt">${money(sum)}</span></span><span class="bar"><i style="width:${pct}%"></i></span></summary><ul class="budget-items">${items}</ul></details>`;
-  };
-  const baseItems = J.stops.map((s) => `<li><div><span class="it-label">${esc(localName(s))}</span><span class="it-detail">${esc(localPeriod(s))} · ${esc(localAcc(s) || ui("accommodation"))}${localTierRoom(s) ? " · " + esc(localTierRoom(s)) : ""}</span></div><span class="it-amt">${money(placeB(s))}</span></li>`).join("");
-  const tripItems = J.trips.filter((t) => inc.has(t.c)).map((t) => `<li><div><span class="it-label">${esc(localName(t))}</span><span class="it-detail">${esc(statusText(t))} · ${esc(tf("dayTripFrom", { place: localName(tripBase(t)) }))}${t.visa ? " · " + esc(ui("inclVisa")) : ""}</span></div><span class="it-amt">${money(placeCost(t))}</span></li>`).join("");
   const rows = all.map((s) => {
     const isTrip = !!s.base;
     const on = inc.has(s.c);
     const ctx = isTrip
-      ? `${statusText(s)} · ${tf("dayTripFrom", { place: localName(tripBase(s)) })} · ${ui(s.visa ? "rowTripIncVisa" : "rowTripInc")}`
-      : `${localPeriod(s)} · ${localAcc(s) || ui("accommodation")} · ${ui("rowBaseInc")}`;
-    const rowTotal = isTrip ? placeTripTotal(s) : placeB(s) + placeAc(s);
+      ? `${statusText(s)} · ${tf("dayTripFrom", { place: localName(tripBase(s)) })} · ${tf(s.visa ? "rowTripIncVisa" : "rowTripInc", { adults, travelers })}`
+      : `${localPeriod(s)} · ${localAcc(s) || ui("accommodation")} · ${tf("rowBaseInc", { adults })}`;
+    const rowTotal = placeRowTotal(s);
     const amount = on ? money(rowTotal) : `${money(rowTotal)}<span class="ex-tag">${esc(ui("notIncluded"))}</span>`;
     return `<tr${on ? "" : ' class="excluded"'}><td>${esc(localName(s))}<span class="ddate">${esc(ctx)}</span></td><td>${esc(isTrip ? "—" : String(s.n))}</td><td>${amount}</td></tr>`;
   }).join("");
-  const lead = tf("allInHero", { nights: nightsText(nightsTotal()) });
-  return `<div class="tier-switch" role="group" aria-label="${esc(ui("tierSwitch"))}">${tierBtns}</div>${brief}<div class="budget-hero"><div class="k">${esc(ui("totalTrip"))} · ${esc(tierLabel())} · ${esc(ui("perPerson"))}</div><div class="budget-total">${money(bd.total)}</div><p>${esc(lead)}</p></div><div class="budget-mini four"><div class="mini-card"><span>${esc(ui("onGround"))}</span><strong>${money(bd.onGround)}</strong></div><div class="mini-card"><span>${esc(ui("accommodation"))}</span><strong>${money(bd.stay)}</strong></div><div class="mini-card"><span>${esc(ui("transportEst"))}</span><strong>${money(bd.transport)}</strong></div><div class="mini-card${bd.visa > 0 ? " visa" : ""}"><span>${esc(ui("visaFees"))}</span><strong>${money(bd.visa)}</strong></div></div>${optionalBlock}<div class="section-title">${esc(ui("whereMoney"))}</div>${cat("stays", ui("baseStays"), baseSum, true, baseItems)}${cat("trips", ui("dayTrips"), tripSum, false, tripItems)}<div class="section-title">${esc(ui("byStop"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalTripEstimate"))}</td><td>${money(bd.total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes"><li>${esc(ui("noteTier"))}</li><li>${esc(ui("noteAtour"))}</li><li>${esc(ui("noteVisa"))}</li></ul><p class="budget-note">${esc(fxLine())}</p>`;
+  const airRow = `<tr class="air-row"><td>${esc(ui("airfareRow"))}<span class="ddate">${esc(tf("airfareRowDetail", { dates: airDates, adults, fare: airfareFareLabel() }))}</span></td><td>—</td><td>${money(bd.airfare)}</td></tr>`;
+  const lead = tf("allInHero", { party: partyFull(), nights: nightsText(nightsTotal()) });
+  const minis = `<div class="budget-mini four"><div class="mini-card"><span>${esc(ui("airfare"))}</span><strong>${money(bd.airfare)}</strong></div><div class="mini-card"><span>${esc(ui("stayOneRoom"))}</span><strong>${money(bd.stay)}</strong></div><div class="mini-card"><span>${esc(tf("onGroundAdults", { adults }))}</span><strong>${money(bd.onGround)}</strong></div><div class="mini-card"><span>${esc(tf("infantExtras", { days }))}</span><strong>${money(bd.infant)}</strong></div><div class="mini-card"><span>${esc(tf("travelAdults", { adults }))}</span><strong>${money(bd.transport)}</strong></div><div class="mini-card${bd.visa > 0 ? " visa" : ""}"><span>${esc(tf("visaFeesPeople", { travelers }))}</span><strong>${money(bd.visa)}</strong></div></div>`;
+  const notes = [ui("noteTier"), airNote, tf("noteFamily", { rate: infantRateFor(), days }), ui("noteAtour"), ui("noteVisa")].map((x) => `<li>${esc(x)}</li>`).join("");
+  return `${context}<div class="tier-switch" role="group" aria-label="${esc(ui("tierSwitch"))}">${tierBtns}</div>${brief}<div class="budget-hero"><div class="k">${esc(ui("totalTrip"))} · ${esc(tierLabel())} · ${esc(partyShort())}</div><div class="budget-total">${money(bd.total)}</div><p>${esc(lead)}</p></div>${minis}${optionalBlock}<div class="section-title">${esc(ui("byPlaceAirfare"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}${airRow}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalTripEstimate"))}</td><td>${money(bd.total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes">${notes}</ul><p class="budget-note">${esc(fxLine())}</p>`;
 }
 
 function renderAbout() {
@@ -1529,8 +1584,8 @@ function renderAbout() {
     const mand = allPlaces().filter((s) => s.status !== "optional").map((s) => localName(s)).join(" · ");
     const opt = allPlaces().filter((s) => s.status === "optional").map((s) => localName(s)).join(" · ");
     facts = [
-      [ui("factTrip"), journeyLabel(J)],
-      [ui("factDuration"), nightsText(nightsTotal())],
+      [ui("factTrip"), `${journeyLabel(J)} · ${partyShort()}`],
+      [ui("factDuration"), journeySub(J) || nightsText(nightsTotal())],
       [ui("factMandatory"), mand],
       [ui("factOptional"), opt],
     ];
@@ -1560,7 +1615,9 @@ function renderAbout() {
   const extraAbout = hasTiers() && J.about;
   const appealHTML = extraAbout && J.about.appealTitle ? `<div class="about-card"><span class="about-kicker">${esc(ui("tourismAppeal"))}</span><h3>${esc(pick(J.about.appealTitle, J.about.appealTitleVi))}</h3><p>${esc(pick(J.about.appealLead || "", J.about.appealLeadVi || J.about.appealLead || ""))}</p><ul class="appeal-list">${allPlaces().map((s) => `<li><div class="appeal-head"><b>${esc(localName(s))}</b><span class="badge status-${statusClass(s)}">${esc(statusText(s))}</span></div><p>${esc(pick(s.appeal || "", s.appealVi || s.appeal || ""))}</p></li>`).join("")}</ul></div>` : "";
   const railHTML = extraAbout && J.about.rail ? `<div class="about-card rail-card"><span class="about-kicker">${esc(ui("highSpeedRail"))}</span><h3>${esc(pick(J.about.rail.title, J.about.rail.titleVi))}</h3><p>${esc(pick(J.about.rail.lead, J.about.rail.leadVi))}</p><div class="rail-stats">${(J.about.rail.stats || []).map((st) => `<div class="rail-stat"><strong>${esc(st.value)}</strong><span>${esc(pick(st.label, st.labelVi))}</span></div>`).join("")}</div><ul class="about-list">${(J.about.rail.tips || []).map((t, i) => `<li>${esc(pick(t, J.about.rail.tipsVi?.[i] || t))}</li>`).join("")}</ul>${J.about.rail.source ? `<p class="budget-note">${esc(pick(J.about.rail.source, J.about.rail.sourceVi || J.about.rail.source))}</p>` : ""}</div>` : "";
-  const notes = (hasTiers() ? [ui("noteTier"), ui("noteAtour"), ui("noteVisa"), ui("notePhotos")] : [ui("noteRail"), ui("notePhotos"), ui("noteBudgetScope"), ui("noteAccommodation")]).map((x) => `<li>${esc(x)}</li>`).join("");
+  const airNote = pick(J.airfare?.note || "", J.airfare?.noteVi || J.airfare?.note || "");
+  const tierNotes = [ui("noteTier"), airNote, tf("noteFamily", { rate: infantRateFor(), days: tierDays() }), ui("noteAtour"), ui("noteVisa"), ui("notePhotos")];
+  const notes = (hasTiers() ? tierNotes : [ui("noteRail"), ui("notePhotos"), ui("noteBudgetScope"), ui("noteAccommodation")]).map((x) => `<li>${esc(x)}</li>`).join("");
   const hint = J.statusColors ? ui("chinaLegendHint") : ui("howReadHint");
   return `${galleryHTML}<div class="about-facts">${facts}</div>${appealHTML}${railHTML}<div class="about-card"><span class="about-kicker">${esc(ui("mapKey"))}</span><h3>${esc(ui("howRead"))}</h3>${keyRows}<div class="hint">${esc(hint)}</div></div><div class="about-card"><h3>${esc(ui("routeGlance"))}</h3><ul class="timeline">${route}</ul></div><div class="about-card"><h3>${esc(ui("goodToKnow"))}</h3><ul class="about-list">${notes}</ul></div><div class="about-card"><h3>${esc(ui("ratesTitle"))}</h3><p>${esc(fxLine())}</p><p class="budget-note">${esc(ui("photoCredit"))}</p></div>`;
 }
@@ -1612,7 +1669,7 @@ function toggleOptional(key, on) {
 function panelHeading() {
   if (panelView === "itinerary") return { kicker: `${journeyTitle(J)} · ${nightsText(nightsTotal())}`, title: ui("itinerary") };
   if (panelView === "about") return { kicker: ui("aboutKicker"), title: ui("aboutTitle") };
-  if (hasTiers()) return { kicker: tf("tierKicker", { tier: tierLabel(), cur: lang === "VI" ? "VND" : "USD" }), title: ui("budget") };
+  if (hasTiers()) return { kicker: tf("tierKicker", { tier: tierLabel(), cur: lang === "VI" ? "VND" : "USD", party: partyShort() }), title: ui("budget") };
   return { kicker: `${ui("perPerson")} · ${lang === "VI" ? "VND" : "USD"}`, title: ui("budget") };
 }
 
@@ -1669,7 +1726,7 @@ function updateTotalPill() {
   const pill = document.getElementById("total-pill");
   if (!pill || !J) return;
   if (hasTiers()) {
-    pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalTrip"))} · ${esc(tierLabel())}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(ui("perPerson"))}</span>`;
+    pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalTrip"))} · ${esc(tierLabel())}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(partyPill())}</span>`;
   } else {
     pill.innerHTML = `<span class="tp-kicker">${esc(ui("totalBudget"))}</span><strong>${money(budgetTotal())}</strong><span class="tp-unit">${esc(ui("perPerson"))}</span>`;
   }

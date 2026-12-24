@@ -109,3 +109,36 @@ appeal/rail strings. Non-tiered journeys are unchanged.
 - Not a live booking or exchange-rate engine.
 - No change to Japan/Europe colours, wording, photos or tests.
 - No user accounts; tier and optional preferences stay in local storage.
+
+## Addendum: family budget and Hanoi–Guangzhou airfare (same day)
+
+The China budget is now the all-in total for **2 adults + 1 infant (1 year)** and
+includes round-trip airfare from Hanoi (HAN) to Guangzhou (CAN), rather than a
+per-person on-ground figure.
+
+- **Travel window:** 8–14 April 2027 (6 nights, fly home 14 April). Hung Kings'
+  Commemoration Day is Friday 16 April 2027, so the 16–18 April long weekend sits
+  inside Canton Fair Phase 1 (15–19 April, when Atour rates surge 1.6–2.1×).
+  Going the week before avoids both the holiday peak and the fair; the fallback
+  window is 6–12 May 2027, after Phase 3 ends on 5 May.
+- **Airfare:** 2 adult round trips + 1 lap infant at 10% of the adult fare
+  (confirmed in Vietnam Airlines' Infants and Children rules; China Southern
+  also uses 10% for under-2s without a seat). Tier fares per adult: Budget
+  CN¥2,050 economy saver, Standard CN¥2,450 economy flexible, Premium CN¥5,100
+  business saver, based on Vietnam Airlines' published Hanoi–Guangzhou round
+  trips (economy ~7.9–9.5M VND, business ~20.4M VND) and typical April fares.
+- **Family scaling:** on-ground costs × 2 adults; one Atour room for 6 nights;
+  infant extras CN¥50/80/120 per day × 7 days; day-trip travel × 2 adults;
+  Hong Kong visas × 3 travelers (adults + infant) when Hong Kong is selected.
+  China Railway carries one under-6 child free without a seat.
+- **Totals (USD, all-in incl. airfare):** Budget $2,106, Standard $3,316,
+  Premium $6,765. Standard + Hong Kong = $3,938.
+- **UI:** Budget tab now shows the party, route and dates, six mini cards
+  (airfare, Atour room, on-ground for 2 adults, infant extras, day-trip travel,
+  visa fees), optional add-ons priced for the family, and a by-place-and-airfare
+  table whose rows sum to the total. Place popups and itinerary cards remain
+  per adult and say so.
+- **Sources checked (Dec 2026):** Vietnam Airlines Infants and Children; China
+  Southern infant FAQ; official Canton Fair 2027 dates; Vietnam Airlines
+  Hanoi–Guangzhou fares; China Railway 12306 child rule; Visit Guangzhou
+  Canton Fair hotel surge guide.

@@ -3,9 +3,11 @@
 One static Leaflet app for every trip, with a toggle between destinations and a
 shared shell (each journey keeps its own data and assets).
 
-- **China** — Guangzhou 2: 6 nights at Atour Wuyangcun, with mandatory Guangzhou and Shenzhen,
-  plus optional Foshan & Shunde, Zhaoqing and Hong Kong (visa required). Three budget tiers,
-  10 photos per place, restaurant suggestions with average budgets and city activity options.
+- **China** — Guangzhou 2: 6 nights (8–14 Apr 2027) at Atour Wuyangcun, with mandatory
+  Guangzhou and Shenzhen, plus optional Foshan & Shunde, Zhaoqing and Hong Kong (visa
+  required). Budgets are for 2 adults + 1 infant (1 year) and include Hanoi ↔ Guangzhou
+  airfare, timed for the week before Hung Kings' Commemoration Day to avoid the Canton Fair
+  premium. Three tiers, 10 photos per place, restaurant suggestions and city activities.
 - **Japan** — Hokuriku 2, November 2027 (Osaka → Gero Onsen → Takayama → Matsumoto → Tokyo)
 - **Europe** — Italy & France, 24 nights, train only (Milan → Bologna → Genoa → Nice → Avignon →
   Lyon → Paris), 13 day trips, food-led, no driving
@@ -43,13 +45,15 @@ The shell follows the Netherlands trip's current layout:
   **visa required**), and every card lists the Atour room, tier cost, delicacies
   with photos/average budgets, and activity options. Popup buttons jump back to
   the matching itinerary card.
-- **Budget panel:** Japan/Europe keep the original on-ground total with separate
-  accommodation and transport estimates. China adds **Budget / Standard /
-  Premium** tiers: a plan brief, all-in total (on-ground + Atour + transport +
-  visa), four mini cards, optional-trip toggles with all-in add-on prices
-  (defaults change by tier), expandable categories, a by-place table whose rows
-  sum to the all-in total, and notes. Tier and optional choices persist in
-  `localStorage` (`tripmap_tier:<journey>`, `tripmap_optional:<journey>:<tier>`).
+- **Budget panel:** Japan/Europe keep the original per-person on-ground total
+  with separate accommodation and transport estimates. China shows a family
+  total for **2 adults + 1 infant (1 year)** with **Budget / Standard / Premium**
+  tiers: party/route/date context, a plan brief, all-in total (Hanoi ↔ Guangzhou
+  airfare + Atour room + 2-adult on-ground + infant extras + 2-adult day-trip
+  travel + visas), six mini cards, optional-trip toggles priced as all-in family
+  add-ons (defaults change by tier), and a by-place-and-airfare table whose rows
+  sum to the total. Tier and optional choices persist in `localStorage`
+  (`tripmap_tier:<journey>`, `tripmap_optional:<journey>:<tier>`).
 - **About panel:** six-photo carousel on Japan/Europe, ten-photo carousel on
   China, quick facts, map key, route timeline, good-to-know notes and exchange
   rates. China adds **What makes it appealing to visit** (tourism appeal for all
@@ -91,14 +95,38 @@ The shell follows the Netherlands trip's current layout:
   two stops to Canton Tower after changing to Line 3, short ride to the old
   town, foreign passports accepted). Published rate band ¥420–650/night maps
   to Budget ¥420, Standard ¥520 and Premium ¥650; six nights are included.
+- **Family and airfare model:** costs in the China Budget tab are for 2 adults +
+  1 infant (1 year), not per person. Airfare covers two adult round trips plus a
+  lap infant at 10% of the adult fare (no seat; Vietnam Airlines and China
+  Southern both price under-2s at 10%). Budget = economy saver CN¥2,050/adult,
+  Standard = economy flexible CN¥2,450/adult, Premium = business saver
+  CN¥5,100/adult. One Atour room is counted once; on-ground costs and rail
+  tickets are counted for 2 adults; infant extras use CN¥50/80/120 per day × 7
+  days; Hong Kong visas are counted for all 3 travelers when selected. Place
+  popups and itinerary cards remain per adult and are labelled accordingly.
+- **Travel window and Canton Fair:** Hung Kings' Commemoration Day 2027 is
+  Friday 16 April (the long weekend is 16–18 April). Canton Fair Spring 2027
+  runs Phase 1 15–19 April, Phase 2 23–27 April and Phase 3 1–5 May, so the
+  holiday weekend sits inside Phase 1 when Guangzhou hotels surge 1.6–2.1×. The
+  plan therefore travels **8–14 April 2027** (6 nights, flying home on 14 April),
+  the week before and ahead of both peaks. The fallback window is 6–12 May 2027,
+  after Phase 3 ends on 5 May.
 - **Status:** Guangzhou and Shenzhen are mandatory. Foshan & Shunde, Zhaoqing
   and Hong Kong are optional; Hong Kong carries `visa: true`, a rose marker/line
   and a separate visa note. Its HK$330 government fee (Hong Kong Immigration fee
-  table, 2026) is added only when Hong Kong is selected.
-- **Tiers:** Budget includes Shunde by default; Standard includes Shunde and
-  Zhaoqing; Premium includes all three optional trips. Each tier changes the
-  Atour room, on-ground budget, rail class and the food/activity items marked
-  “For {tier}”. Users can still add or remove any optional trip.
+  table, 2026) is charged per traveler (3 visas) and added only when Hong Kong
+  is selected.
+- **Tier totals (2 adults + 1 infant, incl. airfare):** Budget **$2,106**
+  (Foshan & Shunde), Standard **$3,316** (adds Zhaoqing), Premium **$6,765**
+  (adds Hong Kong and business-saver flights). Standard with Hong Kong added is
+  **$3,938**; optional add-ons are $139 (Shunde), $173 (Zhaoqing) and $622
+  (Hong Kong) at Standard. Each tier changes airfare, Atour room, on-ground
+  budget, rail class and the food/activity items marked “For {tier}”. Users can
+  still add or remove any optional trip.
+- **Child rules and assumptions:** China Railway carries one child under 6 free
+  per ticketed adult when no separate seat is taken, so rail tickets count 2
+  adults only. The family shares one Atour room and should request a crib when
+  booking. Airfare and hotel prices are estimates; book flights 6–8 weeks ahead.
 - **Rail facts in About:** 50,000+ km of high-speed rail in operation at the end
   of 2025 (over 70% of the world total), Fuxing trains at 350 km/h, Guangzhou
   South → Shenzhen North from CN¥75 (~35 min), Guangzhou South → Hong Kong West
@@ -106,8 +134,10 @@ The shell follows the Netherlands trip's current layout:
   December 2026 against 12306 and Trip.com; they are planning estimates, not
   live quotes.
 - **Dish and price notes:** dish photos are illustrative Wikimedia Commons
-  images; restaurant average budgets and activity prices are per-person
-  estimates. Check opening hours, prices and visa rules before booking.
+  images; restaurant average budgets and activity prices in listings are
+  per-person estimates. Mainland China entry documents (visa or visa-free
+  eligibility for your passport) are not included. Check opening hours, prices,
+  infant fares and visa rules before booking.
 
 ## Adding a destination
 
@@ -119,7 +149,10 @@ The shell follows the Netherlands trip's current layout:
    For a tiered, status-coloured journey (as China), also add `tiers{budget,
    standard, premium}` with `label/labelVi/desc/descVi`, `tierOrder`,
    `defaultTier`, `tierIncludes{budget[],standard[],premium[]}`,
-   `statusColors{mandatory,optional,visa}`, optional `hideMode: true`, and
+   `statusColors{mandatory,optional,visa}`, `party{adults,children,infants,
+   label/labelVi,short/shortVi,pill/pillVi,infantDaily{...}}`,
+   `airfare{route/routeVi,dates/datesVi,infantRate,note/noteVi,tiers{...}}`,
+   optional `hideMode: true`, and
    `about{appealTitle/appealTitleVi/appealLead/appealLeadVi,rail{...}}`. Every
    stop/trip then needs `status` (bases must be mandatory), 10+ `pics`,
    `appeal`/`appealVi`, `tiers.<id>{b, ac + room/roomVi on bases | tc on trips}`,
@@ -141,7 +174,7 @@ node scripts/smoke.mjs   # headless Edge + CDP, needs internet for Leaflet CDN
 `TRIPMAPS_EDGE=/path/to/browser`. The suite includes a China deep dive covering
 the 10-photo pools, mandatory/optional/visa badges, restaurant and activity
 lists, all three budget tiers, optional toggles, bilingual recalculation and the
-About appeal/rail sections (249 checks at the time of writing).
+About appeal/rail sections (256 checks at the time of writing).
 
 ## Preview locally
 
