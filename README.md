@@ -1,7 +1,7 @@
 # Trip Maps
 
-One static Leaflet app for every trip, with a toggle between destinations and the same
-shell as the Netherlands study-trip app (without sharing its data or project).
+One static Leaflet app for every trip, with a toggle between destinations and a
+shared shell (each journey keeps its own data and assets).
 
 - **China** — Guangzhou 2: 6 nights at Atour Wuyangcun, with mandatory Guangzhou and Shenzhen,
   plus optional Foshan & Shunde, Zhaoqing and Hong Kong (visa required). Three budget tiers,
@@ -16,8 +16,8 @@ block in `src/index.html`.
 ## Structure
 
 - `src/index.html` — the whole app: styles, data registries, renderer
-- `src/img/` — Japan's photos, the UEB-SITE EN/VI logos and China's photos
-  (committed). China has 50 place photos (`src/img/china/places/`, 10 per place)
+- `src/img/` — Japan's photos and China's photos (committed). China has 50
+  place photos (`src/img/china/places/`, 10 per place)
   and 20 dish photos (`src/img/china/food/`), all downloaded from Wikimedia
   Commons and credited in `src/img/CREDITS-wikimedia.txt`. Europe's photos are
   still hotlinked from Wikimedia Commons (`wf()` in the data block).
@@ -34,8 +34,8 @@ The shell follows the Netherlands trip's current layout:
 
 - **Top bar:** brand pill (`Trip Maps` + current trip and dates), destination
   tabs (**China / Japan / Europe**), panel tabs (**Itinerary / Budget / About**),
-  dark on-ground budget pill, **EN / VI** toggle and the UEB-SITE logo (English
-  and Vietnamese lockups).
+  dark on-ground budget pill and **EN / VI** toggle. There is no institutional
+  logo or branding anywhere in the interface.
 - **Itinerary panel:** one base card per overnight stop, followed by day-trip
   cards grouped under their base; every card can jump to the map. On China,
   Guangzhou and Shenzhen are marked **Mandatory**, Foshan & Shunde, Zhaoqing and
@@ -164,8 +164,8 @@ change it, edit the redirect and redeploy that project.
 ## Notes
 
 - This project remains separate from `netherlands-trip`; neither imports the
-  other's data or assets. Only the shared shell design and UEB-SITE logo
-  lockups were mirrored.
+  other's data or assets. Only the shared shell design was mirrored; the trip
+  planner carries no institutional branding.
 - The CARTO key is embedded in the page. It is public and not domain-locked.
 - China's 70 photos (50 place + 20 dish) are stored under `src/img/china/` and
   were downloaded from Wikimedia Commons; see `src/img/CREDITS-wikimedia.txt`

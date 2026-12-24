@@ -187,7 +187,7 @@ async function testMount(b) {
   assert((await b.evalJs("document.getElementById('sub').textContent")) === "Guangzhou 2 · China", "china: brand subline names the trip");
   assert((await b.evalJs("[...document.querySelectorAll('#journeys button')].map(x => x.textContent).join('|')")) === "China|Japan|Europe", "destinations: China, Japan, Europe tabs");
   assert((await b.evalJs("[...document.querySelectorAll('#panel-switch button')].map(x => x.textContent).join('|')")) === "Itinerary|Budget|About", "panels: Itinerary, Budget, About buttons");
-  assert((await b.evalJs("document.getElementById('site-logo').getAttribute('src')")) === "img/uebsite-logo-en.png", "header: English UEB-SITE logo");
+  assert(await b.evalJs("document.getElementById('site-logo') === null && document.querySelectorAll('.logo-pill, .logo-pill img').length === 0"), "header: no institutional logo");
   assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("Total trip"), "header: budget pill is labelled with the all-in trip total");
   assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("Standard"), "china: budget pill names the active tier");
   assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$1,468"), "china: budget pill shows the standard all-in USD total");
@@ -597,7 +597,7 @@ async function testBilingual(b) {
   assert(await b.waitFor("document.documentElement.lang === 'vi'", 3000), "bilingual: VI switches the page language");
   assert((await b.evalJs("document.title")) === "Ý & Pháp", "bilingual: document title is Vietnamese");
   assert((await b.evalJs("document.getElementById('sub').textContent")).includes("24 đêm"), "bilingual: brand subline is Vietnamese");
-  assert((await b.evalJs("document.getElementById('site-logo').getAttribute('src')")) === "img/uebsite-logo-vi.png", "bilingual: logo switches to the Vietnamese lockup");
+  assert(await b.evalJs("document.getElementById('site-logo') === null && document.querySelectorAll('.logo-pill').length === 0"), "bilingual: no logo appears in Vietnamese either");
   assert((await b.evalJs("document.getElementById('view-itin').textContent")) === "Lịch trình", "bilingual: panel buttons translate");
   assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("129.614.000 ₫"), "bilingual: currency follows language (VND)");
   const legendText = await b.evalJs("document.querySelector('.legend')?.textContent || ''");

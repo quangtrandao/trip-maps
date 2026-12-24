@@ -41,8 +41,6 @@ body.panel-open #bar{z-index:1400}
 .view-btn:active{transform:translateY(1px)}
 .view-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
 .lang-switch{display:flex;gap:2px;padding:4px;min-height:48px;align-items:center}
-.logo-pill{margin-left:auto;display:flex;align-items:center;justify-content:center;padding:6px 12px;min-height:48px;background:#fff}
-.logo-pill img{display:block;height:34px;width:auto;max-width:200px}
 .cur-btn{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:11px;cursor:pointer;transition:background .16s ease,color .16s ease;white-space:nowrap;min-width:46px}
 .cur-btn:hover{background:#f3eee6}
 .cur-btn[aria-pressed="true"]{background:var(--green);color:#fff}
@@ -318,9 +316,6 @@ body.panel-open #bar{z-index:1400}
  .bar-sub{font-size:10.5px;white-space:normal;max-width:none;overflow:visible}
  .lang-switch{position:absolute;top:0;right:0;min-height:46px;padding:3px;z-index:2}
  .cur-btn{min-width:40px;padding:7px 9px;min-height:38px;font-size:12px}
- .logo-pill{position:absolute;top:calc(100% + 6px);right:0;margin-left:0;padding:5px 9px;min-height:0;border-radius:12px;transition:opacity .15s ease,visibility .15s ease;z-index:1}
- .logo-pill img{height:24px;max-width:140px}
- body.popup-open .logo-pill,body.legend-open .logo-pill,body.panel-open .logo-pill{opacity:0;visibility:hidden;pointer-events:none}
  .view-switch.journey-switch{flex:1 1 100%;min-height:46px;padding:3px}
  .view-switch:not(.journey-switch){flex:1 1 auto;min-height:46px;padding:3px}
  .view-btn{flex:1;padding:8px 7px;min-height:40px;font-size:11.5px}
@@ -368,7 +363,6 @@ body.panel-open #bar{z-index:1400}
     <button type="button" id="lang-en" class="cur-btn" aria-pressed="true" lang="en">EN</button>
     <button type="button" id="lang-vi" class="cur-btn" aria-pressed="false" lang="vi">VI</button>
   </div>
-  <div class="pill logo-pill"><img id="site-logo" src="img/uebsite-logo-en.png" alt="UEB-SITE — VNU University of Economics and Business"></div>
 </div>
 <div id="map" role="application" aria-label="Interactive map of the trip"></div>
 <aside id="panel" aria-hidden="true" aria-label="Trip details">
@@ -1732,11 +1726,6 @@ function applyChrome() {
   document.title = journeyTitle(J);
   document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "EN"));
   document.getElementById("lang-vi").setAttribute("aria-pressed", String(lang === "VI"));
-  const logo = document.getElementById("site-logo");
-  if (logo) {
-    logo.setAttribute("src", lang === "VI" ? "img/uebsite-logo-vi.png" : "img/uebsite-logo-en.png");
-    logo.setAttribute("alt", lang === "VI" ? "UEB-SITE — Trường Đại học Kinh tế, Đại học Quốc gia Hà Nội" : "UEB-SITE — VNU University of Economics and Business");
-  }
   const skip = document.querySelector(".skip"); if (skip) skip.textContent = ui("skipControls");
   const title = document.getElementById("title"); if (title) title.textContent = ui("appTitle");
   const sub = document.getElementById("sub");

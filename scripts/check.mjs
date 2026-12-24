@@ -75,10 +75,6 @@ for (const key of [
 ]) {
   if (!UI?.[key]?.en || !UI?.[key]?.vi) fail(`UI.${key}: needs en and vi strings`);
 }
-for (const file of ["uebsite-logo-en.png", "uebsite-logo-vi.png"]) {
-  if (!existsSync(resolve(srcDir, "img", file))) fail(`src/img/${file}: missing UEB-SITE logo asset`);
-}
-
 const REQUIRED = ["title", "titleVi", "sub", "subVi", "label", "labelVi", "notionUrl", "currency", "map", "defaultBase", "baseLayers", "staySelector", "stops", "trips", "rail", "fallbacks"];
 const TRIP_LEG_FIELDS = ["c", "base", "r", "ll", "pics"];
 
