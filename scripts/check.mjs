@@ -70,8 +70,8 @@ for (const key of [
   "rowBaseInc", "rowTripInc", "rowTripIncVisa",
   "optionalBlockTitle", "optionalBlockHint", "includedPlan", "notIncluded", "foodTitle",
   "activitiesTitle", "avgPP", "forTier", "free", "tourismAppeal", "highSpeedRail",
-  "factMandatory", "factOptional", "noteTier", "noteFamily", "noteAtour", "noteVisa",
-  "perAdult", "onGroundAdults", "stayOneRoom", "infantExtras", "travelAdults", "visaFeesPeople",
+  "factMandatory", "factOptional", "noteTier", "noteFamily", "noteAtour", "noteFourSeasons", "noteVisa",
+  "perAdult", "onGroundAdults", "stayHotelCard", "infantExtras", "travelAdults", "premiumDining", "diningRowInc", "visaFeesPeople",
   "airfare", "airfareRow", "airfareRowDetail", "byPlaceAirfare",
   "catSightseeing", "catCulture", "catMall", "catTechnology", "catExcursion", "catNature", "catFamily", "catNightlife", "catFood",
 ]) {
@@ -199,6 +199,8 @@ for (const [id, j] of Object.entries(JOURNEYS || {})) {
         const t = j.tiers[id];
         if (!isObj(t)) { fail(`${at}.tiers.${id}: must be an object`); continue; }
         for (const k of ["label", "labelVi", "desc", "descVi"]) if (typeof t[k] !== "string" || !t[k]) fail(`${at}.tiers.${id}.${k}: must be a non-empty string`);
+        if ("dining" in t && (!isNum(t.dining) || t.dining < 0)) fail(`${at}.tiers.${id}.dining: must be a number >= 0`);
+        for (const k of ["acc", "accVi", "accShort", "accShortVi", "hu"]) if (k in t && (typeof t[k] !== "string" || !t[k])) fail(`${at}.tiers.${id}.${k}: must be a non-empty string when present`);
       }
       if (!tids.includes(j.defaultTier)) fail(`${at}.defaultTier: must be one of ${tids.join(", ")}`);
       if (!isObj(j.tierIncludes)) fail(`${at}.tierIncludes: must be an object`);

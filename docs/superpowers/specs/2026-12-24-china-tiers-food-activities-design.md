@@ -142,3 +142,29 @@ per-person on-ground figure.
   Southern infant FAQ; official Canton Fair 2027 dates; Vietnam Airlines
   Hanoi–Guangzhou fares; China Railway 12306 child rule; Visit Guangzhou
   Canton Fair hotel surge guide.
+
+## Premium recalibration: Four Seasons + restaurant top-up
+
+Budget and Standard remain at Atour Wuyangcun. Premium now changes both hotel
+and dining:
+
+- **Hotel:** Four Seasons Hotel Guangzhou, Zhujiang New Town — 5-star hotel on
+  floors 74–98 of the IFC tower, 5–8 minutes' walk to Zhujiang New Town metro
+  (Lines 3/5), beside Huacheng Square and the opera house, 69th-floor indoor
+  pool, kids pool, cribs on request. Room: Pearl River-View Room (61–70 m²,
+  occupancy 2 adults + 1 child) at an estimated **CN¥3,200/night including
+  taxes**; 6 nights = **CN¥19,200** (about $2,818). April 2027 references sit
+  around $382–558/night before/around taxes; confirm the live rate and crib.
+- **Restaurant top-up:** CN¥500 per adult per day × 2 adults × 7 days =
+  **CN¥7,000** (about $1,027), separate from the existing CN¥8,600/adult
+  on-ground premium spending. This is for Four Seasons dining, dim sum and
+  signature Cantonese restaurants.
+- **New Premium total:** 2 adults + 1 infant, all-in including airfare, Four
+  Seasons, Hong Kong visa, business rail and restaurant top-up =
+  **$10,038 / 264,002,100 ₫** (up from $6,765). Budget $2,106 and Standard
+  $3,316 are unchanged.
+- **UI/data:** base tier overrides (`acc`, `accVi`, `accShort`, `accShortVi`,
+  `hu`) switch the hotel label, link, room cost, night count and About timeline
+  by tier; `tiers.<id>.dining` drives the restaurant top-up. Premium shows
+  seven mini cards (the seventh spans the row) and a base/airfare table row
+  that includes the Four Seasons stay and dining top-up.

@@ -265,6 +265,8 @@ body.panel-open #bar{z-index:1400}
 .budget-opt-note{font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 12px}
 .budget-mini.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mini-card.visa{background:#fff5f8;border-color:#f3b7c9}
+.mini-card.dining{background:#fffaf4;border-color:#f3c9ad}
+.budget-mini .mini-card:last-child:nth-child(odd){grid-column:1/-1}
 .budget-day-table tr.excluded td{color:var(--faint);background:#fcfaf7}
 .budget-day-table tr.excluded td:last-child{font-weight:600}
 .budget-day-table .ex-tag{display:block;font-size:9px;color:#a61e4d;font-weight:600;margin-top:1px}
@@ -524,12 +526,14 @@ const UI={
  tierKicker:{en:"{tier} tier · {party} · {cur}",vi:"Gói {tier} · {party} · {cur}"},
  totalTrip:{en:"Total trip",vi:"Tổng chi phí"},
  totalTripEstimate:{en:"Total trip cost",vi:"Tổng chi phí chuyến đi"},
- allInHero:{en:"All-in estimate for {party} over {nights}, including Hanoi ↔ Guangzhou airfare, Atour room, day trips and visa fees when Hong Kong is added.",vi:"Ước tính trọn gói cho {party} trong {nights}, gồm vé máy bay Hà Nội ↔ Quảng Châu, khách sạn Atour, đi lại trong ngày và lệ phí visa khi chọn Hồng Kông."},
+ allInHero:{en:"All-in estimate for {party} over {nights}, including Hanoi ↔ Guangzhou airfare, the tier hotel, day trips and visa fees when Hong Kong is added.",vi:"Ước tính trọn gói cho {party} trong {nights}, gồm vé máy bay Hà Nội ↔ Quảng Châu, khách sạn theo gói, đi lại trong ngày và lệ phí visa khi chọn Hồng Kông."},
  onGround:{en:"On-ground",vi:"Chi tiêu tại điểm"},
  onGroundAdults:{en:"On-ground ({adults} adults)",vi:"Chi tiêu ({adults} người lớn)"},
- stayOneRoom:{en:"Atour · 1 room",vi:"Atour · 1 phòng"},
+ stayHotelCard:{en:"{hotel} · 1 room",vi:"{hotel} · 1 phòng"},
  infantExtras:{en:"Infant extras ({days} days)",vi:"Phụ phí em bé ({days} ngày)"},
  travelAdults:{en:"Day-trip travel ({adults} adults)",vi:"Đi lại trong ngày ({adults} người lớn)"},
+ premiumDining:{en:"Restaurant top-up ({adults} adults, {days} days)",vi:"Bổ sung nhà hàng ({adults} người lớn, {days} ngày)"},
+ diningRowInc:{en:"premium restaurant top-up",vi:"bổ sung nhà hàng cao cấp"},
  visaFees:{en:"Visa fees",vi:"Lệ phí visa"},
  visaFeesPeople:{en:"Visa fees ({travelers} travelers)",vi:"Lệ phí visa ({travelers} người)"},
  airfare:{en:"Airfare",vi:"Vé máy bay"},
@@ -562,9 +566,10 @@ const UI={
  highSpeedRail:{en:"High-speed rail",vi:"Tàu cao tốc"},
  factMandatory:{en:"Mandatory",vi:"Bắt buộc"},
  factOptional:{en:"Optional",vi:"Tùy chọn"},
- noteTier:{en:"The total is an all-in estimate for 2 adults + 1 infant in the selected tier: Hanoi ↔ Guangzhou airfare (2 adult round trips plus a lap infant at 10%), on-ground costs for 2 adults, one Atour room, 7 days of infant supplies, return day-trip travel for 2 adults, and Hong Kong visas for all 3 travelers when included.",vi:"Tổng chi phí là ước tính trọn gói cho 2 người lớn + 1 em bé theo gói đang chọn: vé máy bay Hà Nội ↔ Quảng Châu (2 vé người lớn khứ hồi + em bé nằm chung ghế 10%), chi tiêu cho 2 người lớn, một phòng Atour, 7 ngày phụ phí em bé, đi lại khứ hồi trong ngày cho 2 người lớn và visa Hồng Kông cho cả 3 người khi chọn."},
- noteFamily:{en:"Family assumptions: 2 adults share one Atour room with the 1-year-old. On China Railway, a child under 6 rides free without a separate seat, so day-trip tickets are counted for 2 adults only. Infant extras are estimated at CN¥{rate}/day × {days} days for diapers, formula, snacks and short taxis.",vi:"Giả định cho gia đình: 2 người lớn ở chung một phòng Atour với em bé 1 tuổi. Trên đường sắt Trung Quốc, trẻ dưới 6 tuổi đi miễn phí nếu không lấy ghế riêng, nên vé đi trong ngày chỉ tính cho 2 người lớn. Phụ phí em bé ước tính {rate} CN¥/ngày × {days} ngày cho tã, sữa, đồ ăn vặt và taxi ngắn."},
- noteAtour:{en:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun is the first-timer base: Wuyangcun metro is about 90 m away, Zhujiang New Town is one stop on Line 5, Canton Tower is one more stop after changing to Line 3, and old-town sights are a short ride away. Foreign passports are accepted; request a crib when booking.",vi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun là điểm dừng lý tưởng cho người mới: ga metro Wuyangcun cách khoảng 90 m, Châu Giang Tân Thành cách một ga tuyến 5, tháp Canton thêm một ga sau khi đổi sang tuyến 3, phố cổ chỉ cách một đoạn metro ngắn. Khách sạn nhận hộ chiếu nước ngoài; nên xin nôi khi đặt phòng."},
+ noteTier:{en:"The total is an all-in estimate for 2 adults + 1 infant in the selected tier: Hanoi ↔ Guangzhou airfare (2 adult round trips plus a lap infant at 10%), on-ground costs for 2 adults, one room at the tier hotel (Atour on Budget/Standard, Four Seasons on Premium), 7 days of infant supplies, the Premium restaurant top-up when applicable, return day-trip travel for 2 adults, and Hong Kong visas for all 3 travelers when included.",vi:"Tổng chi phí là ước tính trọn gói cho 2 người lớn + 1 em bé theo gói đang chọn: vé máy bay Hà Nội ↔ Quảng Châu (2 vé người lớn khứ hồi + em bé nằm chung ghế 10%), chi tiêu cho 2 người lớn, một phòng tại khách sạn của gói (Atour cho Tiết kiệm/Tiêu chuẩn, Four Seasons cho Cao cấp), 7 ngày phụ phí em bé, khoản bổ sung nhà hàng của gói Cao cấp khi áp dụng, đi lại khứ hồi trong ngày cho 2 người lớn và visa Hồng Kông cho cả 3 người khi chọn."},
+ noteFamily:{en:"Family assumptions: 2 adults share one room with the 1-year-old (Atour on Budget/Standard, Four Seasons on Premium). On China Railway, a child under 6 rides free without a separate seat, so day-trip tickets are counted for 2 adults only. Infant extras are estimated at CN¥{rate}/day × {days} days for diapers, formula, snacks and short taxis.",vi:"Giả định cho gia đình: 2 người lớn ở chung một phòng với em bé 1 tuổi (Atour cho Tiết kiệm/Tiêu chuẩn, Four Seasons cho Cao cấp). Trên đường sắt Trung Quốc, trẻ dưới 6 tuổi đi miễn phí nếu không lấy ghế riêng, nên vé đi trong ngày chỉ tính cho 2 người lớn. Phụ phí em bé ước tính {rate} CN¥/ngày × {days} ngày cho tã, sữa, đồ ăn vặt và taxi ngắn."},
+ noteAtour:{en:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun is the Budget/Standard base: Wuyangcun metro is about 90 m away, Zhujiang New Town is one stop on Line 5, Canton Tower is one more stop after changing to Line 3, and old-town sights are a short ride away. Foreign passports are accepted; request a crib when booking.",vi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun là khách sạn của gói Tiết kiệm/Tiêu chuẩn: ga metro Wuyangcun cách khoảng 90 m, Châu Giang Tân Thành cách một ga tuyến 5, tháp Canton thêm một ga sau khi đổi sang tuyến 3, phố cổ chỉ cách một đoạn metro ngắn. Khách sạn nhận hộ chiếu nước ngoài; nên xin nôi khi đặt phòng."},
+ noteFourSeasons:{en:"Four Seasons Hotel Guangzhou is the Premium base: a 5-star hotel on floors 74–98 of the IFC tower in Zhujiang New Town, a 5–8 minute walk from Zhujiang New Town metro (Lines 3/5), beside Huacheng Square and the opera house, with a 69th-floor indoor pool, kids pool and cribs on request. The estimate uses a Pearl River-View Room (61–70 m², 2 adults + 1 child) at about CN¥3,200/night including taxes; confirm the live rate and crib when booking. The CN¥500 per adult per day restaurant top-up (CN¥7,000 for 2 adults over 7 days) sits on top of on-ground spending for Four Seasons dining, dim sum and signature Cantonese restaurants.",vi:"Four Seasons Hotel Quảng Châu là khách sạn của gói Cao cấp: khách sạn 5 sao ở tầng 74–98 của toà IFC tại Châu Giang Tân Thành, cách metro Châu Giang Tân Thành (tuyến 3/5) 5–8 phút đi bộ, cạnh Quảng trường Hoa Thành và nhà hát, có hồ bơi trong nhà tầng 69, hồ bơi trẻ em và nôi theo yêu cầu. Ước tính dùng phòng hướng sông Châu Giang (61–70 m², 2 người lớn + 1 trẻ) khoảng 3.200 CN¥/đêm đã gồm thuế; nên kiểm tra giá trực tiếp và xin nôi khi đặt phòng. Khoản bổ sung nhà hàng 500 CN¥/người lớn/ngày (7.000 CN¥ cho 2 người lớn trong 7 ngày) được cộng thêm ngoài chi tiêu tại điểm cho nhà hàng Four Seasons, điểm tâm và các nhà hàng Quảng Đông đặc sản."},
  noteVisa:{en:"Hong Kong needs a visa or entry permit for most foreign passports, including Vietnam. The HK$330 government fee is charged per traveler (3 visas: 2 adults + infant) and included only when Hong Kong is selected; allow about four weeks and check your nationality before booking. Mainland China entry documents (a visa, or visa-free eligibility for your passport) are not included; check the current rule for your nationality.",vi:"Hồng Kông yêu cầu visa hoặc giấy phép nhập cảnh với hầu hết hộ chiếu nước ngoài, trong đó có Việt Nam. Lệ phí chính phủ 330 HK$ tính theo từng người (3 visa: 2 người lớn + em bé) và chỉ được cộng khi chọn Hồng Kông; nên nộp trước khoảng bốn tuần và kiểm tra quốc tịch trước khi đặt vé. Giấy tờ nhập cảnh Trung Quốc đại lục (visa hoặc diện miễn visa theo hộ chiếu) chưa được tính; hãy kiểm tra quy định hiện hành theo quốc tịch của gia đình."},
  ratesTitle:{en:"Exchange rates",vi:"Tỷ giá"},
  ratesLine:{en:"Prices are estimates · rates {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫ · 1 HK$ = {hkd} ₫",vi:"Giá là ước tính · tỷ giá {asOf} · 1 EUR = {eur} ₫ · 1 USD = {usd} ₫ · 1 JP¥ = {jpy} ₫ · 1 CN¥ = {cnyRate} ₫ · 1 HK$ = {hkd} ₫"}
@@ -583,9 +588,9 @@ china:{
  hideMode:true,
  statusColors:{mandatory:"#e8590c",optional:"#2f9e44",visa:"#c2255c"},
  tiers:{
-  budget:{label:"Budget",labelVi:"Tiết kiệm",desc:"Mandatory Guangzhou and Shenzhen, plus a cheap food day in Shunde. Atour's entry room, metro and second-class rail, Dao Tao Ju dim sum, street food and free sights. Economy saver flights. Zhaoqing and Hong Kong stay off.",descVi:"Bắt buộc Quảng Châu và Thâm Quyến, cộng thêm một ngày ăn ngon giá rẻ ở Thuận Đức. Phòng phổ thông của Atour, đi metro và tàu hạng hai, điểm tâm Đào Đào Cư, ăn quán bình dân và tham quan miễn phí. Vé máy bay phổ thông tiết kiệm. Chưa gồm Triệu Khánh và Hồng Kông."},
-  standard:{label:"Standard",labelVi:"Tiêu chuẩn",desc:"The balanced plan: mandatory Guangzhou and Shenzhen, plus Shunde and Zhaoqing. Atour's executive room, first-class rail on day trips, Dao Tao Ju dim sum and one signature Cantonese dinner. Economy flexible flights. Hong Kong stays off because of visa and cost.",descVi:"Phương án cân bằng: Quảng Châu và Thâm Quyến bắt buộc, thêm Thuận Đức và Triệu Khánh. Phòng Executive của Atour, tàu hạng nhất cho chuyến trong ngày, điểm tâm Đào Đào Cư và một bữa Quảng Đông đặc sản. Vé máy bay phổ thông linh hoạt. Hồng Kông để ngoài vì visa và chi phí."},
-  premium:{label:"Premium",labelVi:"Cao cấp",desc:"All-in comfort: every day trip including Hong Kong (visa included), Atour's largest room, business-class rail, business saver flights, Chimelong or Ocean Park, and the best tables.",descVi:"Trọn vẹn, thoải mái: cả bốn chuyến trong ngày gồm Hồng Kông (đã tính visa), phòng lớn nhất của Atour, tàu hạng thương gia, vé máy bay hạng thương gia tiết kiệm, Chimelong hoặc Ocean Park và những bàn ăn ngon nhất."}
+  budget:{label:"Budget",labelVi:"Tiết kiệm",desc:"Mandatory Guangzhou and Shenzhen, plus a cheap food day in Shunde. Atour's entry room, metro and second-class rail, Dao Tao Ju dim sum, street food and free sights. Economy saver flights. Zhaoqing and Hong Kong stay off.",descVi:"Bắt buộc Quảng Châu và Thâm Quyến, cộng thêm một ngày ăn ngon giá rẻ ở Thuận Đức. Phòng phổ thông của Atour, đi metro và tàu hạng hai, điểm tâm Đào Đào Cư, ăn quán bình dân và tham quan miễn phí. Vé máy bay phổ thông tiết kiệm. Chưa gồm Triệu Khánh và Hồng Kông.",dining:0},
+  standard:{label:"Standard",labelVi:"Tiêu chuẩn",desc:"The balanced plan: mandatory Guangzhou and Shenzhen, plus Shunde and Zhaoqing. Atour's executive room, first-class rail on day trips, Dao Tao Ju dim sum and one signature Cantonese dinner. Economy flexible flights. Hong Kong stays off because of visa and cost.",descVi:"Phương án cân bằng: Quảng Châu và Thâm Quyến bắt buộc, thêm Thuận Đức và Triệu Khánh. Phòng Executive của Atour, tàu hạng nhất cho chuyến trong ngày, điểm tâm Đào Đào Cư và một bữa Quảng Đông đặc sản. Vé máy bay phổ thông linh hoạt. Hồng Kông để ngoài vì visa và chi phí.",dining:0},
+  premium:{label:"Premium",labelVi:"Cao cấp",desc:"All-in luxury: every day trip including Hong Kong (visa included), a Pearl River-View Room at Four Seasons Hotel Guangzhou, business-class rail, business saver flights, CN¥500 per adult per day for restaurants, Chimelong or Ocean Park, and the best tables.",descVi:"Trọn vẹn, sang trọng: cả bốn chuyến trong ngày gồm Hồng Kông (đã tính visa), phòng hướng sông Châu Giang tại Four Seasons Hotel Quảng Châu, tàu hạng thương gia, vé máy bay hạng thương gia tiết kiệm, bổ sung 500 CN¥/người lớn/ngày cho nhà hàng, Chimelong hoặc Ocean Park và những bàn ăn ngon nhất.",dining:500}
  },
  tierOrder:["budget","standard","premium"],
  defaultTier:"standard",
@@ -600,8 +605,8 @@ china:{
   noteVi:"Chuyến bay thẳng khứ hồi Hà Nội (HAN) ↔ Quảng Châu (CAN), 8–14/4/2027. Giỗ Tổ Hùng Vương năm 2027 là thứ Sáu 16/4, nên kỳ nghỉ 16–18/4 rơi đúng vào Giai đoạn 1 Hội chợ Canton (15–19/4); giá phòng khách sạn khi đó tăng 1,6–2,1 lần. Kế hoạch này đi tuần trước và bay về ngày 14/4, trước cả hai đợt cao điểm. Vé máy bay tính cho 2 người lớn và 1 em bé nằm chung ghế (10% giá vé người lớn, không có ghế riêng). Giá là ước tính khứ hồi đã gồm thuế; nên đặt trước 6–8 tuần. Nếu lùi ngày, khung 6–12/5/2027 (sau Giai đoạn 3 kết thúc ngày 5/5) là cửa sổ tránh hội chợ tiếp theo."
  },
  stops:[
-{hd:0,hu:"https://www.google.com/maps/search/?api=1&query=Atour+Hotel+Guangzhou+Zhujiang+New+Town+Wuyangcun+Metro+Station",pics:CP("guangzhou"),c:"Guangzhou",cVi:"Quảng Châu",r:"Guangdong (PRD)",ll:[23.1291,113.2644],n:6,status:"mandatory",acc:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun",accVi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun",ac:3120,b:5000,t:"",m:0,
- tiers:{budget:{b:2800,ac:2520,room:"Superior king or twin room",roomVi:"Phòng Superior giường King hoặc Twin"},standard:{b:5000,ac:3120,room:"Executive king or twin room",roomVi:"Phòng Executive giường King hoặc Twin"},premium:{b:8600,ac:3900,room:"Largest executive room (33–40 m²)",roomVi:"Phòng Executive lớn nhất (33–40 m²)"}},
+{hd:0,hu:"https://www.google.com/maps/search/?api=1&query=Atour+Hotel+Guangzhou+Zhujiang+New+Town+Wuyangcun+Metro+Station",pics:CP("guangzhou"),c:"Guangzhou",cVi:"Quảng Châu",r:"Guangdong (PRD)",ll:[23.1291,113.2644],n:6,status:"mandatory",acc:"Atour Hotel Guangzhou Zhujiang New Town Wuyangcun",accVi:"Atour Hotel Quảng Châu Trung tâm Châu Giang Tân Thành Wuyangcun",accShort:"Atour",ac:3120,b:5000,t:"",m:0,
+ tiers:{budget:{b:2800,ac:2520,room:"Superior king or twin room",roomVi:"Phòng Superior giường King hoặc Twin"},standard:{b:5000,ac:3120,room:"Executive king or twin room",roomVi:"Phòng Executive giường King hoặc Twin"},premium:{b:8600,ac:19200,room:"Pearl River-View Room (61–70 m²)",roomVi:"Phòng hướng sông Châu Giang (61–70 m²)",acc:"Four Seasons Hotel Guangzhou",accVi:"Four Seasons Hotel Quảng Châu",accShort:"Four Seasons",accShortVi:"Four Seasons",hu:"https://www.fourseasons.com/guangzhou/"}},
  act:"Day 1: arrive, check in at Atour Wuyangcun, evening walk around Huacheng Square and Canton Tower. Day 2: old town — Dao Tao Ju dim sum, Chen Clan Ancestral Hall, Shamian Island, Yongqing Fang, Beijing Road. Days 3–6: day trips below, or swap in a mall, museum or Baiyun Mountain day. Day 7: last shopping, depart.",
  actVi:"Ngày 1: đến nơi, nhận phòng Atour Wuyangcun, tối dạo Quảng trường Hoa Thành và tháp Canton. Ngày 2: phố cổ — điểm tâm Đào Đào Cư, nhà thờ họ Trần, đảo Shamian, Yongqing Fang, phố Bắc Kinh. Ngày 3–6: các chuyến đi trong ngày bên dưới, hoặc đổi sang trung tâm thương mại, bảo tàng hay núi Bạch Vân. Ngày 7: mua sắm lần cuối, bay về.",
  appeal:"Cantonese food, 2,200 years of history, colonial Shamian, the carvings of Chen Clan Ancestral Hall, the Canton Tower skyline and the Pearl River — a big city that is easy to eat in and easy to get around.",
@@ -881,7 +886,16 @@ const journeySub = (j) => pick(j.sub, j.subVi);
 const journeyLabel = (j) => pick(j.label, j.labelVi);
 const localName = (s) => pick(s.c, s.cVi);
 const localAct = (s) => pick(s.act || "", s.actVi || s.act || "");
-const localAcc = (s) => pick(s.acc || "", s.accVi || s.acc || "");
+const localAcc = (s) => {
+  const t = (typeof activeTier !== "undefined" && activeTier && s?.tiers?.[activeTier]) || null;
+  if (t && (t.acc || t.accVi)) return pick(t.acc || t.accVi || "", t.accVi || t.acc || "");
+  return pick(s.acc || "", s.accVi || s.acc || "");
+};
+const localAccShort = (s) => {
+  const t = (typeof activeTier !== "undefined" && activeTier && s?.tiers?.[activeTier]) || null;
+  if (t && (t.accShort || t.accShortVi)) return pick(t.accShort || t.accShortVi || "", t.accShortVi || t.accShort || "");
+  return s.accShort || s.acc || "";
+};
 const localTn = (leg) => {
   const m = MODES[leg.t];
   return leg.tn ? pick(leg.tn, leg.tnVi || m?.en || leg.tn) : (m ? pick(m.en, m.vi) : "");
@@ -963,13 +977,16 @@ const airfareTier = (tier = activeTier) => {
 };
 const airfareAdult = (tier = activeTier) => Number(J?.airfare?.tiers?.[tier]?.adult) || 0;
 const airfareFareLabel = (tier = activeTier) => { const t = J?.airfare?.tiers?.[tier]; return t ? pick(t.label, t.labelVi) : ""; };
+const diningUpgradePerDay = (tier = activeTier) => Number(tierMeta(tier)?.dining) || 0;
+const diningUpgradeTotal = (tier = activeTier) => diningUpgradePerDay(tier) * tierDays() * partyAdults();
+const huFor = (s) => { const t = (hasTiers() && activeTier && s?.tiers?.[activeTier]) || null; return (t && t.hu) || s.hu; };
 const placeTripTotal = (s) => {
   const p = partyOf();
   if (!p) return placeCost(s) + (s.base ? 2 * (placeTc(s) || 0) : (placeTc(s) || 0));
   const adults = Number(p.adults) || 0, travelers = partyTravelers();
   return placeB(s) * adults + placeVisa(s) * travelers + (s.base ? 2 * (placeTc(s) || 0) * adults : (placeTc(s) || 0) * adults);
 };
-const placeRowTotal = (s) => (s.base ? placeTripTotal(s) : placeB(s) * partyAdults() + placeAc(s) + infantExtrasTotal());
+const placeRowTotal = (s) => (s.base ? placeTripTotal(s) : placeB(s) * partyAdults() + placeAc(s) + infantExtrasTotal() + diningUpgradeTotal());
 const statusClass = (s) => (s.status === "optional" ? (s.visa ? "visa" : "optional") : "mandatory");
 const statusColor = (s) => {
   if (!J?.statusColors) return null;
@@ -1020,7 +1037,7 @@ function budgetBreakdown() {
   const p = partyOf();
   const adults = p ? partyAdults() : 1;
   const travelers = p ? partyTravelers() : 1;
-  let onGround = 0, infant = 0, stay = 0, transport = 0, visa = 0, airfare = 0;
+  let onGround = 0, infant = 0, dining = 0, stay = 0, transport = 0, visa = 0, airfare = 0;
   for (const s of allPlaces()) {
     if (tiered && !inc.has(s.c)) continue;
     onGround += placeB(s) * adults;
@@ -1033,10 +1050,10 @@ function budgetBreakdown() {
       transport += 2 * tc * adults;
     }
   }
-  if (p) infant = infantExtrasTotal();
+  if (p) { infant = infantExtrasTotal(); dining = diningUpgradeTotal(); }
   if (J.airfare) airfare = airfareTier();
-  const total = tiered ? onGround + infant + stay + transport + visa + airfare : onGround;
-  return { onGround, infant, stay, transport, visa, airfare, total, included: inc, tiered, adults, travelers };
+  const total = tiered ? onGround + infant + dining + stay + transport + visa + airfare : onGround;
+  return { onGround, infant, dining, stay, transport, visa, airfare, total, included: inc, tiered, adults, travelers };
 }
 const budgetTotal = () => budgetBreakdown().total;
 const CAT_KEYS = { sightseeing: "catSightseeing", culture: "catCulture", mall: "catMall", technology: "catTechnology", excursion: "catExcursion", nature: "catNature", family: "catFamily", nightlife: "catNightlife", food: "catFood" };
@@ -1123,7 +1140,8 @@ function hotelLabel(s) {
   const name = localAcc(s) || ui("accommodation");
   const booked = s.hd ? "" : ` <i>(${esc(ui("notBooked"))})</i>`;
   const text = `${esc(name)}${booked}`;
-  return s.hu ? `<a class="hl" href="${esc(s.hu)}" target="_blank" rel="noopener">${text}</a>` : text;
+  const url = huFor(s);
+  return url ? `<a class="hl" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : text;
 }
 function stayLine(s) {
   if (!placeAc(s)) return esc(ui("freeStay"));
@@ -1544,15 +1562,23 @@ function renderTieredBudget() {
     const on = inc.has(s.c);
     const ctx = isTrip
       ? `${statusText(s)} · ${tf("dayTripFrom", { place: localName(tripBase(s)) })} · ${tf(s.visa ? "rowTripIncVisa" : "rowTripInc", { adults, travelers })}`
-      : `${localPeriod(s)} · ${localAcc(s) || ui("accommodation")} · ${tf("rowBaseInc", { adults })}`;
+      : `${localPeriod(s)} · ${localAcc(s) || ui("accommodation")} · ${tf("rowBaseInc", { adults })}${bd.dining > 0 ? " · " + ui("diningRowInc") : ""}`;
     const rowTotal = placeRowTotal(s);
     const amount = on ? money(rowTotal) : `${money(rowTotal)}<span class="ex-tag">${esc(ui("notIncluded"))}</span>`;
     return `<tr${on ? "" : ' class="excluded"'}><td>${esc(localName(s))}<span class="ddate">${esc(ctx)}</span></td><td>${esc(isTrip ? "—" : String(s.n))}</td><td>${amount}</td></tr>`;
   }).join("");
   const airRow = `<tr class="air-row"><td>${esc(ui("airfareRow"))}<span class="ddate">${esc(tf("airfareRowDetail", { dates: airDates, adults, fare: airfareFareLabel() }))}</span></td><td>—</td><td>${money(bd.airfare)}</td></tr>`;
   const lead = tf("allInHero", { party: partyFull(), nights: nightsText(nightsTotal()) });
-  const minis = `<div class="budget-mini four"><div class="mini-card"><span>${esc(ui("airfare"))}</span><strong>${money(bd.airfare)}</strong></div><div class="mini-card"><span>${esc(ui("stayOneRoom"))}</span><strong>${money(bd.stay)}</strong></div><div class="mini-card"><span>${esc(tf("onGroundAdults", { adults }))}</span><strong>${money(bd.onGround)}</strong></div><div class="mini-card"><span>${esc(tf("infantExtras", { days }))}</span><strong>${money(bd.infant)}</strong></div><div class="mini-card"><span>${esc(tf("travelAdults", { adults }))}</span><strong>${money(bd.transport)}</strong></div><div class="mini-card${bd.visa > 0 ? " visa" : ""}"><span>${esc(tf("visaFeesPeople", { travelers }))}</span><strong>${money(bd.visa)}</strong></div></div>`;
-  const notes = [ui("noteTier"), airNote, tf("noteFamily", { rate: infantRateFor(), days }), ui("noteAtour"), ui("noteVisa")].map((x) => `<li>${esc(x)}</li>`).join("");
+  const miniCards = [
+    `<div class="mini-card"><span>${esc(ui("airfare"))}</span><strong>${money(bd.airfare)}</strong></div>`,
+    `<div class="mini-card"><span>${esc(tf("stayHotelCard", { hotel: localAccShort(base) || ui("accommodation") }))}</span><strong>${money(bd.stay)}</strong></div>`,
+    `<div class="mini-card"><span>${esc(tf("onGroundAdults", { adults }))}</span><strong>${money(bd.onGround)}</strong></div>`,
+  ];
+  if (bd.dining > 0) miniCards.push(`<div class="mini-card dining"><span>${esc(tf("premiumDining", { adults, days }))}</span><strong>${money(bd.dining)}</strong></div>`);
+  miniCards.push(`<div class="mini-card"><span>${esc(tf("infantExtras", { days }))}</span><strong>${money(bd.infant)}</strong></div>`, `<div class="mini-card"><span>${esc(tf("travelAdults", { adults }))}</span><strong>${money(bd.transport)}</strong></div>`, `<div class="mini-card${bd.visa > 0 ? " visa" : ""}"><span>${esc(tf("visaFeesPeople", { travelers }))}</span><strong>${money(bd.visa)}</strong></div>`);
+  const minis = `<div class="budget-mini four">${miniCards.join("")}</div>`;
+  const hotelNote = localAcc(base) !== (base.acc || "") ? ui("noteFourSeasons") : ui("noteAtour");
+  const notes = [ui("noteTier"), airNote, tf("noteFamily", { rate: infantRateFor(), days }), hotelNote, ui("noteVisa")].map((x) => `<li>${esc(x)}</li>`).join("");
   return `${context}<div class="tier-switch" role="group" aria-label="${esc(ui("tierSwitch"))}">${tierBtns}</div>${brief}<div class="budget-hero"><div class="k">${esc(ui("totalTrip"))} · ${esc(tierLabel())} · ${esc(partyShort())}</div><div class="budget-total">${money(bd.total)}</div><p>${esc(lead)}</p></div>${minis}${optionalBlock}<div class="section-title">${esc(ui("byPlaceAirfare"))}</div><table class="budget-day-table"><thead><tr><th>${esc(ui("stopCol"))}</th><th>${esc(ui("nightsCol"))}</th><th>${esc(ui("budgetCol"))}</th></tr></thead><tbody>${rows}${airRow}</tbody><tfoot><tr class="total-row"><td colspan="2">${esc(ui("totalTripEstimate"))}</td><td>${money(bd.total)}</td></tr></tfoot></table><div class="section-title">${esc(ui("goodToKnow"))}</div><ul class="budget-notes">${notes}</ul><p class="budget-note">${esc(fxLine())}</p>`;
 }
 
@@ -1616,7 +1642,8 @@ function renderAbout() {
   const appealHTML = extraAbout && J.about.appealTitle ? `<div class="about-card"><span class="about-kicker">${esc(ui("tourismAppeal"))}</span><h3>${esc(pick(J.about.appealTitle, J.about.appealTitleVi))}</h3><p>${esc(pick(J.about.appealLead || "", J.about.appealLeadVi || J.about.appealLead || ""))}</p><ul class="appeal-list">${allPlaces().map((s) => `<li><div class="appeal-head"><b>${esc(localName(s))}</b><span class="badge status-${statusClass(s)}">${esc(statusText(s))}</span></div><p>${esc(pick(s.appeal || "", s.appealVi || s.appeal || ""))}</p></li>`).join("")}</ul></div>` : "";
   const railHTML = extraAbout && J.about.rail ? `<div class="about-card rail-card"><span class="about-kicker">${esc(ui("highSpeedRail"))}</span><h3>${esc(pick(J.about.rail.title, J.about.rail.titleVi))}</h3><p>${esc(pick(J.about.rail.lead, J.about.rail.leadVi))}</p><div class="rail-stats">${(J.about.rail.stats || []).map((st) => `<div class="rail-stat"><strong>${esc(st.value)}</strong><span>${esc(pick(st.label, st.labelVi))}</span></div>`).join("")}</div><ul class="about-list">${(J.about.rail.tips || []).map((t, i) => `<li>${esc(pick(t, J.about.rail.tipsVi?.[i] || t))}</li>`).join("")}</ul>${J.about.rail.source ? `<p class="budget-note">${esc(pick(J.about.rail.source, J.about.rail.sourceVi || J.about.rail.source))}</p>` : ""}</div>` : "";
   const airNote = pick(J.airfare?.note || "", J.airfare?.noteVi || J.airfare?.note || "");
-  const tierNotes = [ui("noteTier"), airNote, tf("noteFamily", { rate: infantRateFor(), days: tierDays() }), ui("noteAtour"), ui("noteVisa"), ui("notePhotos")];
+  const baseHotelNote = localAcc(J.stops[0]) !== (J.stops[0].acc || "") ? ui("noteFourSeasons") : ui("noteAtour");
+  const tierNotes = [ui("noteTier"), airNote, tf("noteFamily", { rate: infantRateFor(), days: tierDays() }), baseHotelNote, ui("noteVisa"), ui("notePhotos")];
   const notes = (hasTiers() ? tierNotes : [ui("noteRail"), ui("notePhotos"), ui("noteBudgetScope"), ui("noteAccommodation")]).map((x) => `<li>${esc(x)}</li>`).join("");
   const hint = J.statusColors ? ui("chinaLegendHint") : ui("howReadHint");
   return `${galleryHTML}<div class="about-facts">${facts}</div>${appealHTML}${railHTML}<div class="about-card"><span class="about-kicker">${esc(ui("mapKey"))}</span><h3>${esc(ui("howRead"))}</h3>${keyRows}<div class="hint">${esc(hint)}</div></div><div class="about-card"><h3>${esc(ui("routeGlance"))}</h3><ul class="timeline">${route}</ul></div><div class="about-card"><h3>${esc(ui("goodToKnow"))}</h3><ul class="about-list">${notes}</ul></div><div class="about-card"><h3>${esc(ui("ratesTitle"))}</h3><p>${esc(fxLine())}</p><p class="budget-note">${esc(ui("photoCredit"))}</p></div>`;

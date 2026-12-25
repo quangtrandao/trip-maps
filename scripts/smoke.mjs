@@ -480,7 +480,7 @@ async function testChina(b) {
   assert(st["Foshan & Shunde"] === true && st["Zhaoqing"] === false && st["Hong Kong"] === false, "china budget: budget tier suggests only Shunde and skips Hong Kong");
   const optBudget = await b.evalJs("document.querySelector('.opt-list').textContent");
   assert(optBudget.includes("$81") && optBudget.includes("$106") && optBudget.includes("$429"), "china budget: budget-tier optional prices match the family add-on totals");
-  assert((await b.evalJs("document.querySelector('.budget-hero').textContent")).includes("Atour"), "china budget: budget hero still names Atour");
+  assert((await b.evalJs("document.querySelector('.budget-hero').textContent")).includes("Total trip · Budget") && (await b.evalJs("document.querySelector('.budget-hero').textContent")).includes("the tier hotel"), "china budget: budget hero keeps the all-in tier-hotel wording");
   assert((await count(b, ".budget-day-table tbody tr.excluded")) === 2, "china budget: two optional trips are excluded at budget tier");
   await click(b, 'input[data-opt="Zhaoqing"]');
   assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$2,211'", 4000), "china budget: adding Zhaoqing at budget tier recalculates to $2,211");
@@ -498,26 +498,38 @@ async function testChina(b) {
   assert((await count(b, ".budget-day-table tbody tr.excluded")) === 0, "china budget: Hong Kong row joins the plan when added");
   assert((await optState())["Hong Kong"] === true, "china budget: Hong Kong checkbox stays checked");
 
-  // Premium tier.
+  // Premium tier: Four Seasons + restaurant top-up.
   await click(b, ".tier-btn[data-tier='premium']");
-  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$6,765'", 4000), "china budget: premium family total is $6,765");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$10,038'", 4000), "china budget: premium family total is $10,038");
   assert((await b.evalJs("document.getElementById('panel-kicker').textContent")) === "Premium tier · 2 adults + 1 infant · USD", "china budget: kicker follows the premium tier");
   st = await optState();
   assert(st["Foshan & Shunde"] === true && st["Zhaoqing"] === true && st["Hong Kong"] === true, "china budget: premium recommends all three optional trips");
+  const briefPrem = await b.evalJs("document.querySelector('.tier-brief').textContent");
+  assert(briefPrem.includes("Four Seasons Hotel Guangzhou") && briefPrem.includes("Pearl River-View Room") && briefPrem.includes("CN¥500"), "china budget: premium brief names Four Seasons, the river-view room and the restaurant top-up");
   const miniPrem = await b.evalJs("document.querySelector('.budget-mini').textContent");
-  assert((await count(b, ".budget-mini .mini-card.visa")) === 1 && miniPrem.includes("$1,572") && miniPrem.includes("$3,781") && miniPrem.includes("$123") && miniPrem.includes("$590") && miniPrem.includes("$127"), "china budget: premium breakdown shows business-saver airfare, larger on-ground, infant extras, travel and 3 visas");
-  assert((await b.evalJs("document.querySelector('.budget-day-table tfoot').textContent")).includes("$6,765"), "china budget: table total matches the premium total");
-  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$6,765"), "china budget: header pill follows the premium tier");
+  assert((await count(b, ".budget-mini .mini-card")) === 7 && (await count(b, ".budget-mini .mini-card.visa")) === 1 && miniPrem.includes("Four Seasons · 1 room") && miniPrem.includes("$2,818") && miniPrem.includes("$1,572") && miniPrem.includes("$3,781") && miniPrem.includes("Restaurant top-up (2 adults, 7 days)") && miniPrem.includes("$1,027") && miniPrem.includes("$123") && miniPrem.includes("$590") && miniPrem.includes("$127"), "china budget: premium breakdown shows Four Seasons, restaurant top-up, business airfare, on-ground, infant extras, travel and 3 visas");
+  const rowBasePrem = await b.evalJs("document.querySelector('.budget-day-table tbody tr')?.textContent || ''");
+  assert(rowBasePrem.includes("Four Seasons Hotel Guangzhou") && rowBasePrem.includes("premium restaurant top-up") && rowBasePrem.includes("$6,493"), "china budget: base row uses Four Seasons and includes the restaurant top-up");
+  const notesPrem = await b.evalJs("document.querySelector('.budget-notes').textContent");
+  assert(notesPrem.includes("Four Seasons Hotel Guangzhou") && notesPrem.includes("CN¥500 per adult per day") && notesPrem.includes("CN¥7,000 for 2 adults over 7 days") && notesPrem.includes("Atour on Budget/Standard"), "china budget: premium notes explain Four Seasons and the CN¥7,000 restaurant top-up");
+  assert((await b.evalJs("document.querySelector('.budget-day-table tfoot').textContent")).includes("$10,038"), "china budget: table total matches the premium total");
+  assert((await b.evalJs("document.getElementById('total-pill').textContent")).includes("$10,038"), "china budget: header pill follows the premium tier");
 
-  // Itinerary suggestions follow the active tier.
+  // Itinerary and About follow the premium hotel.
   await click(b, "#panel-close");
   await click(b, "#view-itin");
   assert(await b.waitFor("document.getElementById('panel-title').textContent === 'Itinerary'", 4000), "china itinerary: reopens after changing tier");
   assert((await count(b, '#panel-body .day-card[data-stop="Guangzhou"] .food-item.fit')) === 2 && (await count(b, '#panel-body .day-card[data-stop="Guangzhou"] .act-item.fit')) === 7, "china itinerary: Guangzhou suggestions follow the premium tier");
-  assert((await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Guangzhou\"]').textContent")).includes("For Premium") && (await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Guangzhou\"]').textContent")).includes("$1,262"), "china itinerary: premium fit labels and on-ground cost are shown");
+  const gzCardPrem = await b.evalJs("document.querySelector('#panel-body .day-card[data-stop=\"Guangzhou\"]')?.textContent || ''");
+  assert(gzCardPrem.includes("For Premium") && gzCardPrem.includes("$1,262") && gzCardPrem.includes("Four Seasons Hotel Guangzhou") && gzCardPrem.includes("Pearl River-View Room") && gzCardPrem.includes("$2,818"), "china itinerary: premium shows Four Seasons, river-view room, room cost and per-adult on-ground cost");
+  await click(b, "#panel-close");
+  await click(b, "#view-about");
+  await b.sleep(400);
+  const aboutPrem = await b.evalJs("document.getElementById('panel-body').textContent");
+  assert(aboutPrem.includes("Four Seasons Hotel Guangzhou is the Premium base") && aboutPrem.includes("CN¥500 per adult per day") && (await b.evalJs("document.querySelector('.timeline li')?.textContent || ''")).includes("Four Seasons Hotel Guangzhou"), "china about: premium shows the Four Seasons note and timeline hotel");
   await click(b, "#panel-close");
   await click(b, "#view-budget");
-  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$6,765'", 4000), "china budget: premium stays selected after visiting the itinerary");
+  assert(await b.waitFor("document.querySelector('.budget-total')?.textContent === '$10,038'", 4000), "china budget: premium stays selected after visiting the itinerary and about");
 
   // Back to standard without Hong Kong, then VI.
   await click(b, ".tier-btn[data-tier='standard']");
